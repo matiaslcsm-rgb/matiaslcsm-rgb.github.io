@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MattBox</title>
+<meta name="description" content="Juegos, apps, ideas, videos y arte hechos con IA.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+<style>
+  :root {
+    --bg: #f6f5f2; --surface: #ffffff; --text: #18181b; --muted: #5f5f6b; --line: #e4e2dc;
+    --accent: #2563eb; --chip: #ecebe6; --chip-on: #18181b; --chip-on-text: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1013; --surface: #1a1b20; --text: #f1f1f3; --muted: #a1a1ab; --line: #2a2b31;
+      --accent: #60a5fa; --chip: #24252b; --chip-on: #f1f1f3; --chip-on-text: #0f1013;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 48px 0 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 26px;
+    background: linear-gradient(135deg, #2563eb, #14b8a6);
+  }
+  h1 { font-size: 32px; margin: 0; letter-spacing: -0.02em; }
+  .tagline { color: var(--muted); margin: 12px 0 20px; max-width: 560px; }
+  .socials { display: flex; flex-wrap: wrap; gap: 8px; }
+  .socials a {
+    text-decoration: none; color: var(--text); border: 1px solid var(--line); background: var(--surface);
+    padding: 6px 14px; border-radius: 999px; font-size: 14px;
+  }
+  nav { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .chips button {
+    flex: none; border: 0; cursor: pointer; font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 999px;
+    background: var(--chip); color: var(--text);
+  }
+  .chips button[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-text); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; padding: 24px 0 48px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .cover { aspect-ratio: 16 / 9; display: grid; place-items: center; font-size: 56px; position: relative; }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .tag { background: var(--chip); padding: 2px 8px; border-radius: 6px; }
+  .card h2 { font-size: 19px; margin: 0; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .made { font-size: 13px; color: var(--muted); margin-top: auto; padding-top: 4px; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .links a {
+    text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 10px;
+    background: var(--accent); color: #fff;
+  }
+  .links a + a { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 48px 16px; }
+  footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top: 1px solid var(--line); }
+  @media (max-width: 480px) { header { padding-top: 32px; } h1 { font-size: 28px; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand"><div class="logo" aria-hidden="true">📦</div><h1>MattBox</h1></div>
+  <p class="tagline">Juegos, apps, ideas, videos y arte que armo con inteligencia artificial, sin ser programador.
+    Todo lo que sale de la caja termina acá.</p>
+  <div class="socials" id="socials"></div>
+</header>
+<nav><div class="wrap chips" id="chips" role="toolbar" aria-label="Filtrar por sección"></div></nav>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<footer class="wrap">MattBox · hecho con ayuda de IA</footer>
+
+<script src="proyectos.js"></script>
+<script>
+  const SECCIONES = [
+    { id: "todo", nombre: "Todo" },
+    { id: "juegos", nombre: "Juegos" },
+    { id: "apps", nombre: "Apps" },
+    { id: "conceptos", nombre: "Conceptos" },
+    { id: "videos", nombre: "Videos" },
+    { id: "arte", nombre: "Arte" },
+  ];
+  const NOMBRE = Object.fromEntries(SECCIONES.map(s => [s.id, s.nombre]));
+  const RED_NOMBRE = { tiktok: "TikTok", youtube: "YouTube", instagram: "Instagram", github: "GitHub" };
+
+  const el = (tag, props = {}, kids = []) => {
+    const n = Object.assign(document.createElement(tag), props);
+    n.append(...kids);
+    return n;
+  };
+
+  document.getElementById("socials").append(
+    ...Object.entries(REDES).filter(([, url]) => url)
+      .map(([red, url]) => el("a", { href: url, target: "_blank", rel: "noopener", textContent: RED_NOMBRE[red] || red }))
+  );
+
+  const lista = [...PROYECTOS].sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0));
+
+  function tarjeta(p) {
+    const cover = el("div", { className: "cover", textContent: p.emoji || "📦" });
+    const c = p.color || "#64748b";
+    cover.style.background = `linear-gradient(135deg, ${c}, ${c}66)`;
+    if (p.imagen) cover.append(el("img", { src: p.imagen, alt: "", loading: "lazy" }));
+    return el("article", { className: "card" }, [
+      cover,
+      el("div", { className: "body" }, [
+        el("div", { className: "meta" }, [
+          el("span", { className: "tag", textContent: NOMBRE[p.seccion] || p.seccion }),
+          el("span", { textContent: p.estado || "" }),
+        ]),
+        el("h2", { textContent: p.titulo }),
+        el("p", { textContent: p.resumen || "" }),
+        el("div", { className: "made", textContent: p.hechoCon || "" }),
+        el("div", { className: "links" },
+          (p.links || []).map(l => el("a", { href: l.url, target: "_blank", rel: "noopener", textContent: l.texto }))),
+      ]),
+    ]);
+  }
+
+  function mostrar(seccion) {
+    for (const b of document.querySelectorAll("#chips button")) b.setAttribute("aria-pressed", b.dataset.id === seccion);
+    const items = lista.filter(p => seccion === "todo" || p.seccion === seccion);
+    const grid = document.getElementById("grid");
+    grid.replaceChildren(...(items.length ? items.map(tarjeta)
+      : [el("div", { className: "empty", textContent: "Próximamente. Se está cocinando algo acá." })]));
+    try { history.replaceState(null, "", seccion === "todo" ? location.pathname : "#" + seccion); } catch (e) {}
+  }
+
+  document.getElementById("chips").append(...SECCIONES.map(s => {
+    const n = lista.filter(p => s.id === "todo" || p.seccion === s.id).length;
+    const b = el("button", { type: "button", textContent: n ? `${s.nombre} · ${n}` : s.nombre });
+    b.dataset.id = s.id;
+    b.onclick = () => mostrar(s.id);
+    return b;
+  }));
+
+  const desdeHash = () => {
+    const h = location.hash.slice(1);
+    mostrar(SECCIONES.some(s => s.id === h) ? h : "todo");
+  };
+  addEventListener("hashchange", desdeHash);
+  desdeHash();
+</script>
+</body>
+</html>
