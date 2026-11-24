@@ -17,15 +17,21 @@ const PROYECTOS = [
   {
     titulo: "Lluvia",
     seccion: "juegos",
-    emoji: "🌧️",
-    color: "#3b82f6",
-    estado: "En desarrollo · 5.ª temporada",
+    emoji: "☀️",
+    color: "#eab308",
+    estado: "En desarrollo · se juega en PC",
     destacado: true,
     resumen:
-      "Ocho jugadores, cada uno en su arena bajo la lluvia de Aguaverde. Armás tu kit con habilidades de cualquier " +
-      "personaje, sobrevivís hordas, apilás ítems y peleás duelos con reglas locas mientras los demás apuestan.",
-    hechoCon: "JavaScript · hecho con Claude",
-    links: [],
+      "Un shooter visto desde arriba en las calles de verdad de San Miguel (Buenos Aires), todo a escala. El sol " +
+      "empezó a brillar amarillo y la gente mutó: jugás solo, con una Glock, contra zombis y jefes. La ciudad sale de " +
+      "OpenStreetMap, con casas, patios, autos, árboles y un minimapa con el nombre de la calle. " +
+      "Controles: WASD para moverte, mouse para apuntar, clic sostenido para disparar, R para recargar. " +
+      "Lo próximo: entrar a los edificios, más armas y lugares reales con historia.",
+    hechoCon: "JavaScript · OpenStreetMap · hecho con Claude",
+    links: [
+      { texto: "Jugar", url: "https://matiaslcsm-rgb.github.io/lluvia/" },
+      { texto: "Código", url: "https://github.com/matiaslcsm-rgb/lluvia" },
+    ],
   },
   {
     titulo: "MATCH",
