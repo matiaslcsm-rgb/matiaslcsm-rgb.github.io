@@ -30,6 +30,7 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 - **Modo carrera:** 25 eventos en 5 zonas, con un jefe en cada una
 - **Seis modos:** circuito, sprint, picada con cambios, derrape, eliminación y duelo
 - **Balbín cuadra por cuadra:** frentes, alturas y colores según las fotos de la calle entre José María Paz y Muñoz, con gente, ciruelos, colectivos amarillos y barreras en las vías
+- **Perón cuadra por cuadra:** de Rodríguez Peña a España, según fotos de noche, con el arbolado, las garitas de las esquinas, el carril de colectivos y los coches parados en las paradas
 - **Cuatro lugares modelados aparte:** el castillo de colores de la Feria Persa, el frente y la guardia del Hospital Larcade, el shopping Terrazas de Mayo con su estacionamiento y la estación General Lemos con andenes y trenes
 - **Mano real de las calles:** el sentido de circulación sale de OpenStreetMap (754 tramos de una sola mano). Las pistas lo respetan y el tránsito también; al revés puede quedar algún tramo a contramano
 - **Seis autos, seis manejos:** tracción delantera, trasera o en las cuatro, peso, frenos y dirección propios

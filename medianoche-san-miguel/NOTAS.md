@@ -12,6 +12,7 @@
 - Eventos, recorridos, premios y metas: `CAP` en `carrera.js`. Cada recorrido se escribe como esquinas, por ejemplo `Bal×Sar`
 - Pistas de lugares: `LUG` en `carrera.js`; una esquina también se puede escribir `@x,z`. Variantes: `variantes`
 - Hasta dónde llega el mapa: `BX` en `herramientas/hornear.js`, y la grilla del relieve en `hornear_relieve.js`
+- Frentes de Perón: `PERON` en `ciudad.js`, mismo formato que `BALBIN`, en el sentido de la calle. De España a Pringles no hay fotos en Mapillary (diciembre de 2026). El largo de cada frente es estimado. `GARITA`: garitas de las esquinas. `colectivoEn`: dónde hay un colectivo parado; los rivales y el tránsito lo esquivan con `trk.bon`
 - Feria, hospital, shopping y Lemos: `sitios.js`. Formas y colores mirando fotos; medidas sobre la planta del mapa. El orden exacto de torres y colores del castillo, los interiores, el lugar del tótem y de la escultura del shopping y el largo de los andenes son aproximados. Lemos está como antes de la obra de renovación. `ABIERTO` y `RESERVA` en `ciudad.js`: muretes bajos y ambulancias fijas
 - Mano de las calles: `MANOS` en `ciudad.js`, un valor por tramo de `MAPA.ways` en el mismo orden. Si se vuelve a hornear el mapa hay que rehacerla. `w.gem`: avenida de dos calzadas. `trazar` en `carrera.js` busca el recorrido con menos contramano
 - Progresión inspirada en los dos Underground: `SPO` (contratos), `TAPA` (tapas) y `RIT` (cámara lenta y golpes de campo visual) en `sensaciones.js`; `jefeEst` (estilo que pide cada jefe) en `carrera.js`. Sponsors y revista son inventados
