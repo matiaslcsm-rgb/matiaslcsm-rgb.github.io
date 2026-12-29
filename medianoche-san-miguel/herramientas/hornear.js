@@ -3,14 +3,21 @@
 'use strict';
 const vm=require('vm'),fs=require('fs'),[,,LL,OUT]=process.argv;
 const c={};c.window=c;c.self=c;vm.createContext(c);vm.runInContext(fs.readFileSync(LL+'/data/map-sanmiguel.js','utf8'),c);
-const m=c.Lluvia.data.maps.sanmiguel,OX=6110,OY=4704,BX=[-1610,-1400,1590,1400];
+const m=c.Lluvia.data.maps.sanmiguel,OX=6110,OY=4704,BX=[-2950,-1800,1800,1700];
 const P2=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i]/2-OX,a[i+1]/2-OY]);return o};
 const inb=(p,k=0)=>p[0]>BX[0]-k&&p[0]<BX[2]+k&&p[1]>BX[1]-k&&p[1]<BX[3]+k;
 // ---- calles → grafo
-const HW={primary:7.6,secondary:7,tertiary:5.4,residential:4.6,living_street:4.2,unclassified:4.6,primary_link:4.6,secondary_link:4.6,tertiary_link:4.6};
+const HW={primary:7.6,secondary:7,tertiary:5.4,residential:4.6,living_street:4.2,unclassified:4.6,primary_link:4.6,secondary_link:4.6,tertiary_link:4.6,paseo:3.3};
 const nodes=new Map(),adj=[],pos=[];const nid=p=>{const k=Math.round(p[0]*2)+','+Math.round(p[1]*2);if(!nodes.has(k)){nodes.set(k,pos.length);pos.push(p);adj.push([])}return nodes.get(k)};
 let E=[];const add=(a,b,n,t)=>{if(a==b||E.some(e=>0))return;E.push({a,b,n,t})};
-for(const[t,n,a]of m.roads){if(!HW[t]||(t=='living_street'&&(!n||/interna/i.test(n)))||/interna/i.test(n))continue;const p=P2(a);for(let i=0;i<p.length-1;i++)if(inb(p[i])&&inb(p[i+1]))add(nid(p[i]),nid(p[i+1]),n,t)}
+// paseos que se pueden correr: el corredor aeróbico y las diagonales de la plaza
+const PLZ='Plaza Sarmiento',PASEO=m.roads.filter(r=>/cycleway/.test(r[0])&&/^Corredor Aeróbico Municipal$/.test(r[1])).map(r=>['paseo','Corredor Aeróbico',r[2]]),aCru=[];
+for(const p of[[[-83,-12],[-52,-4],[-24,-5]],[[-24,-5],[-20,1],[-15,6],[-7.5,9]],[[-7.5,9],[-1,6],[4,1],[7,-7]],[[7,-7],[3,-14],[-2,-19],[-9.5,-22.5]],[[-9.5,-22.5],[-17,-18],[-22,-12],[-24,-5]],[[7,-7],[34,-7],[60,-6]],[[-9.5,-22.5],[-13,-55],[-19,-78]],[[-7.5,9],[-4,36],[-9.5,66]]]){const q=[];p.forEach(v=>q.push((v[0]+OX)*2,(v[1]+OY)*2));PASEO.push(['paseo',PLZ,q])}
+for(const q of[[-83,-12],[60,-6],[-19,-78],[-9.5,66]])aCru.push(q);
+for(const[t,n,a]of[...m.roads,...PASEO]){if(!HW[t]||(t=='living_street'&&(!n||/interna/i.test(n)))||/interna/i.test(n))continue;const p=P2(a);for(let i=0;i<p.length-1;i++)if(inb(p[i])&&inb(p[i+1]))add(nid(p[i]),nid(p[i+1]),n,t)}
+// cada boca de la plaza se une al cruce de calles más cercano; las puntas del corredor, a la calle que tengan al lado
+const unir=(q,R)=>{const a=nid(q);let b=-1,d=R;const g=pos.map(()=>0);E.forEach(e=>{if(e.t!='paseo'){g[e.a]++;g[e.b]++}});pos.forEach((p,i)=>{if(i==a||!g[i])return;const e=Math.hypot(p[0]-q[0],p[1]-q[1])-(g[i]>2?14:0);if(e<d){d=e;b=i}});if(b>=0)add(a,b,E.find(e=>e.a==a||e.b==a).n,'paseo');else console.log('sin unir',q)};
+aCru.forEach(q=>unir(q,60));{const g={};E.forEach(e=>{if(e.n=='Corredor Aeróbico'){g[e.a]=(g[e.a]||0)+1;g[e.b]=(g[e.b]||0)+1}});const cal=new Set;E.forEach(e=>{if(e.t!='paseo'){cal.add(e.a);cal.add(e.b)}});for(const i in g)if(g[i]==1&&!cal.has(+i))unir(pos[i],70)}
 const seen=new Set();E=E.filter(e=>{const k=Math.min(e.a,e.b)+'_'+Math.max(e.a,e.b);if(seen.has(k))return 0;seen.add(k);return 1});
 // contraer tramos cortísimos
 const par=pos.map((_,i)=>i),fnd=i=>par[i]==i?i:(par[i]=fnd(par[i]));const deg0=pos.map(()=>0);E.forEach(e=>{deg0[e.a]++;deg0[e.b]++});
@@ -47,9 +54,9 @@ const r2=v=>Math.round(v*2);const enc=p=>{const o=[];let x=0,y=0;p.forEach(q=>{c
 const nm=new Map(),NP=[];const ni=i=>{if(!nm.has(i)){nm.set(i,NP.length/2);NP.push(r2(pos[i][0]),r2(pos[i][1]))}return nm.get(i)};
 const names=[...new Set(C.map(c=>c.n))],types=Object.keys(HW);
 const ways=C.map(c=>[names.indexOf(c.n),types.indexOf(c.t),ni(c.p[0]),ni(c.p.at(-1)),enc(c.p.slice(1,-1).map(i=>pos[i]))]);
-const parks=m.parks.map(p=>[p[0],p[1],P2(p[2])]).filter(p=>p[2].some(q=>inb(q))&&Math.abs(area(p[2]))>150).map(p=>[p[0],p[1],enc(p[2])]);
+const parks=m.parks.concat(m.landuse.filter(l=>l[0]=='cemetery').map(l=>['cemetery',l[1],l[2]])).map(p=>[p[0],p[1],P2(p[2])]).filter(p=>p[2].some(q=>inb(q))&&Math.abs(area(p[2]))>150).map(p=>[p[0],p[1],enc(p[2])]);
 const rail=m.rail.map(r=>[r[1],P2(r[2])]).filter(r=>r[1].some(q=>inb(q,80))&&/San Mart|Urquiza/.test(r[0])).map(r=>[r[0],enc(r[1])]);
-const out={box:BX,names,types,hw:types.map(t=>HW[t]),nodes:NP,ways,parks,rail,sigs,b:B.map(b=>[b.k,b.f,b.r,b.s,...enc(b.p)])};
+const out={box:BX,names,types:types.map(t=>t=='paseo'?'living_street':t),hw:types.map(t=>HW[t]),nodes:NP,ways,parks,rail,sigs,b:B.map(b=>[b.k,b.f,b.r,b.s,...enc(b.p)])};
 fs.writeFileSync(OUT,'// Centro de San Miguel, Buenos Aires. Unidades: medio metro; (0,0) es el centro de la plaza; x al este, y al sur.\n// © colaboradores de OpenStreetMap (ODbL); Overture Maps Foundation (ODbL); contornos de Google Open Buildings (CC BY 4.0)\n// y Microsoft ML Building Footprints (ODbL); alturas de Google Open Buildings 2.5D Temporal 2023 (CC BY 4.0).\n// Lo genera herramientas/hornear.js.\nwindow.MAPA='+JSON.stringify(out)+';\n');
 const d={};ways.forEach(w=>{d[w[2]]=(d[w[2]]||0)+1;d[w[3]]=(d[w[3]]||0)+1});
 console.log({ways:ways.length,nodes:NP.length/2,bld:B.length,drop,push,parks:parks.length,rail:rail.length,kb:fs.statSync(OUT).size/1024|0,deg:Object.values(d).reduce((o,v)=>(o[v]=(o[v]||0)+1,o),{}),sign:B.filter(b=>b.s>=0).length});
