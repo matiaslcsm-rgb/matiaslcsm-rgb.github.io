@@ -148,7 +148,7 @@ h1{margin:0;font:italic 800 clamp(34px,8.4vw,66px)/.84 var(--tip);letter-spacing
 // Carga en orden y con avance visible. Si algo falla, lo dice en pantalla.
 {const L=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','mapa.js','relieve.js','lugares.js','ciudad.js','efectos.js','autos.js','taller.js','musica.js','pista.js','carrera.js'],T=['el motor 3D','el mapa','el relieve','la catedral','las calles','los efectos','los autos','el taller','la radio','la pista','las carreras'],b=document.getElementById('go');
 const mal=t=>{b.textContent='No se pudo cargar '+t+'. Recargá la página.'};
-const sig=i=>{if(i==L.length)return;b.textContent='Cargando '+T[i]+'…';const s=document.createElement('script');s.src=L[i]+(i?'?v=7':'');s.onload=()=>setTimeout(()=>sig(i+1),20);s.onerror=()=>mal(T[i]);document.body.append(s)};
+const sig=i=>{if(i==L.length)return;b.textContent='Cargando '+T[i]+'…';const s=document.createElement('script');s.src=L[i]+(i?'?v=8':'');s.onload=()=>setTimeout(()=>sig(i+1),20);s.onerror=()=>mal(T[i]);document.body.append(s)};
 addEventListener('error',e=>{if(b.disabled&&e.message)mal('el juego en este navegador')});sig(0)}
 </script>
 </body>

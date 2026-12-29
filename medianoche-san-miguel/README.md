@@ -29,6 +29,7 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 - **Cosas que vuelan:** conos, tachos, caballetes, sillas y cajones; la chapa del auto se abolla con los golpes
 - **Modo carrera:** 25 eventos en 5 zonas, con un jefe en cada una
 - **Seis modos:** circuito, sprint, picada con cambios, derrape, eliminación y duelo
+- **Balbín cuadra por cuadra:** frentes, alturas y colores según las fotos de la calle entre José María Paz y Muñoz, con gente, ciruelos, colectivos amarillos y barreras en las vías
 - **Lugares de San Miguel:** once pistas abiertas desde el principio, por el medio de la plaza, las vías, Perón y Balbín, el corredor aeróbico, la feria persa, el hospital Larcade, la estación Lemos, Terrazas de Mayo, Gaspar Campos y el cementerio
 - **Variantes y atajos:** caminos marcados en naranja para esquivar el tránsito, y plazas que se cruzan por adentro
 - **Carrera rápida:** ida o vuelta, clima, tránsito y un generador de circuitos

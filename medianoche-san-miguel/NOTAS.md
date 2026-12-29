@@ -12,6 +12,7 @@
 - Eventos, recorridos, premios y metas: `CAP` en `carrera.js`. Cada recorrido se escribe como esquinas, por ejemplo `Bal×Sar`
 - Pistas de lugares: `LUG` en `carrera.js`; una esquina también se puede escribir `@x,z`. Variantes: `variantes`
 - Hasta dónde llega el mapa: `BX` en `herramientas/hornear.js`, y la grilla del relieve en `hornear_relieve.js`
+- Frentes de Balbín: `BALBIN` en `ciudad.js` (de una esquina a la siguiente, vereda izquierda y derecha). Gente: final de `pista.js`
 - Autos y piezas: `CARS`, `PARTS` y `PRECIO` en `autos.js`
 - Manejo: `rodar` en `carrera.js` (`AGA` es el agarre general)
 - Esquinas copiadas de la realidad: `VISTOS` en `ciudad.js`

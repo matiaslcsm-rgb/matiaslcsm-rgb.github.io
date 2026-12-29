@@ -255,7 +255,7 @@ function autoLibre(t,dt){if(!t.w||Math.hypot(t.x-pl.x,t.z-pl.z)>400){if(!nacer(t
   if(q<=.2){const ni=t.dir>0?t.w.b:t.w.a,n=N[ni],op=n.w.filter(w=>w!=t.w&&w.a!=w.b&&w.t!='living_street'&&w.len>26&&(!w.mano||(w.a==ni?w.mano>0:w.mano<0)));if(!op.length){t.w=null;t.x=1e5;return}const w=op[Math.random()*op.length|0],d=w.a==ni?1:-1,P={x:t.x,z:t.z};t.w=w;t.dir=d;t.u=d>0?w.t0+.5:w.len-w.t1-.5;const r=sobre(w,t.u),o2=carril(t)*d,Q={x:r.x-r.dz*o2,z:r.z+r.dx*o2};const l=Math.hypot(Q.x-P.x,Q.z-P.z);let cx=P.x+s*l*.5,cz=P.z+k*l*.5;t.cr={p:P,q:Q,c:{x:cx,z:cz},u:0,l:Math.max(4,l*1.08)}}}
 
 // autos estacionados: cajas fijas, sólo se miran las zonas pegadas al jugador
-function estacionados(dt){if(ev.t=='picada'||pl.tun)return;const vistas=new Set;for(const a of[-24,24])for(const b of[-24,24]){const Z=ZONA.get(zk(pl.x+a,pl.z+b));if(!Z||!Z.on||vistas.has(Z))continue;vistas.add(Z);for(const e of Z.est){const dx=pl.x-e.x,dz=pl.z-e.z;if(dx*dx+dz*dz<49){e.y??=altura(e.x,e.z);const c=chocarAuto(e,0,e.m.l/2+2,e.m.w/2+.86,dt,0);if(c>3)alarma(e)}}}}
+function estacionados(dt){if(ev.t=='picada'||pl.tun)return;const vistas=new Set;for(const a of[-24,24])for(const b of[-24,24]){const Z=ZONA.get(zk(pl.x+a,pl.z+b));if(!Z||!Z.on||vistas.has(Z))continue;vistas.add(Z);for(const e of Z.est){const dx=pl.x-e.x,dz=pl.z-e.z;if(dx*dx+dz*dz<49){e.y??=altura(e.x,e.z);const c=chocarAuto(e,0,e.m.l/2+2,e.m.w/2+.86,dt,0);if(c>3&&!e.bon)alarma(e)}}}}
 const alarma=e=>{if((e.al||0)>reloj)return;e.al=reloj+6;if(AC)for(let i=0;i<8;i++)nota(AC.currentTime+.25+i*.34,.16,'square',i%2?740:988,.028)};
 
 /* ---------- EVENTOS EN LA CALLE (manejo libre) ---------- */
@@ -344,7 +344,7 @@ function paso(dt){reloj+=dt;semaforos(reloj);if(msgT>0&&(msgT-=dt)<=0)decir('');
   if(mode=='race'&&!drag){if(Math.abs(pl.v)<1.6&&(touch||inp.g)&&!inp.b)trab+=dt;else trab=0;if(trab>2.4){trab=0;reubicar()}}
   // rebufo: pegarse atrás de un rival
   let rb=0;if(mode=='race'&&!drag&&pl.v>20)ai.forEach(a=>{const dx=a.x-pl.x,dz=a.z-pl.z,s=Math.sin(pl.h),c=Math.cos(pl.h),lz=dx*s+dz*c;if(lz>4&&lz<17&&Math.abs(dx*c-dz*s)<1.5)rb=1});pl.reb=lerp(pl.reb||0,rb,dt*2.5);if(rb)pl.nit=Math.min(1,pl.nit+dt*.05);
-  cosas(dt);transito(dt);estacionados(dt);if(mode=='race')reglas();huella(pl,dt);posar(pl,dt);ai.forEach(a=>posar(a,dt));particulas(dt)}
+  cosas(dt);gente(dt);transito(dt);estacionados(dt);if(mode=='race')reglas();huella(pl,dt);posar(pl,dt);ai.forEach(a=>posar(a,dt));particulas(dt)}
 let esperaLarg=0,trab=0;
 function evitar(a){for(const t of tran){const d=t.s-a.sp;if(d>0&&d<55&&Math.abs(t.off-(a.to??a.off))<2){const h=trk.at(a.idx).hw/7,L=[-5,-1.7,1.7,5].map(v=>v*h).filter(v=>Math.abs(v-t.off)>2&&!tran.some(q=>q.s-a.sp>0&&q.s-a.sp<55&&Math.abs(q.off-v)<2));if(L.length)a.to=L.sort((p,q)=>Math.abs(p-a.off)-Math.abs(q-a.off))[0]}}}
 function reglas(){const D=trk.dist;if(!trk.ab)pl.vuelta=Math.max(pl.vuelta,Math.floor(pl.tot/trk.len));ai.forEach(a=>{if(!a.done&&!a.fuera&&a.tot>=D)a.done=time});
