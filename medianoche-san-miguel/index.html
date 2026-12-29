@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Medianoche San Miguel</title>
+<meta name="claude:search" content="Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires, con las calles, los edificios y las alturas reales de la ciudad. Tiene modo carrera con 25 eventos: circuito, sprint, picada con cambios, derrape, eliminación y duelos contra jefes. Autos estilo años 90 para tunear, tránsito con colectivos, lluvia, neblina y manejo libre. Arcade street racing game with car tuning.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1213">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f3f6ee;--acid:#c8f135;--sod:#ffa63d;--bg:#0b1213;--gris:#b4c2be;--tip:'Barlow Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:600 17px/1.2 var(--tip);overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#fx{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 46%,#0000 42%,#37d6ff30 76%,#c9f4ff66 100%);mix-blend-mode:screen}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas><div id="fx"></div>
+
+<style>
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;background:linear-gradient(#0b1213cc,#0b121300 24%,#0b121300 40%,#0b1213e6 66%)}
+#menu>*{pointer-events:auto}
+#top{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 18px 0}
+h1{margin:0;font:italic 800 clamp(40px,9.6vw,76px)/.86 var(--tip);text-shadow:0 2px 24px #000a}
+#cash{font:italic 800 30px/1 var(--tip);color:var(--acid);white-space:nowrap;text-shadow:0 1px 8px #000}
+#pan{width:100%;max-width:800px;margin:0 auto;padding:0 14px 12px;display:grid;gap:8px}
+.view{display:grid;gap:8px}
+.opts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.opts button{min-height:44px;padding:4px 6px;background:#1b2729e0;border-radius:3px;line-height:1.05;font-size:17px}
+.opts small{display:block;font-size:14px;color:var(--gris);font-weight:600}
+.opts button[aria-pressed=true]{background:var(--acid);color:#10160a}
+.opts button[aria-pressed=true] small{color:#33400c}
+.opts button.no{opacity:.6}
+.opts .jefe{grid-column:1/-1}.opts .jefe:not([aria-pressed=true]){background:#4a1a22e6}
+.g2{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+#tabs{background:#0b1213d9;border-radius:3px;gap:0}#tabs button{background:none;font-size:18px;padding:0}#tabs button[aria-pressed=true]{background:var(--ink);color:#10160a}
+#pv{display:flex;gap:12px;align-items:center}#mm{width:104px;height:104px;flex:none;background:#0b1213c0;border-radius:3px}
+#tn{margin:0 0 4px;font:italic 800 26px/1 var(--tip)}#tl{margin:0;color:#d5dfdb}
+#zo{display:flex;align-items:center;gap:6px}#zo button{width:44px;height:44px;background:#1b2729e0;border-radius:3px;font-size:22px}#zo div{flex:1;text-align:center;font-size:20px}#zo small{display:block;font-size:15px;color:var(--gris)}
+#rl{max-height:150px;grid-auto-rows:max-content;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+.sw{display:flex;gap:4px;align-items:center}.sw span{width:62px;flex:none}.sw button{flex:1;height:44px;display:grid;place-items:center}.sw i{width:100%;height:26px;border-radius:3px;display:block;border:2px solid #0008}.sw button[aria-pressed=true] i{border-color:#fff;height:36px}
+#ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:16px}#ba b{display:block;height:7px;background:#0b1213c0;margin-top:3px}#ba i{display:block;height:100%;background:var(--sod)}
+.aj{display:grid;grid-template-columns:84px 1fr;align-items:center;margin-bottom:6px}
+#bor,#otra{min-height:44px;background:#26363a;border-radius:3px}
+#go{min-height:56px;background:var(--sod);color:#1c0f00;font:italic 800 30px/1 var(--tip);border-radius:3px}#go:disabled{background:#3a4346;color:#aab6b2;cursor:default}
+#cred{margin:0;font-size:13px;color:var(--gris);text-align:center}#cred a{color:inherit}
+@media(max-width:420px){#rl button,#ev button{font-size:16px}#cl button,#tt button,#di button{font-size:15px;padding:4px 2px}}
+</style>
+<div id="menu">
+  <div id="top"><h1>Medianoche <br>San Miguel</h1><b id="cash"></b></div>
+  <div id="pan">
+    <div class="opts" id="tabs"></div>
+    <div id="pv"><canvas id="mm" width="236" height="236"></canvas><div><p id="tn"></p><p id="tl"></p></div></div>
+    <div id="vc" class="view" hidden><div id="zo"><button id="c0" aria-label="Zona anterior">‹</button><div><span id="cn"></span><small id="cx"></small></div><button id="c1" aria-label="Zona siguiente">›</button></div><div class="opts g2" id="ev"></div></div>
+    <div id="vr" class="view" hidden><div class="opts g2" id="rl"></div><div class="opts" id="di"></div><div class="opts" id="cl"></div><div class="opts" id="tt"></div><button id="otra">Generar otra pista</button></div>
+    <div id="va" class="view" hidden><div class="opts g3" id="ca"></div><div id="ba"></div><div class="sw" id="co"><span>Pintura</span></div><div class="sw" id="ne"><span>Neón</span></div></div>
+    <div id="vt" class="view" hidden><div class="opts g3" id="pa"></div><div class="opts" id="op"></div></div>
+    <div id="vs" class="view" hidden><div id="aj"></div><button id="bor">Borrar mi progreso</button></div>
+    <button id="go" disabled>Cargando la ciudad…</button>
+    <p id="cred">Mapa © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> y Overture Maps. Los nombres de los comercios son genéricos.</p>
+  </div>
+</div>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 6px #000c}
+#pos{position:absolute;left:16px;top:58px;font:italic 800 56px/.85 var(--tip);font-variant-numeric:tabular-nums}#pos small{font-size:24px;opacity:.8}
+#info{position:absolute;left:18px;top:112px;font-size:19px;font-variant-numeric:tabular-nums;white-space:pre}
+.libre #info{top:62px}
+#map{position:absolute;right:10px;top:58px;width:130px;height:130px}
+#tools{position:absolute;left:12px;right:12px;top:8px;display:flex;gap:6px;justify-content:space-between;pointer-events:auto}
+#tools button{height:44px;padding:0 14px;background:#0b1213b8;border-radius:3px}
+#msg{position:absolute;left:0;right:0;top:27%;text-align:center;font:italic 800 clamp(56px,17vw,130px)/.9 var(--tip)}
+#sub{position:absolute;left:0;right:0;top:22%;text-align:center;font:italic 700 27px/1 var(--tip);color:var(--acid)}
+#pre{position:absolute;left:0;right:0;top:30%;text-align:center;padding:16px;background:#0b1213c0}#pre b{display:block;font:italic 800 42px/1 var(--tip)}#pre span{display:block;margin-top:6px;font-size:20px}#pre i{display:block;margin-top:6px;font-size:17px;font-style:normal;color:var(--gris)}
+#gir{position:absolute;left:50%;top:16%;width:58px;height:44px;margin-left:-29px}#gir path{fill:none;stroke:var(--sod);stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+#dash{position:absolute;right:18px;bottom:18px;text-align:right;width:180px}
+#spd{font:italic 800 74px/.8 var(--tip);font-variant-numeric:tabular-nums}#spd small{font-size:20px;margin-left:4px}
+#bar{height:11px;margin-top:8px;background:#0b1213a8;transform:skewX(-18deg);overflow:hidden}#bar i{display:block;height:100%;width:100%;transform-origin:0 0;background:#37d6ff}
+#st{position:absolute;left:50%;top:11px;transform:translateX(-50%);white-space:nowrap;padding:6px 12px;background:#174a9c;border:2px solid #fff;border-radius:3px;font-size:18px;text-shadow:none}
+#rpm{position:absolute;left:50%;top:36%;width:min(86vw,420px);transform:translateX(-50%)}
+#rp{position:relative;height:30px;background:linear-gradient(90deg,#2b383bd9 0 67%,#8a7a1fd9 67% 78%,#3fb53a 78% 89.6%,#c4261d 89.6%);border:2px solid #0b1213}
+#rn{position:absolute;top:-7px;bottom:-7px;width:5px;margin-left:-2px;background:#fff}
+#rg{position:absolute;right:0;top:-52px;font:italic 800 46px/1 var(--tip)}#rpm.ya #rg{color:var(--acid)}
+#rc{height:5px;margin-top:5px;background:#0b1213a8}#rh{height:100%;width:0;background:#ff5a36}
+#ir{position:absolute;left:50%;bottom:36%;transform:translateX(-50%);pointer-events:auto;min-height:56px;padding:0 22px;background:var(--acid);color:#10160a;font:italic 800 26px/1 var(--tip);border-radius:3px;text-shadow:none;max-width:90vw}
+#pad{position:absolute;inset:auto 0 0;height:200px;display:none;pointer-events:none}
+#pad>*{position:absolute;pointer-events:auto;touch-action:none;background:#dfe9e424;border:2px solid #ffffff55;display:grid;place-items:center}
+#steer{left:12px;bottom:18px;width:min(43vw,250px);height:108px;border-radius:54px;grid-template-columns:1fr 1fr}#steer svg{width:34px;height:34px;fill:#fff}
+#pad .on{background:#dfe9e46b}
+#bn,#bd,#bb{border-radius:50%;font-size:17px;font-style:italic;font-weight:700}
+#bn{right:14px;bottom:108px;width:80px;height:80px;border-color:#37d6ff}#bd{right:104px;bottom:64px;width:80px;height:80px;border-color:var(--sod)}#bb{right:14px;bottom:18px;width:80px;height:80px}
+#bd::after{content:'Derrape'}.drag #bd::after{content:'Cambio'}.drag #bd{background:#ffa63d59}.drag #bb{display:none}
+.touch #pad{display:block}.touch #dash{bottom:206px}.touch #spd{font-size:58px}
+.capa{position:fixed;inset:0;display:grid;place-content:center;gap:10px;background:#0b1213d1;padding:18px;overflow:auto}
+.capa h2{margin:0;font:italic 800 58px/.9 var(--tip)}.capa>button{min-height:50px;background:#26363a;border-radius:3px;font-size:21px}
+#end ol{margin:4px 0 6px;padding:0;list-style:none;width:min(86vw,400px)}#end li{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;font-size:22px;font-variant-numeric:tabular-nums}#end li.me{background:var(--acid);color:#10160a}
+#pz{margin:0 0 6px;font-size:20px;line-height:1.25;color:var(--acid);max-width:min(86vw,400px)}
+.capa #ag,.capa #p1{background:var(--sod);color:#1c0f00}
+#pa2{width:min(88vw,400px)}
+@media(min-width:900px) and (min-height:521px){#menu{background:linear-gradient(90deg,#0b1213d9 0 30%,#0b121300 62%)}#pan{margin:0;width:500px;padding:0 0 22px 24px}#top{padding:22px 26px 0 24px}#cred{text-align:left}}
+@media(orientation:landscape) and (max-height:520px){
+ #menu{background:linear-gradient(90deg,#0b1213e6 0 52%,#0b121300 80%);display:block;overflow:auto}#top{width:min(56vw,480px);padding:8px 14px 6px}h1 br{display:none}h1{font-size:28px}#cash{font-size:24px}#pan{margin:0;width:min(56vw,480px);gap:6px}#mm{width:84px;height:84px}#rl{max-height:96px}
+ .touch #dash{bottom:auto;top:54px;right:50%;transform:translateX(50%);text-align:center}#go{position:sticky;bottom:0}#spd{font-size:54px}#map{width:112px;height:112px}#msg{top:42%;font-size:70px}#sub{top:35%}#gir{top:34%;left:36%}#rpm{top:44%}#pre{top:34%}.capa h2{font-size:40px}.capa>button{min-height:44px}}
+</style>
+<div id="hud" hidden>
+  <div id="tools"><button id="pbt">Pausa</button><button id="cam">Cámara</button></div>
+  <div id="pos"></div><div id="info"></div>
+  <canvas id="map" width="260" height="260"></canvas>
+  <svg id="gir" viewBox="0 0 58 44" hidden><path d="M8 40V20a8 8 0 0 1 8-8h30M36 4l11 8-11 8"/></svg>
+  <div id="sub"></div><div id="msg"></div><div id="pre" hidden></div>
+  <div id="rpm" hidden><div id="rg">1ª</div><div id="rp"><i id="rn"></i></div><div id="rc"><div id="rh"></div></div></div>
+  <button id="ir" hidden></button>
+  <div id="st"></div>
+  <div id="dash"><div id="spd"><span id="kmh">0</span><small>km/h</small></div><div id="bar"><i id="nb"></i></div></div>
+  <div id="pad">
+    <div id="steer"><svg viewBox="0 0 24 24"><path d="M17 3 5 12l12 9z"/></svg><svg viewBox="0 0 24 24"><path d="m7 3 12 9-12 9z"/></svg></div>
+    <div id="bn">Nitro</div><div id="bd"></div><div id="bb">Freno</div>
+  </div>
+</div>
+<div id="pau" class="capa" hidden><h2>Pausa</h2><button id="p1">Seguir</button><button id="p2">Empezar de nuevo</button><button id="p3">Volver a la calle</button><button id="p4">Salir al menú</button><div id="pa2"></div></div>
+<div id="end" class="capa" hidden><h2 id="et"></h2><ol id="el"></ol><p id="pz"></p><button id="ag">Otra vez</button><button id="ga">Volver al menú</button></div>
+
+<script>
+// Carga en orden y con avance visible. Si algo falla, lo dice en pantalla.
+{const L=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','mapa.js','lugares.js','ciudad.js','autos.js','carrera.js'],T=['el motor 3D','el mapa','la catedral','las calles','los autos','las carreras'],b=document.getElementById('go');
+const mal=t=>{b.textContent='No se pudo cargar '+t+'. Recargá la página.'};
+const sig=i=>{if(i==L.length)return;b.textContent='Cargando '+T[i]+'…';const s=document.createElement('script');s.src=L[i];s.onload=()=>setTimeout(()=>sig(i+1),20);s.onerror=()=>mal(T[i]);document.body.append(s)};
+addEventListener('error',e=>{if(b.disabled&&e.message)mal('el juego en este navegador')});sig(0)}
+</script>
+</body>
+</html>
