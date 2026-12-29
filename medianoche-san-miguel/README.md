@@ -30,6 +30,7 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 - **Modo carrera:** 25 eventos en 5 zonas, con un jefe en cada una
 - **Seis modos:** circuito, sprint, picada con cambios, derrape, eliminación y duelo
 - **Balbín cuadra por cuadra:** frentes, alturas y colores según las fotos de la calle entre José María Paz y Muñoz, con gente, ciruelos, colectivos amarillos y barreras en las vías
+- **Cuatro lugares modelados aparte:** el castillo de colores de la Feria Persa, el frente y la guardia del Hospital Larcade, el shopping Terrazas de Mayo con su estacionamiento y la estación General Lemos con andenes y trenes
 - **Lugares de San Miguel:** once pistas abiertas desde el principio, por el medio de la plaza, las vías, Perón y Balbín, el corredor aeróbico, la feria persa, el hospital Larcade, la estación Lemos, Terrazas de Mayo, Gaspar Campos y el cementerio
 - **Variantes y atajos:** caminos marcados en naranja para esquivar el tránsito, y plazas que se cruzan por adentro
 - **Carrera rápida:** ida o vuelta, clima, tránsito y un generador de circuitos
@@ -47,6 +48,7 @@ El progreso se guarda en el navegador (`localStorage`).
 | --- | --- |
 | `index.html` | Pantallas y estilos |
 | `ciudad.js` | Calles, edificios, luces y reflejos |
+| `sitios.js` | Feria Persa, Hospital Larcade, Terrazas de Mayo y estación Lemos |
 | `efectos.js` | Resplandor, barrido de velocidad y color |
 | `autos.js` | Autos, piezas y tránsito |
 | `taller.js` | El taller y su cámara |

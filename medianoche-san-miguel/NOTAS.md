@@ -12,6 +12,7 @@
 - Eventos, recorridos, premios y metas: `CAP` en `carrera.js`. Cada recorrido se escribe como esquinas, por ejemplo `Bal×Sar`
 - Pistas de lugares: `LUG` en `carrera.js`; una esquina también se puede escribir `@x,z`. Variantes: `variantes`
 - Hasta dónde llega el mapa: `BX` en `herramientas/hornear.js`, y la grilla del relieve en `hornear_relieve.js`
+- Feria, hospital, shopping y Lemos: `sitios.js`. Formas y colores mirando fotos; medidas sobre la planta del mapa. El orden exacto de torres y colores del castillo, los interiores, el lugar del tótem y de la escultura del shopping y el largo de los andenes son aproximados. Lemos está como antes de la obra de renovación. `ABIERTO` y `RESERVA` en `ciudad.js`: muretes bajos y ambulancias fijas
 - Frentes de Balbín: `BALBIN` en `ciudad.js` (de una esquina a la siguiente, vereda izquierda y derecha). Gente: final de `pista.js`
 - Autos y piezas: `CARS`, `PARTS` y `PRECIO` en `autos.js`
 - Manejo: `rodar` en `carrera.js` (`AGA` es el agarre general)
