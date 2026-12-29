@@ -33,7 +33,11 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 - **Cuatro lugares modelados aparte:** el castillo de colores de la Feria Persa, el frente y la guardia del Hospital Larcade, el shopping Terrazas de Mayo con su estacionamiento y la estación General Lemos con andenes y trenes
 - **Mano real de las calles:** el sentido de circulación sale de OpenStreetMap (754 tramos de una sola mano). Las pistas lo respetan y el tránsito también; al revés puede quedar algún tramo a contramano
 - **Seis autos, seis manejos:** tracción delantera, trasera o en las cuatro, peso, frenos y dirección propios
-- **Dificultad:** rivales tranquilos, normales o picantes; ganarles a los picantes paga más
+- **Dificultad por carrera:** antes de cada una elegís rivales tranquilos, normales o picantes. Cambia cuánto corren, cuánto se equivocan, si te cierran el paso y cuánto pagan
+- **Sponsors:** un contrato por zona, con adelanto y premio al cumplir
+- **Tapas de revista:** cuando el auto llega a cierto estilo, te piden la foto; se cobra y se puede guardar
+- **Piezas que pasan de auto en auto:** lo comprado sirve para todos
+- **Joystick con vibración** (acelerar RT, frenar LT, nitro A, derrape B o RB, cámara Y, pausa Start)
 - **Lugares de San Miguel:** once pistas abiertas desde el principio, por el medio de la plaza, las vías, Perón y Balbín, el corredor aeróbico, la feria persa, el hospital Larcade, la estación Lemos, Terrazas de Mayo, Gaspar Campos y el cementerio
 - **Variantes y atajos:** caminos marcados en naranja para esquivar el tránsito, y plazas que se cruzan por adentro
 - **Carrera rápida:** ida o vuelta, clima, tránsito y un generador de circuitos
@@ -51,6 +55,7 @@ El progreso se guarda en el navegador (`localStorage`).
 | --- | --- |
 | `index.html` | Pantallas y estilos |
 | `ciudad.js` | Calles, edificios, luces y reflejos |
+| `sensaciones.js` | Sponsors, tapas de revista, golpes de cámara, sonidos de contacto y joystick |
 | `sitios.js` | Feria Persa, Hospital Larcade, Terrazas de Mayo y estación Lemos |
 | `efectos.js` | Resplandor, barrido de velocidad y color |
 | `autos.js` | Autos, piezas y tránsito |

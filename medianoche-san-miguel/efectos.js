@@ -8,6 +8,7 @@ const fxLuz=fxMat('uniform sampler2D t;uniform vec2 d;void main(){vec3 c=vec3(0.
  fxFin=fxMat(`uniform sampler2D t,l;uniform float mo,ni,as,ti;void main(){vec2 c=v-vec2(.5,.46);float r=length(c*vec2(as,1.));float k=mo*smoothstep(.2,.85,r);vec3 s=vec3(0.);
  if(k>.002){for(int i=0;i<8;i++){s+=texture2D(t,v-c*k*(float(i)/8.)).rgb;}s/=8.;}else s=texture2D(t,v).rgb;
  s*=mix(vec3(1.),vec3(.93,1.02,1.16),ni*smoothstep(.15,.8,r));
+ if(ni>.02){vec2 q=c*ni*.02*smoothstep(.12,.8,r);s.r+=texture2D(t,v-q).r-texture2D(t,v).r;s.b+=texture2D(t,v+q).b-texture2D(t,v).b;}
  s+=texture2D(l,v).rgb*(.42+ni*.15);
  float y=dot(s,vec3(.3,.59,.11));s=mix(vec3(y),s,1.14);
  s*=mix(vec3(.86,1.02,1.06),vec3(1.07,1.01,.9),smoothstep(.08,.6,y));

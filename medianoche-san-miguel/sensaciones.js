@@ -1,0 +1,67 @@
+/* Medianoche San Miguel — progresión (sponsors y tapas de revista) y sensación de manejo
+   (tiempo, golpes de cámara, sonidos de contacto con el aire, joystick). */
+
+/* ---------- SPONSORS ---------- */
+// un contrato por zona: adelanto en mano y premio al cumplir. Marcas inventadas.
+const SPO=[{n:'Gomería La Esquina',d:'Ganá 2 carreras de la zona',a:1500,p:2500,m:2},{n:'Radio Trasnoche',d:'Llegá al estilo que piden',a:600,p:4000,es:1},{n:'Lubricentro El Turbo',d:'Ganá 2 con rivales picantes',a:0,p:6500,m:2,pic:1}];
+const spEst=z=>[1.5,2.5,4,5.5,7][z],spMult=z=>1+z*.7,spPlata=(v,z)=>Math.round(v*spMult(z)/100)*100;
+const spTexto=(s,z)=>s.es?'Llegá a estilo '+coma(spEst(z)):s.d,coma=v=>v.toFixed(1).replace('.',',');
+function spFirmar(z,i){save.spo[z]={i,n:0,ok:0};save.cash+=spPlata(SPO[i].a,z);audio();caja_()}
+// devuelve lo que se cobra si el contrato se cumple ahora
+function spRevisar(z,gano){const c=save.spo[z];if(!c||c.ok)return 0;const s=SPO[c.i];if(gano&&s.m&&(!s.pic||difC==2))c.n++;if(s.es?estilo(tuneo())>=spEst(z)-.001:c.n>=s.m){c.ok=1;const p=spPlata(s.p,z);save.cash+=p;return p}return 0}
+function spPanel(z){const el=$('sp');el.innerHTML='';el.hidden=!capAb(z);if(el.hidden)return;const c=save.spo[z],t=document.createElement('p');el.append(t);
+  if(!c){t.textContent='Elegí un sponsor para esta zona. Te adelanta plata y paga más si cumplís.';const o=document.createElement('div');o.className='opts g3';SPO.forEach((s,i)=>{const b=document.createElement('button');b.type='button';doble(b,s.n,spTexto(s,z)+' · '+(s.a?plata(spPlata(s.a,z))+' ya, ':'')+plata(spPlata(s.p,z))+' al cumplir');b.onclick=()=>{spFirmar(z,i);menu()};o.append(b)});el.append(o)}
+  else{const s=SPO[c.i];t.textContent=s.n+': '+(c.ok?'contrato cumplido':spTexto(s,z).toLowerCase().replace(/^./,q=>q.toUpperCase())+(s.m?' ('+c.n+' de '+s.m+')':' (tenés '+coma(estilo(tuneo()))+')')+' · '+plata(spPlata(s.p,z)))}}
+
+/* ---------- TAPA DE REVISTA ---------- */
+// el estilo del auto junta tapas; cada una se cobra una sola vez y deja la foto para guardar
+const TAPA=[[2,900],[3.5,1800],[5,3000],[6.5,4800],[8.5,8000]],tapaLista=()=>save.tap<TAPA.length&&estilo(tuneo())>=TAPA[save.tap][0];
+const TITU=['El barrio tiene auto nuevo','Nadie duerme en Muñiz','Vino a quedarse','La noche tiene dueño','El auto del año'];
+function tapa(){const n=save.tap,W2=ren.domElement.width,H2=ren.domElement.height;prob=null;const an=.5,d=7.6;if(cam.view)cam.clearViewOffset();const o=cam.position.clone(),q=cam.quaternion.clone(),f0=cam.fov;cam.position.set(Math.sin(an)*d*.9,1.05,Math.cos(an)*d*.9);cam.fov=Math.min(58,46*Math.max(1,.75*H2/W2*1.6));cam.lookAt(0,.95,0);cam.updateProjectionMatrix();ren.render(TAL,cam);
+  const c=cv(900,1200,g=>{const w=Math.min(W2,H2*.75);g.drawImage(ren.domElement,(W2-w)/2,0,w,Math.min(H2,w/.75),0,0,900,1200);let l=g.createLinearGradient(0,0,0,420);l.addColorStop(0,'#000c');l.addColorStop(1,'#0000');g.fillStyle=l;g.fillRect(0,0,900,420);l=g.createLinearGradient(0,760,0,1200);l.addColorStop(0,'#0000');l.addColorStop(1,'#000d');g.fillStyle=l;g.fillRect(0,760,900,440);
+    g.textAlign='center';g.fillStyle='#c8f135';let k=210;do g.font='italic 800 '+k--+'px '+TIP;while(g.measureText('TRASNOCHE').width>830);g.fillText('TRASNOCHE',450,205);g.fillStyle='#fff';g.font='600 27px '+TIP;g.fillText('AUTOS DE CALLE · SAN MIGUEL · NÚMERO '+(n+1),450,250);g.textAlign='left';g.font='italic 800 76px '+TIP;const pal=TITU[n].split(' ');let li='',y=960;for(const p of pal){if(g.measureText(li+p).width>780){g.fillText(li,56,y);y+=74;li=''}li+=p+' '}g.fillText(li,56,y);g.fillStyle='#ffb52e';g.font='700 38px '+TIP;g.fillText(CARS[save.k].n+' · estilo '+coma(estilo(tuneo())),56,y+58);g.fillStyle='#fff';g.font='600 27px '+TIP;g.fillText('Adentro: '+['cómo bajar un auto sin romperlo','las diez llantas de la avenida','la noche de Balbín en fotos','turbo doble: qué se siente','todas las esquinas, una por una'][n],56,y+100);g.fillStyle='#fff';g.fillRect(712,1068,136,84);g.fillStyle='#000';for(let i=0,x=722;x<836;i++){const w=1+hash(i,n)*4;g.fillRect(x,1076,w,56);x+=w+2+hash(n,i)*3}g.font='600 16px '+TIP;g.fillText('0 2005 00'+(n+1)+' 7',732,1148)});
+  cam.position.copy(o);cam.quaternion.copy(q);cam.fov=f0;cam.updateProjectionMatrix();const el=$('tap');el.hidden=false;const im=$('tapi');im.src=c.toDataURL('image/jpeg',.9);im.alt='Tapa de la revista con tu '+CARS[save.k].n;$('taps').href=im.src;$('tapc').textContent='Cobrar '+plata(TAPA[n][1]);$('tapc').onclick=()=>{save.cash+=TAPA[n][1];save.tap++;el.hidden=true;audio();caja_();menu()};$('tapc').focus({preventScroll:true})}
+
+/* ---------- TIEMPO Y CÁMARA ---------- */
+// ritmo del reloj: se frena un instante en un choque fuerte y al cruzar la meta
+const RIT={v:1,t:0,piso:1,fov:0,fovV:0,lad:0};
+const lento_=(piso,t)=>{if(piso<=RIT.piso||RIT.t<=0){RIT.piso=piso;RIT.t=t}},patada=v=>{RIT.fovV+=v*3.4};
+function ritmo(raw){RIT.t-=raw;const o=RIT.t>0?RIT.piso:1;RIT.v=o<RIT.v?o:lerp(RIT.v,1,1-Math.exp(-raw*7));if(RIT.t<=0)RIT.piso=1;RIT.fovV+=(-RIT.fov*120-RIT.fovV*13)*Math.min(raw,.03);RIT.fov=clamp(RIT.fov+RIT.fovV*Math.min(raw,.03),-7,11);return RIT.v}
+
+/* ---------- SONIDOS ---------- */
+function bucle(type,fr,q){const s=AC.createBufferSource();s.buffer=au.nb;s.loop=true;const b=AC.createBiquadFilter();b.type=type;b.frequency.value=fr;b.Q.value=q;const v=AC.createGain();v.gain.value=0;s.connect(b);b.connect(v);v.connect(au.m);s.start();return[v,b]}
+// ráfaga de ruido con filtro que barre: escape de válvula, arranque del nitro, auto que pasa
+function rafaga(vol,dur,f0,f1,pan,at=.02,q=.8){if(!AC||!au.nb)return;const t=AC.currentTime,s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=au.nb;b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(b);b.connect(g);if(pan&&AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=clamp(pan,-1,1);g.connect(p);p.connect(au.m)}else g.connect(au.m);s.start(t,Math.random());s.stop(t+dur+.05)}
+const SEN={ni:0,gas:0,car:0,pu:0,pos:0,posT:0,fin:0,cer:0,cerT:0};
+function sonarExtra(on){if(!AC||!au.nb)return;if(!au.vie){au.vie=bucle('bandpass',420,.5);au.pur=bucle('highpass',3200,.5);au.adq=bucle('lowpass',170,1.2)}const t=AC.currentTime,v=Math.abs(pl.v||0);au.vie[0].gain.setTargetAtTime(on?clamp((v-14)/60,0,1)**1.4*.34:0,t,.12);au.vie[1].frequency.setTargetAtTime(300+v*13,t,.15);au.pur[0].gain.setTargetAtTime(SEN.pu>0?.2:0,t,.04);const ru=on&&!pl.aire&&v>4?(pl.agr??1)<.95?.5:.1:0;au.adq[0].gain.setTargetAtTime(ru*Math.min(1,v/22),t,.08)}
+
+/* ---------- CONTACTO: lo que se siente cuadro a cuadro ---------- */
+function sentir(dt){SEN.pu=Math.max(0,SEN.pu-dt);const tu=pl.car.tu||{},corre=mode=='race'||mode=='free';
+  // nitro: patada al abrirlo
+  if(pl.nitOn&&!SEN.ni&&corre){patada(38);rafaga(.5,.55,500,3800,0,.05);temblar(.5,.7,160);shake=Math.min(1,shake+.12)}if(!pl.nitOn&&SEN.ni){patada(-22);rafaga(.18,.3,2600,600,0)}SEN.ni=pl.nitOn?1:0;
+  // turbo: suelta presión al levantar el pie
+  const gas=inp.g&&!inp.b?1:0;if(SEN.gas&&!gas&&(tu.mo||0)>1&&SEN.car>.6&&corre)rafaga(.16+.07*(tu.mo-1),.34,4200,1500,0,.012,2.2);SEN.gas=gas;SEN.car=gas?Math.min(1,SEN.car+dt*1.4):Math.max(0,SEN.car-dt*2);
+  // en la largada, el nitro purga: nubes frías a los costados del capó
+  if(mode=='count'&&inp.n){SEN.pu=.08;const s=Math.sin(pl.h),c=Math.cos(pl.h),n=1+(tu.ni||0);for(let i=0;i<n;i++)if(Math.random()<dt*40)for(const m of[-1,1])emitir(pl.x+s*1.1+c*.4*m,pl.y+1,pl.z+c*1.1-s*.4*m,c*m*rr(1.5,3.5)-s,rr(3,5.5),-s*m*rr(1.5,3.5)-c,rr(.35,.7),2)}
+  // goma y adoquín en las manos
+  if(corre&&!pl.aire){const de=Math.abs(pl.sl||0)>3.2?.22:0,ad=(pl.agr??1)<.95&&Math.abs(pl.v)>6?.3:0;if(de||ad)temblar(ad,de,70)}
+  // puestos: avisar a quién pasaste y quién te pasó
+  if(mode=='race'&&ev.t!='derrape'&&ev.t!='picada'&&ai.length&&(SEN.posT-=dt)<0){SEN.posT=.25;const p=puesto(),a=SEN.pos;if(time<4)SEN.pos=p;else if(p!=a){SEN.pos=p;const q=[...ai].filter(x=>!x.fuera).sort((x,y)=>Math.abs(x.tot-pl.tot)-Math.abs(y.tot-pl.tot))[0];if(q&&avisoT<=.4){avisar(p<a?(p==1?'¡Vas primero!':'Pasaste a '+q.name+' · '+p+'º'):'Te pasó '+q.name+' · '+p+'º',1.2);if(p<a){tono(660,.08);setTimeout(()=>tono(p==1?1320:990,.12),80);patada(12)}else tono(260,.14)}}}
+  if((SEN.cerT-=dt)<0)SEN.cer=0}
+// pasar finito: encadenado paga más nitro, y se oye el aire del otro auto del lado que pasó
+function finito(lado){SEN.cer=Math.min(5,SEN.cer+1);SEN.cerT=4.5;patada(16);rafaga(.5,.42,900,260,lado,.09,.7);temblar(.3,.2,120);return SEN.cer}
+function impacto(h){if(h>5){temblar(Math.min(1,h*.06),Math.min(1,h*.04),90+h*12);if(h>9)patada(-h*1.6)}if(h>13&&mode=='race')lento_(.12,.06+Math.min(.08,h*.003))}
+function llegada(){SEN.fin=1;lento_(.28,1.15);patada(-26);rafaga(.35,1.1,300,2400,0,.4)}
+
+/* ---------- JOYSTICK ---------- */
+const PAD={on:false,b:[],t:0,g:null,i:-1};
+function temblar(lo,hi,ms){const a=PAD.g&&PAD.g.vibrationActuator;if(!PAD.on||!a||!a.playEffect||reloj<PAD.t&&lo<.5)return;PAD.t=reloj+ms/1300;try{const p=a.playEffect('dual-rumble',{duration:ms,strongMagnitude:clamp(lo,0,1),weakMagnitude:clamp(hi,0,1)});p&&p.catch&&p.catch(()=>{})}catch(e){}}
+function mando(){let L;try{L=navigator.getGamepads?navigator.getGamepads():[]}catch(e){return}let g=null;for(const q of L)if(q&&q.connected&&q.mapping=='standard'){g=q;break}PAD.g=g;if(!g){if(PAD.on){PAD.on=false;soltarTodo()}return}
+  const v=i=>g.buttons[i]?g.buttons[i].value:0,ap=i=>{const n=v(i)>.5,a=PAD.b[i];PAD.b[i]=n;return n&&!a},x0=g.axes[0]||0,x=Math.abs(x0)<.12?0:Math.sign(x0)*((Math.abs(x0)-.12)/.88)**1.35,uso=x||v(6)>.05||v(7)>.05||g.buttons.some(b=>b.pressed);if(uso&&!PAD.on){PAD.on=true;if(touch){touch=false;document.body.classList.remove('touch')}}if(!PAD.on)return;
+  const A=ap(0),B=ap(1),X=ap(2),Y=ap(3),LB=ap(4),RB=ap(5),ST=ap(9),iz=ap(14),de=ap(15),ar=ap(12),ab=ap(13);
+  if(!$('tap').hidden){if(A)$('tapc').click();return}
+  if(mode=='menu'){audioPad(A||LB||RB);if(LB||RB){save.tab=(save.tab+(RB?1:4))%5;menu()}if(save.tab==0&&(iz||de||ar||ab)){save.sel=(save.sel+(de?1:iz?4:ab?2:3))%5;menu()}if(save.tab==1&&(iz||de||ar||ab)){save.rq=(save.rq+(de?1:iz?RAP.length-1:ab?2:RAP.length-2))%RAP.length;menu()}if(A&&!$('go').disabled)$('go').click();return}
+  if(!$('end').hidden){if(A)$('ag').click();else if(B)$('ga').click();return}
+  if(ST){pausar(!pausa);return}if(pausa){if(A)pausar(false);return}
+  inp.s=x||(v(15)?1:v(14)?-1:0);inp.g=v(7)>.06?v(7):0;inp.b=v(6)>.06?v(6):0;inp.h=v(1)>.5||v(5)>.5?1:0;const n=v(0)>.5||v(2)>.5?1:0;if((n&&!inp.n)||(inp.g&&!PAD.ga))largadaJusta();PAD.ga=inp.g>0;inp.n=n;if(ev.t=='picada'&&(ar||RB||Y))cambio();else if(Y)camSig();if(ar&&ev.t!='picada')reubicar();if(ab&&mode=='free'&&cerc)$('ir').click()}
+const audioPad=p=>{if(p)audio()};

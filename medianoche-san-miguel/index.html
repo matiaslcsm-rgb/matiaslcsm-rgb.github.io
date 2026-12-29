@@ -67,12 +67,14 @@ h1{margin:0;font:italic 800 clamp(34px,8.4vw,66px)/.84 var(--tip);letter-spacing
   <div id="pan">
     <div class="opts" id="tabs"></div>
     <div id="pv"><canvas id="mm" width="236" height="236"></canvas><div><p id="tn"></p><p id="tl"></p></div></div>
-    <div id="vc" class="view" hidden><div id="zo"><button id="c0" aria-label="Zona anterior">‹</button><div><span id="cn"></span><small id="cx"></small></div><button id="c1" aria-label="Zona siguiente">›</button></div><div class="opts g2" id="ev"></div><p id="de"></p></div>
+    <div id="vc" class="view" hidden><div id="zo"><button id="c0" aria-label="Zona anterior">‹</button><div><span id="cn"></span><small id="cx"></small></div><button id="c1" aria-label="Zona siguiente">›</button></div><div id="sp"></div><div class="opts g2" id="ev"></div><p id="de"></p></div>
     <div id="vr" class="view" hidden><div class="opts g2" id="rl"></div><div class="opts" id="di"></div><div class="opts" id="cl"></div><div class="opts" id="tt"></div><button id="otra">Generar otra pista</button></div>
     <div id="va" class="view" hidden><div class="opts g3" id="ca"></div><div class="sw" id="co"><span>Pintura</span></div><div class="sw" id="ne"><span>Neón</span></div></div>
     <div id="vt" class="view" hidden><div class="opts" id="gr"></div><div class="opts fila" id="pa"></div><div class="opts fila" id="op"></div><div class="sw" id="vco" hidden><span>Color</span></div><button id="cmp" hidden></button></div>
     <div id="ba" hidden></div>
     <div id="vs" class="view" hidden><div id="aj"></div><button id="bor">Borrar mi progreso</button></div>
+    <div class="opts" id="df"></div>
+    <button id="ftp" hidden></button>
     <button id="go" disabled>Cargando la ciudad…</button>
     <div id="cred">Mapa © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> y Overture Maps. <details><summary>Más créditos</summary><ul id="cru"><li>Relieve: SRTM, NASA. Calles miradas en <a href="https://www.mapillary.com">Mapillary</a> (CC BY-SA). Los comercios son genéricos.</li></ul></details></div>
   </div>
@@ -125,7 +127,9 @@ h1{margin:0;font:italic 800 clamp(34px,8.4vw,66px)/.84 var(--tip);letter-spacing
 @media(orientation:landscape) and (max-height:520px){
  #menu{background:linear-gradient(90deg,#0b1213e6 0 52%,#0b121300 80%);display:block;overflow:auto}#top{width:min(56vw,480px);padding:8px 14px 6px}h1{font-size:28px}#cash{font-size:24px}#pan{margin:0;width:min(56vw,480px);gap:6px}#mm{width:84px;height:84px}#rl{max-height:96px}
  .touch #dash{bottom:6px;right:50%;transform:translateX(50%);width:134px;height:134px;opacity:.9}#go{position:sticky;bottom:0}.touch #spd{font-size:34px}.touch #mar{top:-21px;font-size:18px}#rad{bottom:52%}#map{width:112px;height:112px}#msg{top:42%;font-size:70px}#sub{top:35%}#gir{top:34%;left:36%}#rpm{top:44%}#pre{top:34%}.capa h2{font-size:40px}.capa>button{min-height:44px}}
-@media(min-width:900px) and (min-height:521px) and (max-height:690px){h1{font-size:46px}}
+#sp p{margin:0 0 5px;font-size:15px}#sp{margin-bottom:7px}#sp button small{white-space:normal;line-height:1.15}#df{margin-top:7px}#ftp{width:100%;margin-top:7px;min-height:44px;background:#ffb52e;color:#1c0f00;font:italic 800 18px/1 var(--tip);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}#tapi{height:min(68vh,640px);aspect-ratio:3/4;box-shadow:0 18px 60px #000;transform:rotate(-2deg)}#taps{color:#fff;padding:12px;font-size:18px}
+@media(min-width:900px) and (min-height:521px) and (max-height:760px){h1{font-size:44px}#mm{width:72px;height:72px}#df button{padding-top:3px;padding-bottom:3px;min-height:40px}#ev button{padding-top:3px;padding-bottom:3px;min-height:0}#de{margin:3px 0}#zo button{min-height:36px}#sp{margin-bottom:4px}}
+@media(min-width:900px) and (min-height:521px) and (max-height:685px){#de{display:none}#tapi{height:60vh}}
 </style>
 <div id="hud" hidden>
   <div id="tools"><button id="pbt">Pausa</button><button id="cam">Cámara</button></div>
@@ -143,13 +147,14 @@ h1{margin:0;font:italic 800 clamp(34px,8.4vw,66px)/.84 var(--tip);letter-spacing
   </div>
 </div>
 <div id="pau" class="capa" hidden><h2>Pausa</h2><button id="p1">Seguir</button><button id="p2">Empezar de nuevo</button><button id="p3">Volver a la calle</button><button id="p4">Salir al menú</button><div id="pa2"></div></div>
+<div id="tap" class="capa" hidden><img id="tapi" alt=""><button id="tapc">Cobrar</button><a id="taps" download="tapa-trasnoche.jpg">Guardar la foto</a></div>
 <div id="end" class="capa" hidden><h2 id="et"></h2><div id="es"></div><ol id="el"></ol><p id="pz"></p><div id="sub2"><div><b id="nl"></b><span id="nx"></span></div><span class="bar" id="nv"><i></i></span><p id="nu"></p></div><button id="ag">Otra vez</button><button id="ga">Volver al menú</button></div>
 
 <script>
 // Carga en orden y con avance visible. Si algo falla, lo dice en pantalla.
-{const L=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','mapa.js','relieve.js','lugares.js','ciudad.js','sitios.js','efectos.js','autos.js','taller.js','musica.js','pista.js','carrera.js'],T=['el motor 3D','el mapa','el relieve','la catedral','las calles','la feria y el shopping','los efectos','los autos','el taller','la radio','la pista','las carreras'],b=document.getElementById('go');
+{const L=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','mapa.js','relieve.js','lugares.js','ciudad.js','sitios.js','efectos.js','autos.js','taller.js','musica.js','pista.js','sensaciones.js','carrera.js'],T=['el motor 3D','el mapa','el relieve','la catedral','las calles','la feria y el shopping','los efectos','los autos','el taller','la radio','la pista','los sponsors','las carreras'],b=document.getElementById('go');
 const mal=t=>{b.textContent='No se pudo cargar '+t+'. Recargá la página.'};
-const sig=i=>{if(i==L.length)return;b.textContent='Cargando '+T[i]+'…';const s=document.createElement('script');s.src=L[i]+(i?'?v=10':'');s.onload=()=>setTimeout(()=>sig(i+1),20);s.onerror=()=>mal(T[i]);document.body.append(s)};
+const sig=i=>{if(i==L.length)return;b.textContent='Cargando '+T[i]+'…';const s=document.createElement('script');s.src=L[i]+(i?'?v=11':'');s.onload=()=>setTimeout(()=>sig(i+1),20);s.onerror=()=>mal(T[i]);document.body.append(s)};
 addEventListener('error',e=>{if(b.disabled&&e.message)mal('el juego en este navegador')});sig(0)}
 </script>
 </body>

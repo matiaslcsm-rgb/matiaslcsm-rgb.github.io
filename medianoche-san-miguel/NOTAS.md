@@ -14,6 +14,7 @@
 - Hasta dónde llega el mapa: `BX` en `herramientas/hornear.js`, y la grilla del relieve en `hornear_relieve.js`
 - Feria, hospital, shopping y Lemos: `sitios.js`. Formas y colores mirando fotos; medidas sobre la planta del mapa. El orden exacto de torres y colores del castillo, los interiores, el lugar del tótem y de la escultura del shopping y el largo de los andenes son aproximados. Lemos está como antes de la obra de renovación. `ABIERTO` y `RESERVA` en `ciudad.js`: muretes bajos y ambulancias fijas
 - Mano de las calles: `MANOS` en `ciudad.js`, un valor por tramo de `MAPA.ways` en el mismo orden. Si se vuelve a hornear el mapa hay que rehacerla. `w.gem`: avenida de dos calzadas. `trazar` en `carrera.js` busca el recorrido con menos contramano
+- Progresión inspirada en los dos Underground: `SPO` (contratos), `TAPA` (tapas) y `RIT` (cámara lenta y golpes de campo visual) en `sensaciones.js`; `jefeEst` (estilo que pide cada jefe) en `carrera.js`. Sponsors y revista son inventados
 - Manejo de cada auto: `di` dirección, `bal` equilibrio, `pd`/`pt` tracción, `fre` frenos, `pe` peso, en `CARS` de `autos.js`. Dificultad: `DIF` en `carrera.js`
 - Los senderos de la plaza y las uniones del corredor con las calles están dibujados a mano, no salen del mapa
 - Frentes de Balbín: `BALBIN` en `ciudad.js` (de una esquina a la siguiente, vereda izquierda y derecha). Gente: final de `pista.js`
