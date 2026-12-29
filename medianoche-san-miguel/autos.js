@@ -29,7 +29,7 @@ function makeCar(k,color,neonC,tu={}){const C=CARS[k],Q=i=>tu[i]||0,g=new T.Grou
   const[c0,c1,c2,c3]=C.cab,cs=(z,y,w)=>({z:z*L,p:[[w+.1,.86],[w,y-.06],[w*.8,y],[0,y+.02],[-w*.8,y],[-w,y-.06],[-w-.1,.86]]});b.add(loft([cs(c0,.9,.68),cs(c1,C.rf-.02,.6),cs(c2,C.rf,.6),cs(c3,.88,.68)],glass));
   const rf=(z,w)=>({z:z*L,p:[[w,C.rf-.05],[w*.8,C.rf+.02],[0,C.rf+.04],[-w*.8,C.rf+.02],[-w,C.rf-.05]]});b.add(loft([rf(c1-.06,.6),rf(c2+.04,.61)],paint));
   const bx=(w,h,d,m,x,y,z)=>caja(w,h,d,m,x,y,z,b);
-  bx(1.84,.1,3.3*L,blk,0,.2,0);bx(1.7,.12,.3,blk,0,.2,2.02*L); // faldones
+  bx(1.84,.1,3.3*L,blk,0,.2,0);bx(1.5,.1,.2,blk,0,.24,1.98*L); // faldones
   const at=(z,k)=>{let i=0;while(i<S0.length-2&&S0[i+1][0]<z)i++;const a=S0[i],b=S0[i+1];return lerp(a[k],b[k],clamp((z-a[0])/(b[0]-a[0]),0,1))},dk=at(-1.95,2);
   for(const s of[-1,1])bx(.16,.1,.12,paint,s*.93,.98,.68*L);
   const sp=Q('al');if(sp==1)bx(1.5,.05,.26,paint,0,dk+.07,-2.02*L).rotation.x=.35;
