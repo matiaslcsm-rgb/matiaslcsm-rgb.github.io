@@ -63,7 +63,7 @@ h1{margin:0;font:italic 800 clamp(40px,9.6vw,76px)/.86 var(--tip);text-shadow:0 
     <div id="vt" class="view" hidden><div class="opts g3" id="pa"></div><div class="opts" id="op"></div></div>
     <div id="vs" class="view" hidden><div id="aj"></div><button id="bor">Borrar mi progreso</button></div>
     <button id="go" disabled>Cargando la ciudad…</button>
-    <p id="cred">Mapa © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> y Overture Maps. Los nombres de los comercios son genéricos.</p>
+    <p id="cred">Mapa © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> y Overture Maps. Relieve: SRTM, NASA. Calles miradas en <a href="https://www.mapillary.com">Mapillary</a> (CC BY-SA). Los comercios son genéricos.</p>
   </div>
 </div>
 
@@ -79,9 +79,10 @@ h1{margin:0;font:italic 800 clamp(40px,9.6vw,76px)/.86 var(--tip);text-shadow:0 
 #sub{position:absolute;left:0;right:0;top:22%;text-align:center;font:italic 700 27px/1 var(--tip);color:var(--acid)}
 #pre{position:absolute;left:0;right:0;top:30%;text-align:center;padding:16px;background:#0b1213c0}#pre b{display:block;font:italic 800 42px/1 var(--tip)}#pre span{display:block;margin-top:6px;font-size:20px}#pre i{display:block;margin-top:6px;font-size:17px;font-style:normal;color:var(--gris)}
 #gir{position:absolute;left:50%;top:16%;width:58px;height:44px;margin-left:-29px}#gir path{fill:none;stroke:var(--sod);stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
-#dash{position:absolute;right:18px;bottom:18px;text-align:right;width:180px}
+#dash{position:absolute;right:18px;bottom:18px;text-align:right;width:220px;white-space:nowrap}
 #spd{font:italic 800 74px/.8 var(--tip);font-variant-numeric:tabular-nums}#spd small{font-size:20px;margin-left:4px}
-#bar{height:11px;margin-top:8px;background:#0b1213a8;transform:skewX(-18deg);overflow:hidden}#bar i{display:block;height:100%;width:100%;transform-origin:0 0;background:#37d6ff}
+#mar{font-size:.5em;margin-right:10px;color:var(--sod)}#vu{height:6px;margin-top:9px;background:#0b1213a8;transform:skewX(-18deg);overflow:hidden}#vu i{display:block;height:100%;transform-origin:0 0;background:var(--ink)}#vu i.al{background:#ff5a36}.drag #vu,.drag #mar{display:none}
+#bar{height:11px;margin-top:5px;background:#0b1213a8;transform:skewX(-18deg);overflow:hidden}#bar i{display:block;height:100%;width:100%;transform-origin:0 0;background:#37d6ff}
 #st{position:absolute;left:50%;top:11px;transform:translateX(-50%);white-space:nowrap;padding:6px 12px;background:#174a9c;border:2px solid #fff;border-radius:3px;font-size:18px;text-shadow:none}
 #rpm{position:absolute;left:50%;top:36%;width:min(86vw,420px);transform:translateX(-50%)}
 #rp{position:relative;height:30px;background:linear-gradient(90deg,#2b383bd9 0 67%,#8a7a1fd9 67% 78%,#3fb53a 78% 89.6%,#c4261d 89.6%);border:2px solid #0b1213}
@@ -117,7 +118,7 @@ h1{margin:0;font:italic 800 clamp(40px,9.6vw,76px)/.86 var(--tip);text-shadow:0 
   <div id="rpm" hidden><div id="rg">1ª</div><div id="rp"><i id="rn"></i></div><div id="rc"><div id="rh"></div></div></div>
   <button id="ir" hidden></button>
   <div id="st"></div>
-  <div id="dash"><div id="spd"><span id="kmh">0</span><small>km/h</small></div><div id="bar"><i id="nb"></i></div></div>
+  <div id="dash"><div id="spd"><b id="mar">N</b><span id="kmh">0</span><small>km/h</small></div><div id="vu"><i id="rv"></i></div><div id="bar"><i id="nb"></i></div></div>
   <div id="pad">
     <div id="steer"><svg viewBox="0 0 24 24"><path d="M17 3 5 12l12 9z"/></svg><svg viewBox="0 0 24 24"><path d="m7 3 12 9-12 9z"/></svg></div>
     <div id="bn">Nitro</div><div id="bd"></div><div id="bb">Freno</div>
@@ -128,7 +129,7 @@ h1{margin:0;font:italic 800 clamp(40px,9.6vw,76px)/.86 var(--tip);text-shadow:0 
 
 <script>
 // Carga en orden y con avance visible. Si algo falla, lo dice en pantalla.
-{const L=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','mapa.js','lugares.js','ciudad.js','autos.js','carrera.js'],T=['el motor 3D','el mapa','la catedral','las calles','los autos','las carreras'],b=document.getElementById('go');
+{const L=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','mapa.js','relieve.js','lugares.js','ciudad.js','autos.js','carrera.js'],T=['el motor 3D','el mapa','el relieve','la catedral','las calles','los autos','las carreras'],b=document.getElementById('go');
 const mal=t=>{b.textContent='No se pudo cargar '+t+'. Recargá la página.'};
 const sig=i=>{if(i==L.length)return;b.textContent='Cargando '+T[i]+'…';const s=document.createElement('script');s.src=L[i];s.onload=()=>setTimeout(()=>sig(i+1),20);s.onerror=()=>mal(T[i]);document.body.append(s)};
 addEventListener('error',e=>{if(b.disabled&&e.message)mal('el juego en este navegador')});sig(0)}

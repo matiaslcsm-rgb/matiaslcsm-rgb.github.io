@@ -2,14 +2,17 @@
 
 ## Qué es real y qué no
 
-- **Real:** trazado y nombre de las calles, contorno y altura de los edificios, plazas, vías, rubro de los comercios que figuran en el mapa
-- **Aproximado:** los frentes, colores y ventanas; la mano de las calles que no están en la tabla `MANO` de `ciudad.js` (se toman como doble mano)
-- **Simplificado:** el terreno es plano y el bajo nivel de España se cruza a nivel
+- **Real:** relieve (acentuado 1,5 veces, `EXA` en `ciudad.js`), trazado y nombre de las calles, contorno y altura de los edificios, plazas, vías, rubro de los comercios que figuran en el mapa
+- **Según fotos:** los edificios de las esquinas en la tabla `VISTOS` y el tipo de piso, árboles, luces y estacionamiento de cada calle
+- **Aproximado:** los demás frentes, colores y ventanas; la mano de las calles que no están en la tabla `MANO` de `ciudad.js` (se toman como doble mano)
+- **Simplificado:** la profundidad y las rampas del bajonivel de España son estimadas
 
 ## Dónde tocar
 
 - Eventos, recorridos, premios y metas: `CAP` en `carrera.js`. Cada recorrido se escribe como esquinas, por ejemplo `Bal×Sar`
 - Autos y piezas: `CARS`, `PARTS` y `PRECIO` en `autos.js`
+- Manejo: `rodar` en `carrera.js` (`AGA` es el agarre general)
+- Esquinas copiadas de la realidad: `VISTOS` en `ciudad.js`
 - Dificultad: `a.sk` y `rb` en `carrera.js`
 
 ## Ideas
