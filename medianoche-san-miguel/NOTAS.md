@@ -13,9 +13,18 @@
 - Autos y piezas: `CARS`, `PARTS` y `PRECIO` en `autos.js`
 - Manejo: `rodar` en `carrera.js` (`AGA` es el agarre general)
 - Esquinas copiadas de la realidad: `VISTOS` en `ciudad.js`
-- Dificultad: `a.sk` y `rb` en `carrera.js`
+- Dificultad: `a.sk` y `rb` en `carrera.js`; cada cuánto se equivocan los rivales: `a.err` en `rival`
+- Defensas de las curvas: `armarMuros` en `pista.js`. Objetos sueltos: `COSA`
+- Calidad gráfica: `calidad` en `carrera.js` (`VER` es la distancia de dibujo y `LODA`, hasta dónde van los estacionados con detalle)
 
 ## Ideas
 
 - Frentes reales a partir de fotos propias
 - Más barrios: los datos de Lluvia cubren todo el partido
+
+## Piezas, progreso y música
+
+- Piezas, precios y nivel que piden: `PARTS` en `autos.js`
+- Reputación por nivel: `pide` en `carrera.js`; cuánto da cada carrera: `resultado`
+- Para sumar un tema: el MP3 en `musica/` y una línea en `PISTAS` de `musica.js`
+- Al publicar cambios, subir el número de `?v=` en `index.html` para que nadie mezcle archivos viejos con nuevos

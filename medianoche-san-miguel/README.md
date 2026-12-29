@@ -15,6 +15,7 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 | Pasar cambio (picadas) | Flecha arriba o Espacio | Cambio |
 | Nitro | Shift | Nitro |
 | Cámara | C | Cámara |
+| Pasar de tema | M | Pausa → Pasar de tema |
 | Pausa | P o Escape | Pausa |
 | Volver a la calle | R | Pausa → Volver a la calle |
 
@@ -22,12 +23,18 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 
 - **La ciudad:** 3,2 × 2,8 km con las calles, los 21.246 edificios y sus alturas medidas, la catedral, la plaza, la estación, la municipalidad, las vías, las manos de las calles principales, las subidas y bajadas del terreno y el bajonivel de España
 - **Las calles como son:** Belgrano adoquinada y con palmeras, carril de colectivos en Perón, barrios de hormigón con arbolado, autos estacionados, marquesinas y carteles, según fotos de calle
-- **Manejo:** agarre por eje, peso que se mueve al frenar y doblar, derrape que se sostiene con el volante, suspensión, pendientes y roces que deslizan
+- **Manejo:** agarre por eje, peso que se mueve al frenar y doblar, derrape que se sostiene con el volante, suspensión, pendientes y roces que deslizan. El adoquín, el hormigón y la vereda agarran distinto, y los rieles pegan un salto
+- **Pistas con límites claros:** defensas curvas con flechas del lado de afuera de cada esquina que se dobla, y calles cortadas por obra donde termina el mapa
+- **Rivales con física propia:** frenan tarde, se abren, rozan la defensa, se tocan entre ellos y se los puede cruzar de un toque en la cola
+- **Cosas que vuelan:** conos, tachos, caballetes, sillas y cajones; la chapa del auto se abolla con los golpes
 - **Modo carrera:** 25 eventos en 5 zonas, con un jefe en cada una
 - **Seis modos:** circuito, sprint, picada con cambios, derrape, eliminación y duelo
 - **Carrera rápida:** ida o vuelta, clima, tránsito y un generador de circuitos
 - **Manejo libre** con tránsito, colectivos y semáforos
-- **Seis autos** estilo años 90, de diseño propio, con nueve piezas para tunear
+- **Taller:** seis autos estilo años 90, de diseño propio, con 17 categorías de piezas que se prueban antes de comprar
+- **Gráficos:** Auto, Liviano, Alto y Ultra (más distancia, más nitidez y más detalle, para PC con placa de video)
+- **Progreso:** 25 niveles de reputación que habilitan piezas, 75 estrellas y un bono de plata por estilo
+- **Radio:** once temas de dubstep, electrónica y rock para correr, con emisora a elección, y uno para el taller
 
 El progreso se guarda en el navegador (`localStorage`).
 
@@ -37,8 +44,12 @@ El progreso se guarda en el navegador (`localStorage`).
 | --- | --- |
 | `index.html` | Pantallas y estilos |
 | `ciudad.js` | Calles, edificios, luces y reflejos |
-| `autos.js` | Autos, tuneo y tránsito |
-| `carrera.js` | Eventos, manejo, rivales, sonido y menús |
+| `efectos.js` | Resplandor, barrido de velocidad y color |
+| `autos.js` | Autos, piezas y tránsito |
+| `taller.js` | El taller y su cámara |
+| `musica.js`, `musica/` | La radio y sus pistas |
+| `pista.js` | Guías de las curvas, objetos sueltos, agarre del piso y abolladuras |
+| `carrera.js` | Eventos, manejo, rivales, progreso, sonido y menús |
 | `mapa.js`, `relieve.js`, `lugares.js` | Datos generados: no editar a mano |
 
 Los datos salen del proyecto [Lluvia](https://github.com/matiaslcsm-rgb/lluvia). Para regenerarlos:
@@ -58,5 +69,18 @@ Usa three.js r128 y la tipografía Barlow Condensed desde CDN, así que necesita
 - Alturas de edificios: Google Open Buildings 2.5D Temporal, 2023 (CC BY 4.0)
 - Relieve: SRTM (NASA, dominio público), a través de [OpenTopoData](https://www.opentopodata.org)
 - Referencia de cómo es cada calle: fotos de [Mapillary](https://www.mapillary.com) (CC BY-SA 4.0), entre ellas las de andresduhour. No se incluye ninguna foto en el juego
+- Música: pistas CC0 (dominio público) de [OpenGameArt](https://opengameart.org), bajadas de la copia [zuujis-cc0](https://github.com/zuujis-cc0), niveladas y convertidas a MP3:
+  - [Eastern Arctic Dubstep](https://opengameart.org/content/eastern-arctic-dubstep), de VishwaJai (`dub1.mp3`)
+  - [Ai Contact](https://opengameart.org/content/ai-contact), de Of Far Different Nature (`dub2.mp3`)
+  - [Final Hour](https://opengameart.org/content/final-hour), de isaiah658 (`dub3.mp3`)
+  - [Bouncer](https://opengameart.org/content/bouncer-0), de Of Far Different Nature (`ele1.mp3`)
+  - [Funky House](https://opengameart.org/content/funky-house), de Of Far Different Nature (`ele2.mp3`)
+  - [Trace Agent](https://opengameart.org/content/trace-agent), de vitalezzz (`ele3.mp3`)
+  - [Darkness Road (Climax)](https://opengameart.org/content/darkness-roadremake), de MintoDog (`ele4.mp3`)
+  - [Super Wreck Roadway](https://opengameart.org/content/super-wreck-roadway), de Umplix (`roc1.mp3`)
+  - [Detour](https://opengameart.org/content/detour), de Zane Little Music (`roc2.mp3`)
+  - [Barriers](https://opengameart.org/content/barriers), de Zane Little Music (`roc3.mp3`)
+  - [Megasong](https://opengameart.org/content/megasong), de Emma_MA (`roc4.mp3`)
+  - [Midnight Cruiser](https://opengameart.org/content/midnight-cruiser), de Zane Little Music (`men1.mp3`)
 
 Los frentes y carteles son genéricos: cada rubro está donde figura en el mapa, sin usar nombres comerciales.
