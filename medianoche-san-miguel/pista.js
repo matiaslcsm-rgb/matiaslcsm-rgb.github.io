@@ -6,7 +6,7 @@ const FLE=tex(cv(256,64,(g,w,h)=>{g.fillStyle='#17130a';g.fillRect(0,0,w,h);g.fi
 const MURO=1.75;
 function armarMuros(o,pasos){o.mur=[];o.giros=[];const n=pasos.length,veces=new Map;pasos.forEach(q=>veces.set(q.a,(veces.get(q.a)||0)+1));
   pasos.forEach((q,i)=>{if(o.ab&&i==n-1||veces.get(q.a)>1)return;const sig=pasos[(i+1)%n].w,nd=N[q.a],lado=w=>{const ini=w.a==q.a,p=sobre(w,ini?Math.min(12,w.len/2):w.len-Math.min(12,w.len/2)),l=Math.hypot(p.x-nd.x,p.z-nd.z)||1;return[(p.x-nd.x)/l,(p.z-nd.z)/l]},a=lado(q.w),b=lado(sig);if(Math.abs(a[0]*b[1]-a[1]*b[0])<.5)return;
-    let c=0,bd=1e9;o.S.forEach((p,j)=>{const d=(p.x-nd.x)**2+(p.z-nd.z)**2;if(d<bd){bd=d;c=j}});if(bd>220)return;const p=o.S[c];if(p.tun)return;const m=(nd.x-p.x)*-p.tz+(nd.z-p.z)*p.tx;if(Math.abs(m)<1.5)return;const s=Math.sign(m),R=Math.ceil(25/o.ds),h0=q.w.hw,h1=sig.hw,P=[];
+    let c=0,bd=1e9;o.S.forEach((p,j)=>{const d=(p.x-nd.x)**2+(p.z-nd.z)**2;if(d<bd){bd=d;c=j}});if(bd>220)return;const p=o.S[c];if(p.tun)return;{const ox=nd.x-p.x,oz=nd.z-p.z,ol=Math.hypot(ox,oz)||1;/* si por ahí sale una variante, queda abierto */if(o.alt&&nd.w.some(w=>o.alt.has(w)&&(()=>{const d=lado(w);return(d[0]*ox+d[1]*oz)/ol>.25})()))return}const m=(nd.x-p.x)*-p.tz+(nd.z-p.z)*p.tx;if(Math.abs(m)<1.5)return;const s=Math.sign(m),R=Math.ceil(25/o.ds),h0=q.w.hw,h1=sig.hw,P=[];
     for(let k=-R;k<=R;k++){if(o.ab&&(c+k<4||c+k>o.K-5))continue;const e=o.at(c+k);if(e.tun)continue;const t=smooth(-R*.5,R*.5,k),of=(lerp(h0,h1,t)+MURO)*s,x=e.x-e.tz*of,z=e.z+e.tx*of,g=cerca(x,z,w=>!w.w||o.ways.has(w.w));P.push({x,z,i:(c+k+o.K)%o.K,s,ok:g.d<MURO+.35})}
     for(let k=1;k<P.length;k++){const u=P[k-1],v=P[k];if(!u.ok&&!v.ok)continue;const dx=v.x-u.x,dz=v.z-u.z,l=Math.hypot(dx,dz);if(l<.05)continue;
       // si la guía cae encima de otra parte del recorrido, no va
@@ -17,10 +17,12 @@ function chocarMuro(o,r,cb){if(!trk||!trk.mur)return;const K=trk.K;for(const m o
 function dibujarMuros(o,g){const a=new Geo,b=new Geo;let u=0,ant=-9;for(const m of o.mur){if(m.i!=ant+1)u=0;ant=m.i;const B=(y,k)=>[k?m.x+m.dx*m.l:m.x,y,k?m.z+m.dz*m.l:m.z],v=u+m.l/2.4,G=m.s<0;
     // la flecha apunta para donde sigue la calle
     b.quad(B(.04,0),B(.04,1),B(.78,1),B(.78,0),[u,0,v,1],[.8,.77,.72]);const f=[G?-u:u,0,G?-v:v,1];a.quad(B(.86,0),B(.86,1),B(1.62,1),B(1.62,0),f,[1.5,1.5,1.5]);u=v}
+  // flechas en el piso donde arranca cada variante
+  const fl=new Geo;for(const v of o.vari||[]){const w=v.w[0],ini=w.a==v.de,s=ini?1:-1;for(let k=0;k<4;k++){const u=Math.min(w.len*.8,N[v.de].r+5+k*3.4),q=sobre(w,ini?u:w.len-u),dx=q.dx*s,dz=q.dz*s,A=(f,l)=>[q.x+dx*f-dz*l,.06,q.z+dz*f+dx*l];for(const m of[-1,1])fl.flat(A(1.5,0),A(0,1.7*m),A(-.7,1.7*m),A(.8,0),null,[1.4,.75,.12])}}if(fl.i.length){const m=fl.mesh(MAT.pint);m.renderOrder=3;g.add(m)}
   const post=new Geo;o.mur.forEach((m,i)=>{if(i%2==0)post.box(m.x-m.nx*.12,m.z-m.nz*.12,0,.1,1.7,.1,0,[.16,.17,.17])});if(a.i.length)g.add(a.mesh(MFLE));if(b.i.length)g.add(b.mesh(MVAL));if(post.i.length)g.add(post.mesh(MAT.liso))}
 
 /* ---------- DONDE TERMINA EL MAPA: calle cortada por obra ---------- */
-{const g=new Geo,l=new Geo;N.forEach(n=>{if(n.w.length!=1||n.w[0].len<20||n.w[0]===TUN)return;const w=n.w[0],ini=n===N[w.a],p=sobre(w,ini?1.2:w.len-1.2),s=ini?1:-1,dx=p.dx*s,dz=p.dz*s,H=w.hw+1.6,at=(v,y,f=0)=>[p.x+dx*f-dz*v,y,p.z+dz*f+dx*v],n2=H/1.6;
+{const g=new Geo,l=new Geo;N.forEach(n=>{if(n.w.length!=1||n.w[0].len<20||n.w[0].paseo||n.w[0]===TUN)return;const w=n.w[0],ini=n===N[w.a],p=sobre(w,ini?1.2:w.len-1.2),s=ini?1:-1,dx=p.dx*s,dz=p.dz*s,H=w.hw+1.6,at=(v,y,f=0)=>[p.x+dx*f-dz*v,y,p.z+dz*f+dx*v],n2=H/1.6;
     g.quad(at(-H,.5),at(H,.5),at(H,.82),at(-H,.82),[0,0,n2,1],[.95,.92,.85]);g.quad(at(-H,.98),at(H,.98),at(H,1.3),at(-H,1.3),[0,0,n2,1],[.95,.92,.85]);
     for(let i=0;i<=3;i++){const v=lerp(-H,H,i/3),q=at(v,0,-.1);l.box(q[0],q[2],0,.1,1.35,.5,Math.atan2(dx,dz),[.3,.3,.28]);l.box(q[0],q[2],1.35,.16,.2,.16,0,[1.5,.7,.1])}
     const h=at(0,0,-3.4);// montículo de tierra y caños de la obra
@@ -38,7 +40,7 @@ const CMAX=70,CMAT=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSid
 for(const k of CTIP){const q=COSA[k],m=new T.Mesh;const e=q.g.mesh(CMAT).geometry;e.computeVertexNormals();e.translate(0,-q.h/2,0);q.i=new T.InstancedMesh(e,CMAT,CMAX);q.i.frustumCulled=false;q.i.count=0;sc.add(q.i)}
 const cGrid=new Map,cAct=[],cMov=new Set;let cPista=[],cT=0;
 const cosa=(t,x,z,a)=>({t,x,z,a,x0:x,z0:z,y:null,v:null});
-W.forEach(w=>{if(w===TUN||w.len<44||w.t=='living_street')return;for(const s of[-1,1]){if(w.est.includes(s))continue;for(let u=w.t0+10+hash(w.i,s+90)*16,k=0;u<w.len-w.t1-9;u+=22+hash(w.i*7+k,s+91)*30,k++){const p=sobre(w,u),of=(w.hw+1.12)*s,x=p.x-p.dz*of,z=p.z+p.dx*of;if(cerca(x,z,o=>!!o.w&&o.w!==w).d<3)continue;const q=hash(w.i*13+k,s+92),h=Math.atan2(-p.dz*s,p.dx*s)+Math.PI/2,A=[];
+W.forEach(w=>{if(w===TUN||w.paseo||w.len<44||w.t=='living_street')return;for(const s of[-1,1]){if(w.est.includes(s))continue;for(let u=w.t0+10+hash(w.i,s+90)*16,k=0;u<w.len-w.t1-9;u+=22+hash(w.i*7+k,s+91)*30,k++){const p=sobre(w,u),of=(w.hw+1.12)*s,x=p.x-p.dz*of,z=p.z+p.dx*of;if(cerca(x,z,o=>!!o.w&&o.w!==w).d<3)continue;const q=hash(w.i*13+k,s+92),h=Math.atan2(-p.dz*s,p.dx*s)+Math.PI/2,A=[];
     if(w.cen||w.av)q<.3?A.push(['cartel',0,h]):q<.55?A.push(['silla',-.5,h+.5],['silla',.55,h-2.4]):q<.75?A.push(['tacho',0,h+Math.PI/2]):q<.9&&A.push(['cajon',-.3,h],['cajon',.34,h+.3]);else q<.42?A.push(['tacho',0,h+Math.PI/2]):q<.55?A.push(['cajon',0,h+.4]):q<.63&&A.push(['cono',-.6,0],['cono',.6,0]);
     for(const[t,d,a]of A){const c=cosa(t,x+p.dx*d,z+p.dz*d,a),K=Math.floor(c.x/40)*4096+Math.floor(c.z/40);cGrid.has(K)?cGrid.get(K).push(c):cGrid.set(K,[c])}}}});
 function cosasPista(o){cGrid.forEach(L=>L.forEach(c=>{if(c.y!=null){c.x=c.x0;c.z=c.z0;c.y=null;c.v=null}}));cMov.clear();cPista=[];cT=0;if(!o||ev.t=='picada')return;
@@ -62,7 +64,7 @@ function cosas(dt){cT-=dt;if(cT<=0){cT=.3;cAct.length=0;const X=Math.floor(pl.x/
 
 /* ---------- AGARRE SEGÚN EL PISO ---------- */
 const agarreVia=w=>w?w.adoq?clima==1?.74:.86:w.horm?.97:1:1;
-function piso(c,dt){const n=cerca(c.x,c.z,c.tun?abajo:soloVias),w=n.s&&n.s.w,v=Math.abs(c.v),ver=n.d>.1&&!c.tun;c.adoq=!!(w&&w.adoq);c.agr=ver?.92:agarreVia(w);if(c.aire)return;
+function piso(c,dt){const n=cerca(c.x,c.z,c.tun?abajo:soloVias),w=n.s&&n.s.w,v=Math.abs(c.v),ver=n.d>.1&&!c.tun;c.adoq=!!(w&&w.adoq);c.pasto=n.d>2&&!c.tun&&!!enLibre(c.x,c.z);c.agr=c.pasto?.8:ver?.92:agarreVia(w);if(c.aire)return;
   // el adoquín hace temblar el auto; los rieles pegan un salto seco
   if(c.adoq&&v>4)c.vhu=(c.vhu||0)+Math.sin(reloj*61)*Math.min(1,v/16)*.1;
   let r=0;if(v>6)for(const p of PASO){const dx=c.x-p.x,dz=c.z-p.z;if(dx*dx+dz*dz<90&&Math.abs(dx*p.dx+dz*p.dz)<1.6)r=1}if(r&&!c.riel){c.vhu=(c.vhu||0)-.55*Math.min(1,v/20);shake=Math.min(1,shake+.1);if(AC){nota(AC.currentTime,.07,'triangle',95,.3,50);nota(AC.currentTime+2.6/v,.07,'triangle',95,.3,50)}}c.riel=r}

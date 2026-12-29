@@ -21,7 +21,7 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 
 ## Qué tiene
 
-- **La ciudad:** 3,2 × 2,8 km con las calles, los 21.246 edificios y sus alturas medidas, la catedral, la plaza, la estación, la municipalidad, las vías, las manos de las calles principales, las subidas y bajadas del terreno y el bajonivel de España
+- **La ciudad:** 4,7 × 3,5 km con las calles, unos 36.000 edificios y sus alturas medidas, la catedral, la plaza, la estación, la municipalidad, las vías, las manos de las calles principales, las subidas y bajadas del terreno y el bajonivel de España
 - **Las calles como son:** Belgrano adoquinada y con palmeras, carril de colectivos en Perón, barrios de hormigón con arbolado, autos estacionados, marquesinas y carteles, según fotos de calle
 - **Manejo:** agarre por eje, peso que se mueve al frenar y doblar, derrape que se sostiene con el volante, suspensión, pendientes y roces que deslizan. El adoquín, el hormigón y la vereda agarran distinto, y los rieles pegan un salto
 - **Pistas con límites claros:** defensas curvas con flechas del lado de afuera de cada esquina que se dobla, y calles cortadas por obra donde termina el mapa
@@ -29,6 +29,8 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 - **Cosas que vuelan:** conos, tachos, caballetes, sillas y cajones; la chapa del auto se abolla con los golpes
 - **Modo carrera:** 25 eventos en 5 zonas, con un jefe en cada una
 - **Seis modos:** circuito, sprint, picada con cambios, derrape, eliminación y duelo
+- **Lugares de San Miguel:** once pistas abiertas desde el principio, por el medio de la plaza, las vías, Perón y Balbín, el corredor aeróbico, la feria persa, el hospital Larcade, la estación Lemos, Terrazas de Mayo, Gaspar Campos y el cementerio
+- **Variantes y atajos:** caminos marcados en naranja para esquivar el tránsito, y plazas que se cruzan por adentro
 - **Carrera rápida:** ida o vuelta, clima, tránsito y un generador de circuitos
 - **Manejo libre** con tránsito, colectivos y semáforos
 - **Taller:** seis autos estilo años 90, de diseño propio, con 17 categorías de piezas que se prueban antes de comprar
