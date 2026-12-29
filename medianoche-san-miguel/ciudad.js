@@ -10,10 +10,11 @@ const corto=n=>n.replace('Avenida ','Av. ').replace('Presidente Juan Domingo','P
 const N=[],W=[],SEG=[],GS=40,grid=new Map();
 for(let i=0;i<MAPA.nodes.length;i+=2)N.push({x:MAPA.nodes[i]/2,z:MAPA.nodes[i+1]/2,w:[]});
 const dec=a=>{const o=[];let x=0,z=0;for(let i=0;i<a.length;i+=2){x+=a[i];z+=a[i+1];o.push({x:x/2,z:z/2})}return o};
-// Mano de cada calle, leída en OpenStreetMap: rumbo de circulación. Las que no están se toman como doble mano.
-const NE=[.67,-.74],SO=[-.67,.74],NO=[-.76,-.65],SE=[.76,.65],MANO={'España':NE,'Belgrano':NE,'Italia':NE,'Sargento Cabral':NE,'Concejal Tribulato':SO,'Coronel Charlone':SO,'Rodríguez Peña':SO,'Las Heras':SO,'Avenida Presidente Juan Domingo Perón':NO,'Urquiza':NO,'Muñoz':NO,'Paunero':NO,'Monseñor Arnoldo Blois':NO,'Farías':NO,'Zuviría':NO,'Domingo Faustino Sarmiento':SE,'Serrano':SE,"Maestro Ángel D'Elía":SE,'Leandro N. Alem':SE,'José María Paz':SE};
+// Mano de cada calle, leída en OpenStreetMap (diciembre de 2026). Las que no tienen dato se toman como doble mano.
+// Va una cifra por tramo, de a tres en cada letra y con las repeticiones contadas: 1 = en el sentido del dibujo, -1 = al revés, 0 = doble mano.
+const MANOS=[...'N21LHN68IN19WNNMUINWENMWNNMTMUGY4WN15LN3OENEGTRN3BREUP_I_NQPYWTOOXOLNEN53INMWN22UNON11MNMXTYUIOEQZPINOENHMVWN6FWU3YLNHLVXQQXOZUN4ZNOEQNQWNQN4ZWPUI4NNKHOSRCE_CQN5PTKWHHFVMHHNLOHNOQZN4HEQNON33MXVYLPQENMQNENWPOHN7WLNWN5PLN4OXQXQLWNWWQNWNNOUNNIFNNRRTXUINOFIQNNOYNNDNXKSXXI4HROUI5GU3NMXGWN4LNNHN4OLIU_WNHORWOIECNHLWNQNRIUGESORGZOGUUIKXEIRCU_PPUI4OFCUU_NOYUOI3HGU_IUURXEHHGY__IFHM_IIGUUVUXOI_RSFIDLO_UQNNOKNPUUHNRCIQQPXIRBPYZLJXIOON4PDWNNZXRHY_EHXLLVN_WXN4MNQHWNLN3TLHLY_RCVKN3'.replace(/(.)(\d+)/g,(m,c,n)=>c.repeat(n))].flatMap(c=>{const v=c=='_'?26:c.charCodeAt(0)-65;return[(v/9|0)-1,(v/3|0)%3-1,v%3-1]});
 MAPA.ways.forEach((w,i)=>{const t=MAPA.types[w[1]],a=w[2],b=w[3],p=[N[a],...dec(w[4]),N[b]].map(q=>({x:q.x,z:q.z})),name=MAPA.names[w[0]],o={i,name,s:corto(name),t,hw:MAPA.hw[w[1]],a,b,p,av:t=='primary'||t=='secondary',on:true,paseo:/^(Plaza Sarmiento|Corredor Aeróbico)$/.test(name),len:0,mano:0};
-  for(let k=1;k<p.length;k++)o.len+=Math.hypot(p[k].x-p[k-1].x,p[k].z-p[k-1].z);const d=MANO[name];if(d)o.mano=(p[p.length-1].x-p[0].x)*d[0]+(p[p.length-1].z-p[0].z)*d[1]>0?1:-1;W.push(o);N[a].w.push(o);if(a!=b)N[b].w.push(o)});
+  for(let k=1;k<p.length;k++)o.len+=Math.hypot(p[k].x-p[k-1].x,p[k].z-p[k-1].z);o.mano=MANOS[i]||0;W.push(o);N[a].w.push(o);if(a!=b)N[b].w.push(o)});
 W.forEach(o=>{for(let k=1;k<o.p.length;k++){const p=o.p[k-1],q=o.p[k],l=Math.hypot(q.x-p.x,q.z-p.z)||.01;SEG.push({w:o,x:p.x,z:p.z,dx:(q.x-p.x)/l,dz:(q.z-p.z)/l,l,r:o.hw,on:true})}});
 N.forEach(n=>{n.r=Math.max(4,...n.w.map(w=>w.hw));n.av=n.w.filter(w=>w.av).length;if(n.w.length>1)SEG.push({n,x:n.x,z:n.z,dx:1,dz:0,l:0,r:(n.r+1.7)*1.55-1.7,on:true})});
 SEG.forEach(s=>{const e=24,x0=Math.min(s.x,s.x+s.dx*s.l)-e,x1=Math.max(s.x,s.x+s.dx*s.l)+e,z0=Math.min(s.z,s.z+s.dz*s.l)-e,z1=Math.max(s.z,s.z+s.dz*s.l)+e;for(let x=Math.floor(x0/GS);x<=Math.floor(x1/GS);x++)for(let z=Math.floor(z0/GS);z<=Math.floor(z1/GS);z++){const k=x*4096+z;let c=grid.get(k);c||grid.set(k,c=[]);c.push(s)}});
@@ -235,8 +236,10 @@ const SW=2.6,BAHIA=1.25;
    carril de colectivos en Perón; palmeras en Belgrano; pasto y copas cerradas de Paunero para afuera. */
 const media=w=>{const a=N[w.a],b=N[w.b];return{x:(a.x+b.x)/2,z:(a.z+b.z)/2}};
 W.forEach(w=>{const m=media(w),d=Math.hypot(m.x,m.z);w.cen=d<470;w.adoq=w.name=='Belgrano'&&m.z<90&&m.z>-150&&m.x>0;w.palm=w.name=='Belgrano'&&m.z<0&&m.z>-330&&m.x>60;w.bus=w.name.includes('Domingo Perón')&&d<900&&!!w.mano;w.barrio=!w.cen&&!w.av;w.horm=!w.av&&!w.adoq&&(w.barrio||hash(w.i,71)<.25);
+  // avenida de dos calzadas: la melliza va al lado, en sentido contrario
+  w.gem=0;if(w.mano&&w.av){const q=sobre(w,w.len/2);for(const v of W)if(v!==w&&v.name==w.name&&v.mano&&!w.gem)for(let u=0;u<=v.len;u+=5){const p=sobre(v,u),la=((p.z-q.z)*q.dx-(p.x-q.x)*q.dz)*w.mano,al=(p.x-q.x)*q.dx+(p.z-q.z)*q.dz;if(Math.abs(al)<4&&la<-3.5&&la>-24&&(p.dx*q.dx+p.dz*q.dz)*v.mano*w.mano<-.85){w.gem=-la;break}}}
   // de qué lados se estaciona: +1 es la derecha de (dx,dz)
-  w.est=[-1,1].filter(s=>w!==TUN&&!w.paseo&&w.t!='living_street'&&w.len>34&&(w.bus?s!=w.mano:w.av&&!w.mano?hash(w.i,s+30)<.62:w.cen||hash(w.i,s+30)<.5))});
+  w.est=[-1,1].filter(s=>w!==TUN&&!w.paseo&&w.t!='living_street'&&w.len>34&&(w.gem?s==w.mano&&hash(w.i,30)<.6:w.bus?s!=w.mano:w.av&&!w.mano?hash(w.i,s+30)<.62:w.cen||hash(w.i,s+30)<.5))});
 const AUTOCOL=[[.62,.63,.63],[.62,.63,.63],[.4,.41,.42],[.4,.41,.42],[.07,.075,.08],[.07,.075,.08],[.16,.17,.19],[.36,.05,.045],[.07,.12,.28],[.3,.28,.24],[.1,.17,.13]];
 /* Autos bajos en polígonos, para los estacionados y el tránsito. La luz va pintada en cada vértice según la curva de la chapa,
    así se ven redondeados y brillan con los faroles sin costar una luz de más. */
