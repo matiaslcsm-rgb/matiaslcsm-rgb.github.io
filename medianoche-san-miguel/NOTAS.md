@@ -42,3 +42,7 @@
 - Vidrieras: `DENTRO` (qué se ve adentro de cada rubro) y `atlasLocales` en `ciudad.js`
 - Frentes de Paunero: `PAUNERO` en `ciudad.js`, mismo formato que `PERON`, según fotos de noche de Mapillary. El fondo de la cuadra Charlone–Belgrano y el comienzo de Rodríguez Peña–Italia no están relevados. `gu` guirnalda, `bo` botella de neón, `to` toldo con mesas
 - Colectivos: `LINEAS` y `colectivo` en `autos.js`. Los colores de la 182 salen de fotos; los otros son aproximados
+- Los 30 modelos: `modelos.js`. Diseños y nombres propios, inspirados en familias de autos comunes acá, sin marcas ni copias. Cada `M_(nombre, fuerte, precio, manejo, forma, descripción, receta)` se suma al final de `CARS`: no cambiar el orden, porque las partidas guardan el número de auto
+- Receta de tuneo: `R` de cada modelo (`t` piezas, `p` pintura, `ne` neón). El menú la muestra, calcula lo que falta y la arma
+- Rivales de relleno: cambian de modelo según la carrera, pero rinden igual que antes (`d.base` en `largar`)
+- Tránsito: `CALLE` en `autos.js` dice qué modelos pasan. De cerca se ve el modelo completo y a más de 62 m el simple. Los estacionados siguen siendo simples

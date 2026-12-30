@@ -60,6 +60,7 @@ El progreso se guarda en el navegador (`localStorage`).
 | `sitios.js` | Feria Persa, Hospital Larcade, Terrazas de Mayo y estación Lemos |
 | `efectos.js` | Resplandor, barrido de velocidad y color |
 | `autos.js` | Autos, piezas, tránsito y colectivos |
+| `modelos.js` | Los 30 autos del barrio, con su receta de tuneo |
 | `carro.js` | Carrocería, ruedas, interior y reflejo en vivo de los autos |
 | `taller.js` | El taller y su cámara |
 | `musica.js`, `musica/` | La radio y sus pistas |

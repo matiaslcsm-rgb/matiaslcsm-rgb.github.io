@@ -57,7 +57,7 @@ h1{margin:0;font:italic 800 clamp(52px,12vw,96px)/.8 var(--tip);letter-spacing:-
 #ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:15px}#ba b{display:block;position:relative;height:7px;background:#000b;margin-top:3px;transform:skewX(-20deg);overflow:hidden}#ba i,#ba s{position:absolute;top:0;bottom:0;left:0;background:var(--sod)}#ba s{background:#4fe07a}#ba s.me{background:#ff4a36}
 .aj{display:grid;grid-template-columns:84px 1fr;align-items:center;margin-bottom:6px}.aj button{font-size:16px;padding:4px 2px}#ba .an{grid-column:1/-1}.ot{width:100%;margin-bottom:6px}
 #bor,#otra{min-height:44px;background:#26363a}
-#cmp{min-height:50px;background:var(--acid);color:#10160a;font:italic 800 23px/1 var(--tip);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}#cmp:disabled{background:#3a4346;color:#d5dfdb;cursor:default}
+#rec{border-left:4px solid var(--acid);padding:6px 0 2px 10px;margin:2px 0}#ret{margin:0 0 6px;font-size:15px;color:#d5dfdb}#cg{grid-auto-columns:auto}#cg button{font-size:16px;padding:3px 9px 3px 7px;min-width:0;min-height:38px}@media(min-width:900px){#ca{grid-template-columns:repeat(4,minmax(0,1fr))}#ca button{font-size:16px;padding:2px;min-height:38px}#cca{min-height:42px}#rec button{min-height:34px;font-size:16px}#ret{font-size:14px;margin-bottom:4px}#rec{margin:0;padding-top:2px}#va .sw button,#va .sw{min-height:0}#va .sw{margin:0}#va .sw button{height:36px}}#ret b{color:var(--acid);font:italic 800 20px/1 var(--tip)}#rec .opts{grid-auto-flow:column}#cca,#cmp{min-height:50px;background:var(--acid);color:#10160a;font:italic 800 23px/1 var(--tip);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}#cca:disabled,#cmp:disabled{background:#3a4346;color:#d5dfdb;cursor:default}
 #go{min-height:54px;background:linear-gradient(#ffb95e,#ff8f1f);color:#1c0f00;font:italic 800 31px/1 var(--tip);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}#go:disabled{background:#3a4346;color:#aab6b2;cursor:default}
 #cred{margin:0;font-size:13px;color:var(--gris);text-align:center}#cred a{color:inherit}#cred details{display:inline}#cred summary{display:inline;cursor:pointer;text-decoration:underline;list-style:none}#cred ul{margin:6px 0 0;padding:0;list-style:none;max-height:120px;overflow:auto}
 @media(max-width:420px){#rl button,#ev button{font-size:16px}#cl button,#tt button,#di button{font-size:15px;padding:4px 2px}#tabs button{font-size:18px}}
@@ -70,7 +70,7 @@ h1{margin:0;font:italic 800 clamp(52px,12vw,96px)/.8 var(--tip);letter-spacing:-
     <div id="pv"><canvas id="mm" width="236" height="236"></canvas><div><p id="tn"></p><p id="tl"></p></div></div>
     <div id="vc" class="view" hidden><div id="zo"><button id="c0" aria-label="Zona anterior">‹</button><div><span id="cn"></span><small id="cx"></small></div><button id="c1" aria-label="Zona siguiente">›</button></div><div id="sp"></div><div class="opts g2" id="ev"></div><p id="de"></p></div>
     <div id="vr" class="view" hidden><div class="opts g2" id="rl"></div><div class="opts" id="di"></div><div class="opts" id="cl"></div><div class="opts" id="tt"></div><button id="otra">Generar otra pista</button></div>
-    <div id="va" class="view" hidden><div class="opts g3" id="ca"></div><div class="sw" id="co"><span>Pintura</span></div><div class="sw" id="ne"><span>Neón</span></div></div>
+    <div id="va" class="view" hidden><div class="opts" id="cg"></div><div class="opts g3" id="ca"></div><button id="cca" hidden></button><div id="rec" hidden><p id="ret"></p><div class="opts"><button id="rev" type="button"></button><button id="rea" type="button"></button></div></div><div class="sw" id="co"><span>Pintura</span></div><div class="sw" id="ne"><span>Neón</span></div></div>
     <div id="vt" class="view" hidden><div class="opts" id="gr"></div><div class="opts fila" id="pa"></div><div class="opts fila" id="op"></div><div class="sw" id="vco" hidden><span>Color</span></div><button id="cmp" hidden></button></div>
     <div id="ba" hidden></div>
     <div id="vs" class="view" hidden><div id="aj"></div><button id="bor">Borrar mi progreso</button></div>
@@ -153,9 +153,9 @@ h1{margin:0;font:italic 800 clamp(52px,12vw,96px)/.8 var(--tip);letter-spacing:-
 
 <script>
 // Carga en orden y con avance visible. Si algo falla, lo dice en pantalla.
-{const L=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','mapa.js','relieve.js','lugares.js','ciudad.js','sitios.js','efectos.js','autos.js','carro.js','taller.js','musica.js','pista.js','sensaciones.js','carrera.js'],T=['el motor 3D','el mapa','el relieve','la catedral','las calles','la feria y el shopping','los efectos','los autos','la chapa','el taller','la radio','la pista','los sponsors','las carreras'],b=document.getElementById('go');
+{const L=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','mapa.js','relieve.js','lugares.js','ciudad.js','sitios.js','efectos.js','autos.js','modelos.js','carro.js','taller.js','musica.js','pista.js','sensaciones.js','carrera.js'],T=['el motor 3D','el mapa','el relieve','la catedral','las calles','la feria y el shopping','los efectos','los autos','los del barrio','la chapa','el taller','la radio','la pista','los sponsors','las carreras'],b=document.getElementById('go');
 const mal=t=>{b.textContent='No se pudo cargar '+t+'. Recargá la página.'};
-const sig=i=>{if(i==L.length)return;b.textContent='Cargando '+T[i]+'…';const s=document.createElement('script');s.src=L[i]+(i?'?v=14':'');s.onload=()=>setTimeout(()=>sig(i+1),20);s.onerror=()=>mal(T[i]);document.body.append(s)};
+const sig=i=>{if(i==L.length)return;b.textContent='Cargando '+T[i]+'…';const s=document.createElement('script');s.src=L[i]+(i?'?v=15':'');s.onload=()=>setTimeout(()=>sig(i+1),20);s.onerror=()=>mal(T[i]);document.body.append(s)};
 addEventListener('error',e=>{if(b.disabled&&e.message)mal('el juego en este navegador')});sig(0)}
 </script>
 </body>
