@@ -124,3 +124,10 @@
 - **Autos estacionados:** el modelo detallado aparece desde 58 m y hasta 24 a la vez (`PMAX`, `parados` en `autos.js`)
 - **Siluetas** (`carro.js`): el techo y los parantes se curvan según el auto (`cv`, sale de `FO.n`: cuanto más redonda la trompa, más curvo). Seis tazas de serie (`TAZA`), hilo cromado y techo corredizo en algunos
 - **Dos autos nuevos** (`modelos.js`): Changuito (36, furgoneta de techo alto, nivel 1) y Escolta (37, tres puertas de los noventa, nivel 2). Diseños propios, sin marca. La furgoneta también circula y estaciona en la calle. `herramientas/lista.py` arma la lámina con todos los autos
+
+## Versión 2.1
+- **Cinco niveles de piezas** (`PARTS`, `ti`, `NREP` en `autos.js`; `traba` y `nivAb` en `carrera.js`): los mismos cinco que los autos. Un nivel se abre con su zona o con reputación 6, 11, 16 y 21. Las de rendimiento van de 0 a 5 (`REN5`) y todas a fondo siguen sumando unos 160
+- **Partidas viejas** (`migrar`, `tv`): lo comprado pasa al nivel que le toca, para arriba
+- **Kits nuevos** (`cascara` en `carro.js`): paragolpes que copian la forma de cada auto, con bocas hundidas, labio, aletas, tensores e intercooler. Difusores con quillas, polleras con perfil, aletines remachados, alerones con soporte y cuello de cisne, capó de aire a presión, escapes al medio, faros led y demonio, tres luces traseras más, dos llantas más y pintura satinada y camaleón
+- `tl` interno 3 y 4 son luces de serie de algunos autos; las del taller 3, 4 y 5 se dibujan como 5, 6 y 7
+- `herramientas/kits.py` arma láminas de piezas para revisar

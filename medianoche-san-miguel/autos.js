@@ -31,24 +31,30 @@ const PRECIO=[0,0,5500,9000,7000,18000];
 /* ---------- PIEZAS ----------
    p: precio, nv: nivel de reputación que la habilita, es: estrellas que pide (piezas exclusivas).
    g: 0 rendimiento, 1 estética. f: dónde mira la cámara del taller [ángulo, altura, distancia]. */
+/* Cinco niveles de piezas, los mismos que los de los autos. ti: nivel de cada opción. Un nivel se abre con su zona o con
+   reputación (NREP), lo que llegue primero; es: estrellas que pide. REN5: las de rendimiento, que van de 0 a 5. */
+const NREP=[0,1,6,11,16,21],REN5={mo:1,cj:1,ni:1,go:1,fr:1,su:1},TN=[0,1,2,3,4,5];
 const PARTS={
-mo:{n:'Motor',g:0,o:['De serie','Admisión','Turbo','Turbo doble'],p:[0,1500,3500,6500],nv:[1,1,5,11],f:[.5,1.5,5.4]},
-cj:{n:'Caja',g:0,o:['De serie','Relación corta','Seis marchas','Secuencial'],p:[0,1100,2800,5200],nv:[1,2,7,13],f:[1.5,1,5.8]},
-ni:{n:'Nitro',g:0,o:['Chico','Mediano','Grande','Doble tubo'],p:[0,1000,2500,4500],nv:[1,1,6,12],f:[2.6,1.2,5.4]},
-go:{n:'Gomas',g:0,o:['Comunes','Deportivas','Semi slick','Slick'],p:[0,1200,2800,5000],nv:[1,2,6,12],f:[1.25,.45,4.2]},
-fr:{n:'Frenos',g:0,o:['De serie','Ventilados','Perforados','Cerámicos'],p:[0,900,2200,4200],nv:[1,3,8,14],f:[1.05,.45,3.9]},
-su:{n:'Suspensión',g:0,o:['De serie','Baja','Al piso'],p:[0,500,900],nv:[1,1,3],f:[1.57,.5,5.6]},
-pd:{n:'Trompa',g:1,o:['De serie','Deportiva','Callejera','Extrema'],p:[0,600,1300,2400],nv:[1,2,5,10],f:[.35,.8,4.8]},
-pt:{n:'Cola',g:1,o:['De serie','Deportiva','Difusor'],p:[0,500,1500],nv:[1,2,8],f:[2.8,.8,4.8]},
-ki:{n:'Costados',g:1,o:['Sin','Polleras','Ancho'],p:[0,700,2200],nv:[1,2,9],f:[1.3,.6,5.4]},
-al:{n:'Alerón',g:1,o:['Sin','Cola de pato','Alto','Doble','Competición'],p:[0,400,900,1600,2800],nv:[1,1,3,6,12],f:[2.5,1.9,5]},
-ca:{n:'Capó',g:1,o:['Liso','Toma','Carbono','Carbono y toma','Ventilado'],p:[0,500,1100,1500,2200],nv:[1,1,4,7,10],f:[.3,2.3,4.8]},
-ll:{n:'Llantas',g:1,o:['Chapa','Cinco rayos','Multirrayo','Doradas','Estrella doble','Turbina','Cromo hondo'],p:[0,600,1000,1500,1900,2400,3600],nv:[1,1,3,5,8,11,15],f:[1.35,.4,3.7]},
-es:{n:'Escape',g:1,o:['De serie','Ancho','Doble','Cuádruple titanio'],p:[0,350,800,2000],nv:[1,1,4,11],f:[2.85,.5,4]},
-fa:{n:'Faros',g:1,o:['De serie','Xenón','Aros','Ahumados'],p:[0,500,1200,900],nv:[1,2,7,5],f:[.3,.7,4.2]},
-tl:{n:'Luces traseras',g:1,o:['De serie','Redondas','Barra led'],p:[0,500,1400],nv:[1,3,9],f:[2.9,.8,4.2]},
-pi:{n:'Acabado',g:1,o:['Brillante','Metalizado','Mate','Perlado','Cromado'],p:[0,600,1100,2600,0],nv:[1,3,6,10,1],es:[0,0,0,0,45],f:[.8,1.4,6]},
-vi:{n:'Vinilo',g:1,o:['Sin','Rayas','Lateral','Dos tonos','Cuadros','Zarpazo','Llamas','Tribal','San Miguel'],p:[0,300,300,600,900,1100,1500,1800,0],nv:[1,1,1,2,4,6,8,10,1],es:[0,0,0,0,0,0,0,0,20],f:[1.35,1.2,6]}};
+mo:{n:'Motor',g:0,o:['De serie','Filtro y escape libre','Admisión y levas','Turbo','Turbo grande','Biturbo forjado'],p:[0,1200,2600,4400,6900,9800],ti:TN,f:[.5,1.5,5.4]},
+cj:{n:'Caja',g:0,o:['De serie','Relación corta','Embrague deportivo','Seis marchas','Secuencial','Secuencial de carrera'],p:[0,900,1900,3300,5100,7400],ti:TN,f:[1.5,1,5.8]},
+ni:{n:'Nitro',g:0,o:['Chico','Mediano','Grande','Doble tubo','Directo','Directo por cilindro'],p:[0,800,1700,2900,4600,6700],ti:TN,f:[2.6,1.2,5.4]},
+go:{n:'Gomas',g:0,o:['Comunes','Deportivas','Blandas','Semi slick','Slick','Slick de competición'],p:[0,900,1900,3200,5000,7200],ti:TN,f:[1.25,.45,4.2]},
+fr:{n:'Frenos',g:0,o:['De serie','Ventilados','Perforados','Cuatro pistones','Seis pistones','Cerámicos'],p:[0,700,1500,2700,4200,6000],ti:TN,f:[1.05,.45,3.9]},
+su:{n:'Suspensión',g:0,o:['De serie','Resortes cortos','Deportiva','Regulable','Al piso','De competición'],p:[0,500,1100,2000,3100,4500],ti:TN,f:[1.57,.5,5.6]},
+pd:{n:'Trompa',g:1,o:['De serie','Deportiva','Callejera','Extrema','De pista','Underground'],p:[0,600,1300,2400,3800,5600],ti:TN,f:[.35,.8,4.8]},
+pt:{n:'Cola',g:1,o:['De serie','Deportiva','Difusor','Difusor doble','Carbono','De competición'],p:[0,500,1200,2200,3500,5200],ti:TN,f:[2.8,.8,4.8]},
+ki:{n:'Costados',g:1,o:['Sin','Polleras','Ancho','Filo de carbono','Aletines remachados','Ancho de carbono'],p:[0,600,1600,2500,4200,6400],ti:TN,f:[1.3,.6,5.4]},
+al:{n:'Alerón',g:1,o:['Sin','Cola de pato','Alto','Doble','Competición','Cuello de cisne'],p:[0,400,900,1700,2900,4400],ti:TN,f:[2.5,1.9,5]},
+ca:{n:'Capó',g:1,o:['Liso','Toma','Carbono','Carbono y toma','Ventilado','Aire a presión'],p:[0,500,1200,1900,2900,4300],ti:TN,f:[.3,2.3,4.8]},
+ll:{n:'Llantas',g:1,o:['De serie','Cinco rayos','Multirrayo','Doradas','Estrella doble','Turbina','Cromo hondo','Malla dorada','Palas negras'],p:[0,600,1000,1600,2200,2900,4600,3300,5200],ti:[0,1,1,2,3,4,5,4,5],f:[1.35,.4,3.7]},
+es:{n:'Escape',g:1,o:['De serie','Ancho','Doble','Cuádruple titanio','Triple al medio','Cañones de titanio'],p:[0,350,800,1900,2900,4200],ti:TN,f:[2.85,.5,4]},
+fa:{n:'Faros',g:1,o:['De serie','Xenón','Aros','Ahumados','Led','Demonio'],p:[0,500,1100,1800,2700,3900],ti:TN,f:[.3,.7,4.2]},
+tl:{n:'Luces traseras',g:1,o:['De serie','Redondas','Barra led','Ahumadas','Línea fina','Neón'],p:[0,500,1200,1700,2600,3700],ti:TN,f:[2.9,.8,4.2]},
+pi:{n:'Acabado',g:1,o:['Brillante','Metalizado','Mate','Perlado','Cromado','Satinado','Camaleón'],p:[0,600,1100,2600,0,3300,5000],ti:[0,1,2,3,0,4,5],es:[0,0,0,0,45,0,0],f:[.8,1.4,6]},
+vi:{n:'Vinilo',g:1,o:['Sin','Rayas','Lateral','Dos tonos','Cuadros','Zarpazo','Llamas','Tribal','San Miguel'],p:[0,300,300,600,900,1300,1900,2800,0],ti:[0,1,1,1,2,3,4,5,0],es:[0,0,0,0,0,0,0,0,20],f:[1.35,1.2,6]}};
+/* Partidas de antes de la 2.1: las piezas de rendimiento iban de 0 a 3 (la suspensión, de 0 a 2). Se pasan al nivel que les toca, para arriba. */
+const V21=(k,v)=>k=='su'?[0,2,4][v]??v:REN5[k]?[0,2,3,5][v]??v:v,tu21=t=>{const o={};for(const k in t)o[k]=V21(k,t[k]);return o};
+function migrar(o){if(!o||o.tv)return o;for(const k in o.own||{})if(Array.isArray(o.own[k]))o.own[k]=o.own[k].map(q=>{const k2=q.slice(0,2),v=+q.slice(2);return k2+V21(k2,v)});for(const k in o.put||{})if(o.put[k])o.put[k]=tu21(o.put[k]);o.tv=2;return o}
 const VCOL=['#f3f6ee','#101315','#c8f135','#37d6ff','#ff3d9a','#ffb52e','#e33b1e','#8b5bff'];
 
 // curva suave que pasa por las secciones sin inventar panzas
@@ -101,9 +107,9 @@ function llanta(q,s,M){const g=new T.Group,met=M.met[q]||M.met[0],put=(geo,m,x=0
   put(new T.CylinderGeometry(.034,.042,.02,10).rotateZ(-Math.PI/2),q==0?M.neg:M.cromo,[.09,.085,.08,.055,.09,.09,.045][q]);if(s<0)g.rotation.y=Math.PI;return g}
 
 // lo que cambian las piezas de rendimiento
-function afinado(C,tu={}){const Q=i=>tu[i]||0;return{...C,top:C.top+Q('mo')*.75+Q('cj')*.2,acc:C.acc+Q('mo')*.34+Q('cj')*.16,turn:C.turn+Q('go')*.008+Q('su')*.012,grip:(C.gb||1)+Q('go')*.02,cap:1+Q('ni')*.2,fre:(C.fre||1)+Q('fr')*.022}}
+function afinado(C,tu={}){const Q=i=>i=='su'?(tu[i]||0)*.4:(tu[i]||0)*.6;return{...C,top:C.top+Q('mo')*.75+Q('cj')*.2,acc:C.acc+Q('mo')*.34+Q('cj')*.16,turn:C.turn+Q('go')*.008+Q('su')*.012,grip:(C.gb||1)+Q('go')*.02,cap:1+Q('ni')*.2,fre:(C.fre||1)+Q('fr')*.022}}
 const potencia=(k,tu)=>{const c=afinado(CARS[k],tu);return Math.round((c.top-54)*13+(c.acc-14)*28+(c.turn-.9)*330+(c.grip-1)*420+(c.cap-1)*40+(c.fre-1)*260+100)};
-const estilo=tu=>Object.keys(PARTS).filter(k=>PARTS[k].g).reduce((s,k)=>s+(tu[k]?.35+.65*tu[k]/(PARTS[k].o.length-1):0),0)/11*10;
+const estilo=tu=>Object.keys(PARTS).filter(k=>PARTS[k].g).reduce((s,k)=>s+(tu[k]?.35+.65*(PARTS[k].ti[tu[k]]||(PARTS[k].es?3:1))/5:0),0)/11*10;
 const beamT=tex(cv(128,256,(g,w,h)=>{const im=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const d=(h-y)/h,s=.1+d*.36,u=Math.abs(x/w-.5)/s,a=Math.max(0,1-u*u)*Math.pow(1-d,1.3)*Math.min(1,d*8),i=(y*w+x)*4;im.data[i]=im.data[i+1]=im.data[i+2]=255;im.data[i+3]=a*255}g.putImageData(im,0,0)}));
 function quitar(c){c.g.traverse(o=>{if(o.isMesh)LACAS.delete(o.material)});c.g.parent&&c.g.parent.remove(c.g);c.g.traverse(o=>{if(o.isMesh&&!o.geometry.userData.fija)o.geometry.dispose()});c.hoja.dispose()}
 

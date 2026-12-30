@@ -38,9 +38,9 @@ function sentir(dt){SEN.pu=Math.max(0,SEN.pu-dt);const tu=pl.car.tu||{},corre=mo
   // nitro: patada al abrirlo
   if(pl.nitOn&&!SEN.ni&&corre){patada(38);suena('nitro',.75,1,0,.5);temblar(.5,.7,160);shake=Math.min(1,shake+.12)}if(!pl.nitOn&&SEN.ni){patada(-22);rafaga(.18,.3,2600,600,0)}SEN.ni=pl.nitOn?1:0;
   // turbo: suelta presión al levantar el pie
-  const gas=inp.g&&!inp.b?1:0;if(SEN.gas&&!gas&&(tu.mo||0)>1&&SEN.car>.6&&corre)suena(tu.mo>2?'alete':'valv',.3+.1*tu.mo,rz(.9,1.1),0,.4);SEN.gas=gas;SEN.car=gas?Math.min(1,SEN.car+dt*1.4):Math.max(0,SEN.car-dt*2);
+  const gas=inp.g&&!inp.b?1:0;if(SEN.gas&&!gas&&(tu.mo||0)>2&&SEN.car>.6&&corre)suena(tu.mo>4?'alete':'valv',.3+.06*tu.mo,rz(.9,1.1),0,.4);SEN.gas=gas;SEN.car=gas?Math.min(1,SEN.car+dt*1.4):Math.max(0,SEN.car-dt*2);
   // en la largada, el nitro purga: nubes frías a los costados del capó
-  if(mode=='count'&&inp.n){SEN.pu=.08;const s=Math.sin(pl.h),c=Math.cos(pl.h),n=1+(tu.ni||0);for(let i=0;i<n;i++)if(Math.random()<dt*40)for(const m of[-1,1])emitir(pl.x+s*1.1+c*.4*m,pl.y+1,pl.z+c*1.1-s*.4*m,c*m*rr(1.5,3.5)-s,rr(3,5.5),-s*m*rr(1.5,3.5)-c,rr(.35,.7),2)}
+  if(mode=='count'&&inp.n){SEN.pu=.08;const s=Math.sin(pl.h),c=Math.cos(pl.h),n=1+Math.round((tu.ni||0)*.6);for(let i=0;i<n;i++)if(Math.random()<dt*40)for(const m of[-1,1])emitir(pl.x+s*1.1+c*.4*m,pl.y+1,pl.z+c*1.1-s*.4*m,c*m*rr(1.5,3.5)-s,rr(3,5.5),-s*m*rr(1.5,3.5)-c,rr(.35,.7),2)}
   // goma y adoquín en las manos
   if(corre&&!pl.aire){const de=Math.abs(pl.sl||0)>3.2?.22:0,ad=(pl.agr??1)<.95&&Math.abs(pl.v)>6?.3:0;if(de||ad)temblar(ad,de,70)}
   // puestos: avisar a quién pasaste y quién te pasó
