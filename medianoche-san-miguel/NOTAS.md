@@ -75,3 +75,15 @@
 - Tren de Balbín: `cortarTren` abre el hueco y `RMP` guarda la chata con rampas (`alzada` le da la altura). Es inventado, no está así en la ciudad
 - Vallas: `recortarVallas` saca lo que pisa una calle abierta; las defensas (`chocarMuro`) chocan siempre, de los dos lados
 - Aceleración: `EMPUJE` (jugador), `RIVAC` (rivales) y `FMAR` (fuerza de cada marcha). De 0 a 100 con un auto de serie: unos 6 segundos, antes unos 2
+
+## Versión 1.5
+- **Menú en la ciudad** (`menu.js`, `LUGM`, `MC`, `ciudadMenu`): atrás del menú anda el auto que está en uso, por los lugares de las zonas abiertas. Cada lugar usa el recorrido de una carrera que pasa por ahí (`rutaDe`). El taller sólo aparece en Autos y Tuneo (`enCiudad`, `alGarage`)
+- **Íconos** (`carrera.js`, `ICO`): SVG con clases `c` (metal), `o` (hueco), `n`/`nf` (neón del auto), `r` (raya fina)
+- **Música:** en el menú suena la radio elegida; `men1` ya no se usa
+- **Golpes** (`sonido.js`, `n0` a `n4`): cinco escalones según la velocidad del choque. Todo es ruido por resonadores y un grave que cae; nada de notas agudas, que sonaban a magia
+- **Frenada** (`frenada`, `frf`): de ese valor salen humo, marcas, chillido, trompa que baja, temblor de cámara y zoom. En la llegada el auto sigue el recorrido y frena según la calle que queda; el resultado aparece cuando casi paró
+- **Cambios:** el corte entre marchas va de 0,46 s (caja de serie) a 0,16 s (la mejor)
+- **Autos:** llantas, discos y pinzas modelados en Blender (`modelado/modelar.py` genera `piezas.js`, `piezas.glb` y `piezas.blend`)
+- **Ramas** (`claro` en `ciudad.js`): lo que queda pegado a la cámara se deshace
+- `copasPlaza`: al borrar árboles se anula el triángulo entero. Antes quedaban rayas hasta el centro del mapa
+

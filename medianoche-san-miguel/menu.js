@@ -1,7 +1,7 @@
 /* ---------- PORTADA, MENÚ, GUÍA Y PRÁCTICA ----------
    La portada recorre la ciudad de verdad, con dos autos del barrio adelante. El menú se maneja con mouse, dedo,
    teclado (flechas, Enter, Q y E, Esc) o joystick. */
-const VERSION='1.4',TIT={on:false,s:0,u:0,L:0,t:0,cars:[]};
+const VERSION='1.5',TIT={on:false,s:0,u:0,L:0,t:0,cars:[]};
 const TOMAS=[['Domingo Perón','Rodríguez Peña','Tribulato',[9,15],2.6],['Paunero','Rodríguez Peña','Tribulato',[6,24],1.3],['Faustino Sarmiento','Rodríguez Peña','Tribulato',[20,29],-2.2],['Balbín','José María Paz','Domingo Perón',[31,12],2.4]];
 function toma(i){const[c,a,b,ks,of]=TOMAS[i%TOMAS.length],A=cruce(c,a),B=cruce(c,b);TIT.cars.forEach(q=>quitar(q));TIT.cars=[];if(!A||!B)return;TIT.i=i;TIT.L=Math.hypot(B.x-A.x,B.z-A.z);TIT.a=A;TIT.fx=(B.x-A.x)/TIT.L;TIT.fz=(B.z-A.z)/TIT.L;TIT.u=18;TIT.of=of;TIT.t=0;for(const k of ks){const R=CARS[k].R,q=makeCar(k,PAINT[R.p],NEON[R.ne],R.t,save.cal==2||touch);q.b.position.y=-q.low;TIT.cars.push(q)}for(let n=0;n<(touch?3:8);n++)if(!zonas(A.x+TIT.fx*60,A.z+TIT.fz*60))break}
 function titulo(dt){const T0=TIT;T0.t+=dt;T0.u+=dt*15;if(T0.t>13||T0.u>T0.L-70)toma(T0.i+1);const v=clamp(Math.min(T0.t/.9,(13-T0.t)/.7),0,1);$('neg').style.opacity=1-v;
@@ -9,8 +9,25 @@ function titulo(dt){const T0=TIT;T0.t+=dt;T0.u+=dt*15;if(T0.t>13||T0.u>T0.L-70)t
   T0.cars.forEach((c,i)=>{const u=T0.u+8.5+i*8+Math.sin(t*.5+i*2)*2.4,o=T0.of+(i?-2.7:0)+Math.sin(t*.42+i*3)*.7,q=P(u,o),y=altura(q.x,q.z),e=P(u+1.4,o),d=P(u-1.4,o);c.g.position.set(q.x,y,q.z);c.g.rotation.set(-Math.atan((altura(e.x,e.z)-altura(d.x,d.z))/2.8),h+Math.cos(t*.42+i*3)*.02,0);c.wh.forEach(w=>w.userData.spin.rotation.x+=dt*15/.33);c.br.material.opacity=.45});
   const k=T0.i%2,cq=P(T0.u+(k?-1:1)*Math.sin(t*.2)*2,T0.of*-.35+Math.sin(t*.17)*2.2),y=altura(cq.x,cq.z),l=P(T0.u+13,T0.of*.6);cam.clearViewOffset();cam.fov=k?48:58;cam.position.set(cq.x,y+(k?.75:1.5)+Math.sin(t*.4)*.12,cq.z);cam.lookAt(l.x,altura(l.x,l.z)+1.25,l.z);cam.updateProjectionMatrix();sc.userData.sky.position.copy(cam.position);LUZ_CH.value=.74;ren.render(sc,cam);componer(.012,0,dt)}
 function abrirPortada(){if(window.__noloop&&!window.__portada)return;TIT.on=true;$('ini').hidden=false;$('menu').hidden=true;$('ini').classList.add('ya');$('iniT').textContent=touch?'Tocá para empezar':'Apretá una tecla';ponerClima(0);ponerReflejo(env);toma(TIT.i==null?0:TIT.i+1)}
-function cerrarPortada(){if(!TIT.on)return;TIT.on=false;TIT.cars.forEach(q=>quitar(q));TIT.cars=[];$('ini').hidden=true;$('neg').style.opacity=0;$('menu').hidden=false;CASA=grande();audio();radioModo(true);tam();aMenu();menu();if(!save.tut)$('pri').hidden=false;foco()}
+function cerrarPortada(){if(!TIT.on)return;TIT.on=false;TIT.cars.forEach(q=>quitar(q));TIT.cars=[];$('ini').hidden=true;$('neg').style.opacity=0;$('menu').hidden=false;CASA=grande();MC.on=false;audio();radioModo(true);tam();aMenu();menu();if(!save.tut)$('pri').hidden=false;foco()}
 $('ini').addEventListener('pointerdown',e=>{if(TIT.on){e.preventDefault();e.stopPropagation();cerrarPortada()}});
+
+/* ---------- TU AUTO POR LA CIUDAD ----------
+   Atrás del menú anda el auto que estás usando, por los lugares de las zonas que ya abriste. El taller aparece sólo
+   en Autos y en Tuneo. Cada lugar usa el recorrido de una carrera que pasa por ahí. */
+const LUGM=[['Plaza Sarmiento',-1,77,0],['La catedral',62,-2,0],['Paunero de noche',352,93,1],['Avenida Balbín',215,-352,1],['El paso a nivel',-178,92,2],['La feria persa',-672,722,2],['Gaspar Campos y Balbín',-902,918,2],['Hospital Larcade',-830,-786,3],['Estación Lemos',1000,-1097,3],['Terrazas de Mayo',873,-1205,4],['El cementerio',-2511,-494,4]],MC={on:false,i:-1,t:0,u:0,car:null,z:0};
+const lugAb=()=>LUGM.filter(l=>capAb(l[3])),enCiudad=()=>save.tab!=2&&save.tab!=3;
+function rutaDe(l){if(l[4])return l[4];let b=null,bd=1e9;for(const e of [...LUG,...CAP.flatMap(c=>c.ev)]){const o=preparar(e,0);if(!o||e.t=='picada')continue;for(let i=0;i<o.K;i+=3){const p=o.S[i],d=Math.hypot(p.x-l[1],p.z-l[2]);if(d<bd-4){bd=d;b=[o,i]}}if(bd<8)break}return l[4]=b}
+function otroLugar(){const L=lugAb();MC.i=(MC.i+1)%L.length;const l=L[MC.i],[o,i]=rutaDe(l);MC.l=l;MC.o=o;let a=i-42;if(o.ab)a=clamp(a,2,Math.max(2,o.K-100));MC.s0=a*o.ds;MC.u=0;MC.t=0;MC.k=(MC.k||0)+1;const p=o.at(a);for(let n=0;n<(touch?4:12);n++)if(!zonas(p.x,p.z))break;$('lug').innerHTML='<b></b><span></span>';$('lug').firstChild.textContent=l[0];$('lug').lastChild.textContent=L.length+' de '+LUGM.length+' lugares abiertos'}
+function ciudadMenu(dt){const M=MC,c=pl.car;if(!M.on||M.car!==c){M.on=true;M.car=c;talEsp.clear();sc.add(c.g);c.bm.visible=true;c.g.rotation.set(0,0,0);ponerReflejo(env);if(!M.o)otroLugar();$('lug').hidden=false}
+  M.t+=dt;M.u+=dt*13.5;if(M.t>12)otroLugar();const v=clamp(Math.min(M.t/.8,(12-M.t)/.6),0,1);$('neg').style.opacity=1-v;
+  const o=M.o,P=(u,of)=>{const f=(M.s0+u)/o.ds,i=Math.floor(f),k=f-i,a=o.at(i),b=o.at(i+1),tx=lerp(a.tx,b.tx,k),tz=lerp(a.tz,b.tz,k);return{x:lerp(a.x,b.x,k)-tz*of,z:lerp(a.z,b.z,k)+tx*of,tx,tz,hw:a.hw,tun:a.tun}},q=P(M.u,0),of=q.hw*.26*(q.uni||1),p=P(M.u,of),y=suelo(p.x,p.z,p.tun),e=P(M.u+1.4,of),d=P(M.u-1.4,of),h=Math.atan2(p.tx,p.tz);
+  c.g.position.set(p.x,y,p.z);c.g.rotation.set(-Math.atan((suelo(e.x,e.z,p.tun)-suelo(d.x,d.z,p.tun))/2.8),h,0);M.h=M.h==null||M.t<.1?h:M.h+angd(h-M.h)*Math.min(1,dt*5);const g=angd(Math.atan2(P(M.u+7,0).tx,P(M.u+7,0).tz)-h);c.b.rotation.z=lerp(c.b.rotation.z,clamp(g*.12,-.05,.05),Math.min(1,dt*3));c.b.position.y=-c.low;c.wh.forEach((w,i)=>{w.userData.spin.rotation.x+=dt*13.5/.33;if(i<2)w.rotation.y=clamp(g*.6,-.4,.4)});c.br.material.opacity=.4;
+  pl.x=p.x;pl.z=p.z;pl.y=y;pl.tun=!!p.tun;reloj+=dt;M.z-=dt;if(M.z<0){M.z=.1;const f=P(M.u+70,0);zonas(f.x,f.z);const w=P(M.u+12,0);parados(w.x,w.z,p.tx,p.tz)}gente(dt);semaforos(reloj);
+  // tomas: de atrás, de adelante, baja al costado y desde arriba
+  const [A,S,H,F]=[[-5.6,-1.3,1.15,46],[6.1,-1.9,1,42],[-3.4,-2.5,.62,52],[-9,-.3,2.9,40]][M.k%4],fx=Math.sin(M.h),fz=Math.cos(M.h),r=Math.sin(M.t*.35)*.5,cq=P(M.u+A+r,of+S),cx=cq.x,cz=cq.z,W=innerWidth,Hh=innerHeight,casa=CASA&&grande();cam.fov=W<Hh?F*1.5:F;cam.position.set(cx,Math.max(suelo(cx,cz,p.tun)+.5,y+H),cz);M.vy=lerp(M.vy||0,casa?.13:W<Hh?.2:.02,Math.min(1,dt*5));cam.setViewOffset(W,Hh,save.tab==4&&grande()?-W*.16:0,Hh*M.vy,W,Hh);cam.lookAt(p.x+fx*(A<0?1.4:-.4),y+.72,p.z+fz*(A<0?1.4:-.4));cam.updateProjectionMatrix();
+  sc.userData.sky.position.copy(cam.position);sc.userData.rojas.visible=(reloj*2.2|0)%2==0;LUZ_CH.value=.74;ren.render(sc,cam);componer(.01,0,dt)}
+function alGarage(){MC.on=false;MC.car=null;$('neg').style.opacity=0;$('lug').hidden=true;alTaller(pl.car);TALX=TALY=0}
 
 /* ---------- MOVERSE POR EL MENÚ ---------- */
 const NAVE={sel:null};
