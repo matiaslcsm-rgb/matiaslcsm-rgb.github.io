@@ -141,3 +141,12 @@
 - **Estética:** tablas por variante en `carro.js` (trompa, cola, `PF`, `AL`, `CA`, `ESC`), color de faros por variante, lentes claras y de panal atrás, `PIN` para acabados y ocho vinilos nuevos; `Calles` dibuja el centro de San Miguel con el mapa del juego
 - **Taller:** fila de niveles (`#niv`) y abajo las tres variantes del nivel elegido
 - `herramientas/variantes.py` arma cada opción sobre distintos autos y las compra todas desde el menú
+
+## Versión 2.4
+- **Perfiles por tipo de carrera** (`CONF`, `cfDe`, `perfil`, `cambiaPerfil` en `carrera.js`): cinco por auto (Circuito, Sprint, Picada, Derrape, Lluvia). Se arman en el taller y `largar` pone solo el que corresponde (`cfPara`). Guardan rendimiento y ajuste fino; la estética es una sola por auto. El que el jugador no tocó (`m`) se arma con `mejorPara`; al comprar una pieza mejor, `alComprar` la suma a los armados a mano si conviene para ese uso
+- **Ajuste fino** (`AFI`, claves `xc xs xf xd xn` de -2 a 2, se aplican en `afinado`): caja, dureza, reparto de frenos, dirección y descarga de nitro. Siempre se gana de un lado lo que se pierde del otro
+- **Probar en la calle** (`PRUEBA`, `probar`, `medir`, `panelPrueba`): conducción libre sin tránsito ni rivales, con la pieza que se está mirando aunque no se haya comprado. Mide 0 a 100, 400 metros, 100 a 0 y máxima. Teclas 1 a 5, L y T
+- **Nitro aparte:** ningún auto lo trae (`ni` en `afinado`). En la práctica va prestado
+- **Carácter** (`tr`, `mt`, `alt`, `empujeMotor`): tracción, tipo de motor y altura de cada auto, y las diferencias dentro de cada nivel agrandadas sin cambiar el total. Son decisiones de juego, no fichas técnicas reales
+- **Más arranque** (`lar`): las piezas de esa variante no ganaban nada en una picada; ahora empujan de verdad en las primeras marchas
+- `herramientas/perfiles.py` y `caracter.py` prueban todo esto

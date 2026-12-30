@@ -33,7 +33,7 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 - **Perón cuadra por cuadra:** de Rodríguez Peña a España, según fotos de noche, con el arbolado, las garitas de las esquinas, el carril de colectivos y los coches parados en las paradas
 - **Cuatro lugares modelados aparte:** el castillo de colores de la Feria Persa, el frente y la guardia del Hospital Larcade, el shopping Terrazas de Mayo con su estacionamiento y la estación General Lemos con andenes y trenes
 - **Mano real de las calles:** el sentido de circulación sale de OpenStreetMap (754 tramos de una sola mano). Las pistas lo respetan y el tránsito también; al revés puede quedar algún tramo a contramano
-- **Seis autos, seis manejos:** tracción delantera, trasera o en las cuatro, peso, frenos y dirección propios
+- **38 autos, cada uno con su manejo:** tracción delantera, trasera o en las cuatro, motor turbo, aspirado o gasolero, peso, frenos y dirección propios
 - **Dificultad por carrera:** antes de cada una elegís rivales tranquilos, normales o picantes. Cambia cuánto corren, cuánto se equivocan, si te cierran el paso y cuánto pagan
 - **Sponsors:** un contrato por zona, con adelanto y premio al cumplir
 - **Tapas de revista:** cuando el auto llega a cierto estilo, te piden la foto; se cobra y se puede guardar
@@ -43,7 +43,9 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 - **Variantes y atajos:** caminos marcados en naranja para esquivar el tránsito, y plazas que se cruzan por adentro
 - **Carrera rápida:** ida o vuelta, clima, tránsito y un generador de circuitos
 - **Manejo libre** con tránsito, colectivos y semáforos
-- **Taller:** seis autos estilo años 90, de diseño propio, con 17 categorías de piezas que se prueban antes de comprar
+- **Taller:** 17 categorías de piezas, con cinco niveles y tres variantes por nivel. El nitro se instala aparte
+- **Perfiles:** cada auto guarda uno para circuito, sprint, picada, derrape y lluvia, con sus piezas y su ajuste fino. En la carrera se usa solo el que corresponde
+- **Probar en la calle:** conducción libre desde el taller, con mediciones, para probar piezas antes de comprarlas
 - **Gráficos:** Auto, Liviano, Alto y Ultra (más distancia, más nitidez y más detalle, para PC con placa de video)
 - **Progreso:** 25 niveles de reputación que habilitan piezas, 75 estrellas y un bono de plata por estilo
 - **Radio:** once temas de dubstep, electrónica y rock para correr, con emisora a elección, y uno para el taller

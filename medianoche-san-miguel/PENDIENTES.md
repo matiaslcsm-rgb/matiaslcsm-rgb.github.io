@@ -45,3 +45,7 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 - [x] Cinco niveles de mejoras desbloqueables
 - [x] Tres variantes por nivel
 - [x] Ponerles a los autos los nombres que eligió Matías
+- [x] Perfiles por tipo de carrera, armados en el taller y aplicados solos
+- [x] Conducción libre desde el taller para probar
+- [x] Nitro como pieza aparte
+- [x] Que cada auto se sienta distinto
