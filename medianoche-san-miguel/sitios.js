@@ -181,12 +181,12 @@ const LU2=[['BALBÍN AUTOMOTORES','#ffffff','#7d1420'],['USADOS · TOMAMOS TU AU
  L.flat([x0,4.28,z0],[x1,4.28,z0],[x1,4.28,z1],[x0,4.28,z1],null,[.8,.8,.76]);for(let x=x0+3;x<x1;x+=4.6)for(const z of[z0+4,z1-3.6]){L.flat([x-1,4.24,z-.18],[x+1,4.24,z-.18],[x+1,4.24,z+.18],[x-1,4.24,z+.18],null,[1.6,1.6,1.55]);s.gl.push({x,y:4.15,z,c:'#fff8ea',s:3})}
  // escritorios y autos en exposición
  for(const[x,z]of[[-969,894],[-963,894],[-957,894]]){L.box(x,z,.2,1.6,.74,.8,0,[.7,.68,.64]);L.box(x,z-.1,.94,.5,.34,.05,0,[.05,.06,.07])}
- autoBajo(s.C,-949.6,902.6,.2,.5,1,[.62,.06,.05],1.72,0,1);autoBajo(s.C,-955.6,902.4,.2,.5,0,[.75,.76,.77],1.7,0,1);autoBajo(s.C,-962,902.4,.2,.5,2,[.06,.16,.4],1.72,0,1);autoBajo(s.C,-950,896.4,.2,1.2,3,[.1,.1,.11],1.74,0,1);
+ autoBajo(s.C,-949.6,902.6,.2,.5,1,[.62,.06,.05],1.72,0,0);autoBajo(s.C,-955.6,902.4,.2,.5,0,[.75,.76,.77],1.7,0,0);autoBajo(s.C,-962,902.4,.2,.5,2,[.06,.16,.4],1.72,0,0);autoBajo(s.C,-950,896.4,.2,1.2,3,[.1,.1,.11],1.74,0,0);
  // marquesina del frente: columnas dobles, cartel rojo y techito curvo de policarbonato
  {const a={x:-937.4,z:900.2},b={x:-937.4,z:910.6},f=marco(a,b,-920,905),W=f.l;for(const u of[.4,W-.4])for(const v of[-.3,-6.8])for(const d of[-.22,.22])torno(L,f(u+d,v,0)[0],f(u+d,v,0)[2],[[.1,0,GR],[.1,4,GR]],8);
   caja(L,f,W/2,0,3.72,W+.6,1.05,.3,RJ);pared(s.U,f,.5,W-.5,.18,3.82,4.68,[1.35,1.35,1.35],0,l2(0));for(const u of[0,W])caja(L,f,u,-3.6,3.95,.16,.3,7.2,GR2);
   {const p=f(-.1,.24,4.25);torno(L,p[0],p[2],[[.02,3.6,RJ],[.02,3.62,RJ]],6)}
-  const n=7;for(let i=0;i<n;i++){const v0=1.6-i*9/n,v1=1.6-(i+1)*9/n,y=v=>4.95+.95*Math.sin(clamp((1.6-v)/9,0,1)*Math.PI*.62);L.flat(f(-.8,v0,y(v0)),f(W+.8,v0,y(v0)),f(W+.8,v1,y(v1)),f(-.8,v1,y(v1)),null,[.74,.75,.7]);for(let u=-.8;u<=W+.81;u+=(W+1.6)/6){const q=(d,v,e)=>f(u+d,v,y(v)+e);L.quad(q(-.05,v0,-.12),q(-.05,v1,-.12),q(-.05,v1,.03),q(-.05,v0,.03),null,GR2);}}
+  const n=7;for(let i=0;i<n;i++){const v0=1.6-i*9/n,v1=1.6-(i+1)*9/n,y=v=>4.95+.95*Math.sin(clamp((1.6-v)/9,0,0)*Math.PI*.62);L.flat(f(-.8,v0,y(v0)),f(W+.8,v0,y(v0)),f(W+.8,v1,y(v1)),f(-.8,v1,y(v1)),null,[.74,.75,.7]);for(let u=-.8;u<=W+.81;u+=(W+1.6)/6){const q=(d,v,e)=>f(u+d,v,y(v)+e);L.quad(q(-.05,v0,-.12),q(-.05,v1,-.12),q(-.05,v1,.03),q(-.05,v0,.03),null,GR2);}}
   for(const u of[2.4,5.2,8])for(const v of[-1.6,-5]){const p=f(u,v,0);L.box(p[0],p[2],4.5,.7,.08,.7,0,[1.6,1.6,1.5]);s.gl.push({x:p[0],y:4.4,z:p[2],c:'#fff6e2',s:4})}
   luzPiso(s,-934,906,10,[.62,.6,.54]);luzPiso(s,-941,905,8,[.5,.48,.43])}
  for(const x of[-970,-960,-950])luzPiso(s,x,910.6,7,[.45,.43,.38]);
@@ -196,7 +196,7 @@ const LU2=[['BALBÍN AUTOMOTORES','#ffffff','#7d1420'],['USADOS · TOMAMOS TU AU
  {const x=-951,z=896;for(const[a,b]of[[-.55,-.55],[.55,-.55],[.55,.55],[-.55,.55]])L.box(x+a,z+b,H+1,.09,4,.09,0,GR2);for(let y=H+1.6;y<H+5;y+=.85){L.box(x,z-.55,y,1.1,.05,.05,0,GR2);L.box(x,z+.55,y,1.1,.05,.05,0,GR2);L.box(x-.55,z,y,.05,.05,1.1,0,GR2);L.box(x+.55,z,y,.05,.05,1.1,0,GR2)}torno(L,x,z,[[1.05,H+5,GR],[1.05,H+5.35,GR],[1,H+5.35,BL],[1,H+7.4,BL],[1.05,H+7.4,GR],[.2,H+7.9,GR]],16);
   for(let k=0;k<10;k++){const a=k/10*3-.45,b=(k+1)/10*3-.45,R=1.03,t=l2(3),u0=lerp(t[0],t[2],1-k/10),u1=lerp(t[0],t[2],1-(k+1)/10),q=(w,y)=>[x+Math.cos(w)*R,y,z+Math.sin(w)*R];s.U.quad(q(b,H+5.8),q(a,H+5.8),q(a,H+7),q(b,H+7),[u1,t[1],u0,t[3]],[1.2,1.2,1.2])}torno(L,x,z,[[.03,H+7.9,GR],[.015,H+11,GR]],5);s.gl.push({x,y:H+11,z,c:'#ff3a2a',s:3})}
  // autos en venta sobre la vereda, en ángulo
- for(let i=0;i<8;i++)autoBajo(s.C,-977+i*5.4,911.4,.14,.42+(hash(i,77)-.5)*.1,[1,0,2,0,3,1,2,0][i],[[.7,.71,.72],[.62,.05,.05],[.12,.13,.14],[.8,.8,.78],[.3,.32,.34],[.62,.05,.05],[.07,.17,.38],[.75,.76,.77]][i],1.7,0,1);
+ for(let i=0;i<8;i++)autoBajo(s.C,-977+i*5.4,911.4,.14,.42+(hash(i,77)-.5)*.1,[1,0,2,0,3,1,2,0][i],[[.7,.71,.72],[.62,.05,.05],[.12,.13,.14],[.8,.8,.78],[.3,.32,.34],[.62,.05,.05],[.07,.17,.38],[.75,.76,.77]][i],1.7,0,0);
 }
 
 const MS={U:MU,R:MR,L:MAT.liso,T:ML,A:MAT.luz,C:MAT.aul},MSE={R:ER,L:ESP.liso,T:EL};

@@ -34,7 +34,7 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 - [x] Cambio de marcha un poco más lento
 
 ## Por resolver
-- [ ] La primera carga después de una versión nueva puede ir trabada unos segundos
+- [x] La primera carga parecía trabada: era Chrome, que baja a un cuadro por segundo la ventana que no se está viendo
 
 ## Interfaz
 - [ ] Carteles de los comercios menos de neón y más parecidos a los reales
