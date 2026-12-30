@@ -55,7 +55,7 @@ const LUG=[{t:'circuito',n:'Por el medio de la plaza',l:'Plaza Sarmiento',r:['Ba
  {t:'circuito',n:'Shopping por adentro',l:'Entrás, subís al estacionamiento y saltás',r:['@998,-1242','@989,-1242','@829,-1256','@873,-1205','@915,-1169'],v:2,ade:1,solo:1},
  {t:'derrape',n:'Derrape en la playa',l:'Estacionamiento de Terrazas de Mayo',r:['@897,-1276','@887,-1286','@927,-1296','@937,-1286'],v:5,ade:1,meta:[1500,3500,6500]},
  {t:'circuito',n:'Hospital por adentro',l:'De la guardia a Irigoin',r:['@-840.1,-808.0','@-801.6,-749.4','@-858,-682','@-953,-913'],v:3,ade:1}].map((e,i)=>({w:0,v:1,...e,z:[0,2,1,1,2,3,3,4,2,4,4,2,4,4,3][i],id:'l'+i,c:1+(i%3),rapida:1,lugar:1,ab:e.t=='sprint',$:1500+(e.t=='sprint'?500:0)}));
-const lugOk=e=>!e.lugar||capAb(e.z);// cada lugar trae su pista cuando se abre su zona
+const lugOk=e=>!e.lugar||!!save.abr||capAb(e.z);// cada lugar trae su pista cuando se abre su zona
 const RAP=[...LUG,...LIBRES,SORP,PASEO];
 
 /* ---------- RECORRIDOS ---------- */

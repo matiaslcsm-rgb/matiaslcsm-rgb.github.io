@@ -105,3 +105,9 @@
 - **Hospital por adentro:** entrada por la guardia sobre Perón y salida a Irigoin
 - **Público** (`publico.js`): gente, vallas, banderas, reflectores y autos con neón en duelos, picadas y derrapes (`fiesta`). El resto sigue con la ciudad de un día normal
 - `solo:1` en una pista la deja en un solo sentido; con `ade:1` no lleva tránsito
+
+## Versión 1.8
+- **Cartelería** (`NMB`, `SG`, `atlasLocales` en `ciudad.js`): según fotos nocturnas de Perón (Mapillary, abril de 2026). Letras blancas sobre gris o negro, cajas de luz blancas y frentes impresos, con nombres inventados. Los verticales de neón pasaron a cajas de luz y se sumaron banderines impresos (`NEO`)
+- **Barrios:** según fotos de Coronel Charlone. Pasto más ancho, vereda de hormigón clara y rejas con ligustro delante de las casas retiradas de la línea. Los comercios no llevan reja (`localEn`)
+- **Árboles** (`cano`): troncos y ramas redondeados, y hojas más amarillas
+- **Ajustes, Pistas:** `save.abr` abre todas las pistas de los lugares en Rápida sin tocar la carrera

@@ -37,5 +37,5 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 - [x] La primera carga parecía trabada: era Chrome, que baja a un cuadro por segundo la ventana que no se está viendo
 
 ## Interfaz
-- [ ] Carteles de los comercios menos de neón y más parecidos a los reales
-- [ ] Frentes de las casas de los barrios
+- [x] Carteles de los comercios menos de neón y más parecidos a los reales
+- [x] Frentes de las casas de los barrios: rejas con jardín, vereda clara y pasto (seguir sumando variedad)
