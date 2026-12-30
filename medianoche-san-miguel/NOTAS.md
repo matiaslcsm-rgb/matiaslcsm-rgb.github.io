@@ -38,3 +38,7 @@
 - Para sumar un tema: el MP3 en `musica/` y una línea en `PISTAS` de `musica.js`
 - Al publicar cambios, subir el número de `?v=` en `index.html` para que nadie mezcle archivos viejos con nuevos
 - El juego se llamó "Medianoche San Miguel" hasta diciembre de 2026. La carpeta, el link y las claves de guardado (`msm2`) quedaron con el nombre viejo a propósito, para no romper enlaces ni perder progreso
+- Carrocerías: `makeCar` y `FORMA` (redondez, curva y panza de cada auto) en `carro.js`; pintura `laca` en `autos.js`. El reflejo en vivo es `reflejar()`: una cara del cubo por cuadro. Mientras se dibuja, ningún material puede usarlo
+- Vidrieras: `DENTRO` (qué se ve adentro de cada rubro) y `atlasLocales` en `ciudad.js`
+- Frentes de Paunero: `PAUNERO` en `ciudad.js`, mismo formato que `PERON`, según fotos de noche de Mapillary. El fondo de la cuadra Charlone–Belgrano y el comienzo de Rodríguez Peña–Italia no están relevados. `gu` guirnalda, `bo` botella de neón, `to` toldo con mesas
+- Colectivos: `LINEAS` y `colectivo` en `autos.js`. Los colores de la 182 salen de fotos; los otros son aproximados

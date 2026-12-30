@@ -59,7 +59,8 @@ El progreso se guarda en el navegador (`localStorage`).
 | `sensaciones.js` | Sponsors, tapas de revista, golpes de cámara, sonidos de contacto y joystick |
 | `sitios.js` | Feria Persa, Hospital Larcade, Terrazas de Mayo y estación Lemos |
 | `efectos.js` | Resplandor, barrido de velocidad y color |
-| `autos.js` | Autos, piezas y tránsito |
+| `autos.js` | Autos, piezas, tránsito y colectivos |
+| `carro.js` | Carrocería, ruedas, interior y reflejo en vivo de los autos |
 | `taller.js` | El taller y su cámara |
 | `musica.js`, `musica/` | La radio y sus pistas |
 | `pista.js` | Guías de las curvas, objetos sueltos, agarre del piso y abolladuras |
