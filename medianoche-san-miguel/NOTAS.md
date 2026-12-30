@@ -46,3 +46,6 @@
 - Receta de tuneo: `R` de cada modelo (`t` piezas, `p` pintura, `ne` neón). El menú la muestra, calcula lo que falta y la arma
 - Rivales de relleno: cambian de modelo según la carrera, pero rinden igual que antes (`d.base` en `largar`)
 - Tránsito: `CALLE` en `autos.js` dice qué modelos pasan. De cerca se ve el modelo completo y a más de 62 m el simple. Los estacionados siguen siendo simples
+- Paredes: `PARED` dibuja el frente y `MASC` dónde hay vidrio. `VIDRIO` (sombreador, en `ciudad.js`) pone el hueco, la habitación, las cortinas y el reflejo. Los espejados y las torres usan el mismo por `pared()`
+- Esquinas: `ochava` corta a 45° las paredes que dan a un cruce, también para los choques. Medianeras: `MEDIA`, con avisos pintados en algunas
+- Autos estacionados: a menos de 46 m el simple se esconde (`tapar`) y va el modelo del barrio (`parados`, hasta 16). Los modelos se preparan en el menú (`prepararParados`)
