@@ -87,3 +87,4 @@
 - **Ramas** (`claro` en `ciudad.js`): lo que queda pegado a la cámara se deshace
 - `copasPlaza`: al borrar árboles se anula el triángulo entero. Antes quedaban rayas hasta el centro del mapa
 
+- `calentar` (`menu.js`): prepara los materiales con la pantalla de carga puesta, para que la primera vez no trabe
