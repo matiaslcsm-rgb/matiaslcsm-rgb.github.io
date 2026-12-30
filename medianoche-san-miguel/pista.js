@@ -14,6 +14,8 @@ function armarMuros(o,pasos){o.mur=[];o.giros=[];const n=pasos.length,veces=new 
       o.mur.push({x:u.x,z:u.z,dx:dx/l,dz:dz/l,l,nx:dz/l*s,nz:-dx/l*s,i:u.i,s})}
     o.giros.push({i:c,s:-s,R})});
   // nada de guías cruzadas en una calle que quedó abierta como atajo
+  // adentro de un edificio los puestos ya marcan el borde
+  {const ad=[...o.ways].filter(w=>w.adn);if(ad.length)o.mur=o.mur.filter(m=>bordeDe(ad,m.x+m.dx*m.l/2,m.z+m.dz*m.l/2)>2.6)}
   if(o.alt&&o.alt.size)o.mur=o.mur.filter(m=>bordeDe(o.alt,m.x+m.dx*m.l/2,m.z+m.dz*m.l/2)>-.8)}
 // distancia al borde de un grupo de calles: negativa adentro
 function bordeDe(set,x,z){let b=99;for(const w of set)for(let k=1;k<w.p.length;k++){const p=w.p[k-1],q=w.p[k],l=Math.hypot(q.x-p.x,q.z-p.z)||1,dx=(q.x-p.x)/l,dz=(q.z-p.z)/l,u=clamp((x-p.x)*dx+(z-p.z)*dz,0,l);b=Math.min(b,Math.hypot(x-p.x-dx*u,z-p.z-dz*u)-w.hw)}return b}

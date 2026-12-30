@@ -88,3 +88,12 @@
 - `copasPlaza`: al borrar árboles se anula el triángulo entero. Antes quedaban rayas hasta el centro del mapa
 
 - `calentar` (`menu.js`): prepara los materiales con la pantalla de carga puesta, para que la primera vez no trabe
+
+## Versión 1.6
+- **Cinco niveles de autos** (`NIVELES` en `modelos.js`): potencia de fábrica y precio de cada auto. Cada zona abre su nivel y el jefe entrega un auto del nivel siguiente. Las mejoras suman unos 160 (`afinado` en `autos.js`)
+- **Las mejoras siguen al jugador** (`usar` en `carrera.js`): las de rendimiento pasan siempre; la estética también, salvo que el auto nuevo ya tenga la suya
+- **Rivales por zona** (`PZONA`, `AYUDA`): valen lo que vale la zona. Con un auto corto te esperan menos. Corren con autos del nivel de la zona
+- **Concesionaria** (`sitios.js`, `CONC`; `enConces` en `menu.js`): esquina de Gaspar Campos y Balbín, según fotos de Mapillary de 2021, con nombre inventado
+- **Pasajes** (`PASAJES` en `ciudad.js`): calles que van por adentro de un edificio o por las vías. Parten la calle que tocan y agregan la esquina. Una pista los usa si lleva `ade` o `tren`
+- **Feria persa por adentro** y **Por las vías** (`trenes.js`: tren de frente, bocina, campana del paso a nivel)
+- Las pistas de los lugares se abren con las zonas (`lugOk`)

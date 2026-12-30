@@ -3,11 +3,11 @@
 Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 
 ## Pistas y lugares
-- [ ] **Feria persa:** poder pasar por adentro, como atajo o como parte de la pista, con puestos de feria a los lados
+- [x] **Feria persa:** poder pasar por adentro, como atajo o como parte de la pista, con puestos de feria a los lados
 - [ ] **Shopping:** entrar por un lado, cruzarlo por adentro, pasar al estacionamiento, subir un piso y saltar de vuelta a la calle
 - [ ] **Shopping:** pista de derrape en el estacionamiento
 - [ ] **Hospital Larcade:** armar un recorrido del mismo estilo
-- [ ] **Vías:** correr por las vías y esquivar un tren que viene de frente, con el ruido del paso a nivel
+- [x] **Vías:** correr por las vías y esquivar un tren que viene de frente, con el ruido del paso a nivel
 - [ ] **Dos ambientes:** pistas preparadas para la carrera, con gente alentando, y circuitos con la ciudad de un día normal donde hay que esquivar tránsito (esto último ya está y se queda)
 
 ## Modelos
@@ -16,15 +16,15 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 - [x] Guardar lo modelado en su propia carpeta (`modelado/`)
 
 ## Progresión (a definir entre los dos)
-- [ ] Cinco niveles de autos, que se van consiguiendo y desbloqueando; algunos son premio de una carrera
-- [ ] Las mejoras se trasladan siempre al próximo auto
-- [ ] Balancear precios, premios y rivales alrededor de eso
+- [x] Cinco niveles de autos, que se van consiguiendo y desbloqueando; algunos son premio de una carrera
+- [x] Las mejoras se trasladan siempre al próximo auto
+- [x] Balancear precios, premios y rivales alrededor de eso
 
 ## Menú
 - [x] Atrás del menú, tu auto principal andando por lugares icónicos de la ciudad; el taller sólo cuando se modifica o tunea
 - [x] El menú muestra los lugares de las zonas que ya abriste
-- [ ] Que cada lugar icónico traiga y abra sus propias pistas
-- [ ] Concesionaria de Gaspar Campos y Balbín para comprar autos
+- [x] Que cada lugar icónico traiga y abra sus propias pistas
+- [x] Concesionaria de Gaspar Campos y Balbín para comprar autos
 - [x] Íconos mejores
 - [x] Otra música en el menú (suena la radio elegida)
 
@@ -32,6 +32,9 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 - [x] El golpe tiene que sonar a golpe, distinto según la velocidad
 - [x] En el sprint, al llegar, que el auto siga sonando y se note que frena fuerte
 - [x] Cambio de marcha un poco más lento
+
+## Por resolver
+- [ ] La primera carga después de una versión nueva puede ir trabada unos segundos
 
 ## Interfaz
 - [ ] Carteles de los comercios menos de neón y más parecidos a los reales

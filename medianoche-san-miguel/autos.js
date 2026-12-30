@@ -101,8 +101,8 @@ function llanta(q,s,M){const g=new T.Group,met=M.met[q]||M.met[0],put=(geo,m,x=0
   put(new T.CylinderGeometry(.034,.042,.02,10).rotateZ(-Math.PI/2),q==0?M.neg:M.cromo,[.09,.085,.08,.055,.09,.09,.045][q]);if(s<0)g.rotation.y=Math.PI;return g}
 
 // lo que cambian las piezas de rendimiento
-function afinado(C,tu={}){const Q=i=>tu[i]||0;return{...C,top:C.top+Q('mo')*2.3+Q('cj')*.7,acc:C.acc+Q('mo')*1.1+Q('cj')*.5,turn:C.turn+Q('go')*.035+Q('su')*.012,grip:1+Q('go')*.09,cap:1+Q('ni')*.4,fre:(C.fre||1)+Q('fr')*.09}}
-const potencia=(k,tu)=>{const c=afinado(CARS[k],tu);return Math.round((c.top-54)*13+(c.acc-14)*28+(c.turn-.9)*330+(c.grip-1)*420+(c.cap-1)*70+(c.fre-1)*260+100)};
+function afinado(C,tu={}){const Q=i=>tu[i]||0;return{...C,top:C.top+Q('mo')*.75+Q('cj')*.2,acc:C.acc+Q('mo')*.34+Q('cj')*.16,turn:C.turn+Q('go')*.008+Q('su')*.012,grip:(C.gb||1)+Q('go')*.02,cap:1+Q('ni')*.2,fre:(C.fre||1)+Q('fr')*.022}}
+const potencia=(k,tu)=>{const c=afinado(CARS[k],tu);return Math.round((c.top-54)*13+(c.acc-14)*28+(c.turn-.9)*330+(c.grip-1)*420+(c.cap-1)*40+(c.fre-1)*260+100)};
 const estilo=tu=>Object.keys(PARTS).filter(k=>PARTS[k].g).reduce((s,k)=>s+(tu[k]?.35+.65*tu[k]/(PARTS[k].o.length-1):0),0)/11*10;
 const beamT=tex(cv(128,256,(g,w,h)=>{const im=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const d=(h-y)/h,s=.1+d*.36,u=Math.abs(x/w-.5)/s,a=Math.max(0,1-u*u)*Math.pow(1-d,1.3)*Math.min(1,d*8),i=(y*w+x)*4;im.data[i]=im.data[i+1]=im.data[i+2]=255;im.data[i+3]=a*255}g.putImageData(im,0,0)}));
 function quitar(c){c.g.traverse(o=>{if(o.isMesh)LACAS.delete(o.material)});c.g.parent&&c.g.parent.remove(c.g);c.g.traverse(o=>{if(o.isMesh&&!o.geometry.userData.fija)o.geometry.dispose()});c.hoja.dispose()}

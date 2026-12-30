@@ -7,7 +7,6 @@
    p5 cinco puertas, pl plásticos sin pintar, ba barras de techo, aux rueda de auxilio, dc doble cabina.
    R: la receta de tuneo. n nombre, d qué busca, p pintura, ne neón, t piezas. */
 const cuerpo=o=>{const{an=.87,pi=.2,ci=.93,tr=.93,cp=.86,na=.7,ch=.95}=o,nb=lerp(cp,na,.62);return[[-2.1,pi+.15,tr-.07,an*.89,an*.82],[-2,pi+.04,tr,an*.965,an*.88],[-1.3,pi,lerp(tr,ci,.6)+.01,an*1.01,an*.905],[.5,pi,ci,an,an*.905],[1.2,pi,cp,an*.995,an*.885],[1.85,pi+.03,nb,an*.965,an*.84],[2.1,pi+.11,na-.02,an*.86*ch,an*.74*ch]]};
-const GRUPOS=[['Barrio',[6,16]],['De calle',[16,24]],['Compactos',[24,30]],['Camionetas',[30,36]],['Noventas',[0,6]]];
 // proporciones de cada familia: luneta, fin del techo, comienzo del techo, base del parabrisas
 const HATCH=[-2.0,-1.52,.26,1.1],SEDAN=[-1.46,-.96,.24,1.12],SUV=[-2.02,-1.74,.3,1.06];
 const M_=(n,s,pre,m,o,d,R)=>{const[top,acc,turn,fre,pe,di,bal,pd,pt]=m;CARS.push({n,d,s,top,acc,turn,fre,pe,di,bal,pd,pt,rf:1.42,len:.93,f:'gota',cab:HATCH,...o,S:cuerpo(o),FO:{n:3.2,cu:.14,bo:.055,mol:0,...o.FO},R});PRECIO.push(pre)};
@@ -45,3 +44,16 @@ M_('Malón','Salto y barro',15800,[60,18,.98,.96,1.55,.86,-.01,.03,.2],{esc:1.13
 M_('Mochila','Pionera',5400,[56.4,15.4,1.03,.99,1.12,1,-.006,.07,.05],{esc:1.07,len:.9,rf:1.56,an:.84,pi:.28,ci:1.03,tr:1.05,cp:.98,na:.86,f:'cuad',fs:[.42,.8,.62,.86,.02,.02],co:3,cs:[.68,.88,.56,.94],pr:'ranuras',p5:1,pl:1,ba:1,aux:1,cab:SUV,FO:{n:3.8,cu:.1,mol:1}},'La primera chica y alta. Con la rueda atrás, siempre.',{n:'Finde Largo',d:'Verde, dorada y con la auxilio al tono. Playa y asfalto.',p:5,ne:1,t:{su:1,pd:2,ki:1,al:1,ca:1,ll:3,es:1,fa:1,tl:1,vi:2,vc:0,mo:1}});
 M_('Ripio','Tierra',6800,[57,15.8,1.04,1,1.18,1,0,.04,.1],{esc:1.08,len:.96,rf:1.54,an:.9,pi:.3,ci:1.03,tr:1.04,cp:.97,na:.86,f:'gota',fs:[.42,.84,.62,.86,.02,.03],co:3,cs:[.66,.88,.6,.92],pr:'barra',p5:1,pl:1,ba:1,cab:[-1.98,-1.62,.3,1.08],FO:{n:3.6,cu:.12,mol:1}},'Rústica y noble. Cuanto peor el piso, mejor va.',{n:'Polvareda',d:'Kit ancho, faros ahumados y zarpazos. Lista para el tierral.',p:7,ne:3,t:{su:0,pd:2,pt:1,ki:2,al:2,ca:1,ll:1,es:1,fa:3,vi:5,vc:1,mo:2,go:1}});
 M_('Cubo','Fuerza bruta',8400,[57.8,16.2,1.03,1.02,1.22,.98,-.004,.04,.1],{esc:1.08,len:.93,rf:1.56,an:.9,pi:.29,ci:1.06,tr:1.07,cp:1.03,na:.93,f:'redondo',fs:[.5,.8,.6,.86,0,0],co:3,cs:[.62,.86,.62,.9],pr:'tablero',p5:1,pl:1,ba:1,cab:[-2.04,-1.86,.4,1.02],FO:{n:6,cu:.05,mol:1}},'Una caja con ruedas y mucha actitud.',{n:'Bloque',d:'Negro y ácido, mate, bien plantado. Tuneo de fuerza.',p:4,ne:1,t:{su:2,pd:3,ki:2,al:1,ca:2,ll:6,es:2,fa:2,tl:1,pi:2,vi:3,vc:2,mo:2}});
+
+/* ---------- CINCO NIVELES ----------
+   [auto, potencia de fábrica, precio]. Cada zona que se abre habilita su nivel. La potencia se reparte entre
+   velocidad, arranque, agarre y frenos sin tocar el carácter de cada auto (tracción, peso, equilibrio).
+   Las mejoras suman unos 160: un auto a fondo le gana a uno de fábrica del nivel siguiente, pero no a uno de dos niveles más arriba. */
+const NIVELES=[
+ {n:'Barrio',a:[[11,195,2000],[18,200,2200],[1,215,2400],[33,215,2800],[12,225,2700],[7,226,2900],[6,230,3100],[8,235,3300],[0,240,3500]]},
+ {n:'Calle',a:[[16,290,5000],[34,292,5400],[17,300,5700],[35,302,6200],[10,306,6000],[19,310,6400],[25,315,6800],[9,320,7200],[2,325,7500]]},
+ {n:'Picante',a:[[30,385,10000],[4,395,11000],[13,400,11200],[28,405,11800],[21,410,12300],[14,415,13000],[22,420,13800]]},
+ {n:'Pesado',a:[[32,480,18000],[23,490,19000],[31,495,20000],[27,505,21500],[24,510,22500],[15,520,24000],[3,525,25000]]},
+ {n:'Leyenda',a:[[26,600,32000],[20,610,34000],[29,650,40000],[5,690,45000]]}];
+const NIVA=[],nivelAuto=k=>NIVA[k];
+NIVELES.forEach((N,n)=>N.a.forEach(([k,P,$])=>{NIVA[k]=n;PRECIO[k]=$;const C=CARS[k];C.t0=C.top;const d=P-potencia(k,{});C.top+=d*.35/13;C.acc+=d*.35/28;C.gb=1+d*.2/420;C.fre=(C.fre||1)+d*.1/260}));
