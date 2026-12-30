@@ -19,8 +19,8 @@ const JEF={on:false,t:0,D:5.4};
 function jefeIni(e){JEF.on=false;$('jef').hidden=true;document.body.classList.remove('jefe');if(e.t!='duelo'||!ai[0]||e.rapida||window.__sinjefe)return;const a=ai[0],P=perDe(a);JEF.on=true;JEF.t=0;cd=6.2+JEF.D;$('pre').hidden=true;document.body.classList.add('jefe');$('jef').hidden=false;
  $('jez').textContent='Zona '+(e.c+1)+' · '+CAP[e.c].n;$('jen').textContent=a.name;$('jea').textContent=CARS[CORR[e.c][1]].n+' · '+P.q;$('jef1').textContent='“'+P.a+'”';$('jes').textContent=touch?'Tocá para seguir':PAD.on?'A para seguir':'Enter para seguir'}
 function jefePaso(dt){if(!JEF.on)return;JEF.t+=dt;if(cd<=6.2)jefeFin()}
-function jefeFin(){if(!JEF.on)return;JEF.on=false;cd=Math.min(cd,6.2);$('jef').hidden=true;document.body.classList.remove('jefe');$('pre').hidden=false;camIni=true}
-function jefeCam(){const a=ai[0],k=clamp(JEF.t/JEF.D,0,1),q=k<.5?0:1,u=q?(k-.5)*2:k*2,an=a.h+(q?-.62+u*.3:.5+u*.35),d=q?3.7-u*.35:6-u*1.1,y=q?.62:1.5-u*.55,x=a.x+Math.sin(an)*d,z=a.z+Math.cos(an)*d;if(cam.view&&cam.view.enabled)cam.clearViewOffset();cam.position.set(x,Math.max(a.y,suelo(x,z,a.tun)-.2)+y,z);cam.lookAt(a.x,a.y+(q?.62:.75),a.z);cam.fov=q?34:42;cam.updateProjectionMatrix();camIni=true}
+function jefeFin(){if(!JEF.on)return;if(INT.fin){if(JEF.t>.6)introSalir();return}JEF.on=false;cd=Math.min(cd,6.2);$('jef').hidden=true;document.body.classList.remove('jefe');$('pre').hidden=false;camIni=true}
+function jefeCam(dt){if(INT.fin)JEF.t+=dt||.016;const a=INT.fin?pl:ai[0],k=clamp(JEF.t/JEF.D,0,1),q=k<.5?0:1,u=q?(k-.5)*2:k*2,an=a.h+(q?-.62+u*.3:.5+u*.35),d=q?3.7-u*.35:6-u*1.1,y=q?.62:1.5-u*.55,x=a.x+Math.sin(an)*d,z=a.z+Math.cos(an)*d;if(cam.view&&cam.view.enabled)cam.clearViewOffset();cam.position.set(x,Math.max(a.y,suelo(x,z,a.tun)-.2)+y,z);cam.lookAt(a.x,a.y+(q?.62:.75),a.z);cam.fov=q?34:42;cam.updateProjectionMatrix();camIni=true}
 
 /* ---------- FANTASMA ----------
    Guarda por dónde pasaste en tu récord de cada pista (diez puntos por segundo) y lo muestra como un auto de luz. */
@@ -60,7 +60,7 @@ let DIA=null;
 function desafio(){const f=hoy();if(DIA&&DIA.f==f)return DIA;let h=0;for(const c of f)h=(h*31+c.charCodeAt(0))>>>0;const g=n=>{h=(h*1103515245+12345)>>>0;return(h>>>8)%n},L=CAP.flatMap(c=>c.ev).filter(e=>e.t!='duelo'&&e.t!='eliminacion'),e=L[g(L.length)],k=g(CARS.length),n=Math.min(5,NIVA[k]+1),V={circuito:{},sprint:{mo:2,cj:2,ni:2},picada:{mo:1,cj:1,ni:1,fr:1,su:2},derrape:{mo:1,cj:1,ni:2,go:2,fr:1,su:1}}[e.t],w=e.t=='picada'?0:[0,0,0,1,1,2][g(6)],t={...(CARS[k].R?CARS[k].R.t:{})};for(const q of['mo','cj','ni','go','fr','su'])t[q]=n+5*(w==1&&q=='go'?1:V[q]||0);
  const q={...e,trazoI:null,trazoV:null,id:'dia',n:'Desafío del día',l:e.n,dia:f,rapida:1,w,c:NIVA[k],prest:{k,t},$:0,auto:null};DIA=DIA||{};for(const z in DIA)delete DIA[z];Object.assign(DIA,q,{f});return DIA}
 const diaHecho=()=>save.dia&&save.dia.f==hoy(),diaRacha=()=>{const d=save.dia;if(!d)return 0;const a=new Date;a.setDate(a.getDate()-1);return d.f==hoy()||d.f==hoy(a)?d.ra:0},diaPremio=()=>1500+500*Math.min(7,diaRacha());
-function diaCobrar(){if(!ev.dia||!pl.ok||diaHecho())return'';const p=diaPremio(),r=diaRacha()+1;save.dia={f:hoy(),ra:r};save.cash+=p;return'Desafío del día: '+plata(p)+(r>1?' · racha de '+r+' días':'')+'. Mañana hay otro.'}
+function diaCobrar(){if(!ev.dia||ev.intro||!pl.ok||diaHecho())return'';const p=diaPremio(),r=diaRacha()+1;save.dia={f:hoy(),ra:r};save.cash+=p;return'Desafío del día: '+plata(p)+(r>1?' · racha de '+r+' días':'')+'. Mañana hay otro.'}
 
 /* ---------- TUERCAS ESCONDIDAS ----------
    Veinte tuercas doradas por San Miguel, en manejo libre. Cada una paga; a las 10 y a las 20 hay premio. */

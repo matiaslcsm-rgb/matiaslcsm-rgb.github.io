@@ -64,6 +64,7 @@ El progreso se guarda en el navegador (`localStorage`).
 | `ciudad.js` | Calles, edificios, luces y reflejos |
 | `sensaciones.js` | Sponsors, tapas de revista, golpes de cámara, sonidos de contacto y joystick |
 | `noche.js` | Personalidad de los rivales, jefes, fantasma, repetición, desafío del día y tuercas |
+| `libre.js` | La carrera de introducción y los 18 desafíos del modo libre |
 | `dos.js` | Dos jugadores a pantalla partida |
 | `sitios.js` | Feria Persa, Hospital Larcade, Terrazas de Mayo y estación Lemos |
 | `efectos.js` | Resplandor, barrido de velocidad y color |

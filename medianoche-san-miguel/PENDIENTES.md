@@ -55,3 +55,6 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 - [x] Fantasma, repetición, desafío del día, tuercas escondidas y dos jugadores
 - [ ] Fotos de adentro de la plaza, el shopping y el hospital
 - [ ] Auto real para Cuadrado '88, Hatch '92, Sedán '95, Pick-up '94, Cupé '98 y Deportivo '99
+- [x] **Primera partida:** carrera de introducción con un auto prestado, y elegir el primer auto (hecho en la 2.6)
+- [x] **Modo libre:** 18 desafíos sueltos que pagan plata y reputación (hecho en la 2.6)
+- [x] **Barreras y postes:** vallas sólidas, límites a la vista, nada parado en la calzada (hecho en la 2.6)

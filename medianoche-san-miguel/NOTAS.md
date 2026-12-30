@@ -159,3 +159,9 @@
 - **`dos.js`** (también antes): dos jugadores a pantalla partida. El segundo ocupa `ai[0]` con `hum`; `comoDos` le presta `pl` y los comandos. Va sin tránsito, sin reflejos ni efectos y sin premios
 - **Zona 5:** rivales apenas más lentos, sobre todo en eliminación
 - Pintura dorada: la novena de `PAINT`, aparece con las 20 tuercas (`save.oro`)
+
+## Versión 2.6
+- **La primera noche** (`libre.js`, `INTRO`/`INT`): con `!save.tut` y sin progreso, después de la portada arranca una carrera de dos vueltas a la plaza con el auto de La Sombra (`prest` con `k`, `c` pintura, `n` neón y `t` tuneo). Las lecciones de `intPasos` salen cuando hacen falta (`intCurva` mide los metros a la próxima esquina). No da plata ni récord. Termina con La Sombra y `elegirPrimero()`: Gol, Uno o Cuadrado '88 (`INICIALES`). Se repite desde la Guía.
+- **Desafíos** (`DES`): 18 en Manejo libre. `radar` se cobra solo al pasar; `cola`, `ruta` y `fino` arrancan con el botón. `m` son las metas de bronce, plata y oro; `og` es el oro de las contrarreloj en segundos. Se guardan en `save.des`. Repetir sin mejorar paga $80.
+- **Límites a la vista**: las vallas de las esquinas son sólidas (`o.vmu`) y `cierres()` pone guardarraíl donde la pista corta una calle abierta (sobre todo en avenidas de doble mano separada). `pf.py` busca paredes que no se ven.
+- **Postes y árboles**: no se ponen sobre otra calzada (`enCalzada`) y todos chocan (`chocarPalos`, registro `Z.pal`).
