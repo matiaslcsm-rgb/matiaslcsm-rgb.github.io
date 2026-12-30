@@ -42,7 +42,7 @@
 - Vidrieras: `DENTRO` (qué se ve adentro de cada rubro) y `atlasLocales` en `ciudad.js`
 - Frentes de Paunero: `PAUNERO` en `ciudad.js`, mismo formato que `PERON`, según fotos de noche de Mapillary. El fondo de la cuadra Charlone–Belgrano y el comienzo de Rodríguez Peña–Italia no están relevados. `gu` guirnalda, `bo` botella de neón, `to` toldo con mesas
 - Colectivos: `LINEAS` y `colectivo` en `autos.js`. Los colores de la 182 salen de fotos; los otros son aproximados
-- Los 30 modelos: `modelos.js`. Diseños y nombres propios, inspirados en familias de autos comunes acá, sin marcas ni copias. Cada `M_(nombre, fuerte, precio, manejo, forma, descripción, receta)` se suma al final de `CARS`: no cambiar el orden, porque las partidas guardan el número de auto
+- Los 30 modelos: `modelos.js`. Diseños propios, inspirados en autos comunes acá, sin logos ni piezas copiadas. Desde la 2.2 llevan el nombre del modelo, sin la marca. Cada `M_(nombre, fuerte, precio, manejo, forma, descripción, receta)` se suma al final de `CARS`: no cambiar el orden, porque las partidas guardan el número de auto
 - Receta de tuneo: `R` de cada modelo (`t` piezas, `p` pintura, `ne` neón). El menú la muestra, calcula lo que falta y la arma
 - Rivales de relleno: cambian de modelo según la carrera, pero rinden igual que antes (`d.base` en `largar`)
 - Tránsito: `CALLE` en `autos.js` dice qué modelos pasan. De cerca se ve el modelo completo y a más de 62 m el simple. Los estacionados siguen siendo simples
@@ -123,7 +123,7 @@
 - **Vereda:** bolsas de consorcio (`bolsa`), tacho redondo y carteles con aviso
 - **Autos estacionados:** el modelo detallado aparece desde 58 m y hasta 24 a la vez (`PMAX`, `parados` en `autos.js`)
 - **Siluetas** (`carro.js`): el techo y los parantes se curvan según el auto (`cv`, sale de `FO.n`: cuanto más redonda la trompa, más curvo). Seis tazas de serie (`TAZA`), hilo cromado y techo corredizo en algunos
-- **Dos autos nuevos** (`modelos.js`): Changuito (36, furgoneta de techo alto, nivel 1) y Escolta (37, tres puertas de los noventa, nivel 2). Diseños propios, sin marca. La furgoneta también circula y estaciona en la calle. `herramientas/lista.py` arma la lámina con todos los autos
+- **Dos autos nuevos** (`modelos.js`): Partner (36, antes Changuito; furgoneta de techo alto, nivel 1) y Escort (37, antes Escolta; tres puertas de los noventa, nivel 2). Diseños propios, sin marca. La furgoneta también circula y estaciona en la calle. `herramientas/lista.py` arma la lámina con todos los autos
 
 ## Versión 2.1
 - **Cinco niveles de piezas** (`PARTS`, `ti`, `NREP` en `autos.js`; `traba` y `nivAb` en `carrera.js`): los mismos cinco que los autos. Un nivel se abre con su zona o con reputación 6, 11, 16 y 21. Las de rendimiento van de 0 a 5 (`REN5`) y todas a fondo siguen sumando unos 160
@@ -131,3 +131,6 @@
 - **Kits nuevos** (`cascara` en `carro.js`): paragolpes que copian la forma de cada auto, con bocas hundidas, labio, aletas, tensores e intercooler. Difusores con quillas, polleras con perfil, aletines remachados, alerones con soporte y cuello de cisne, capó de aire a presión, escapes al medio, faros led y demonio, tres luces traseras más, dos llantas más y pintura satinada y camaleón
 - `tl` interno 3 y 4 son luces de serie de algunos autos; las del taller 3, 4 y 5 se dibujan como 5, 6 y 7
 - `herramientas/kits.py` arma láminas de piezas para revisar
+
+## Versión 2.2
+- **Nombres de los autos:** los eligió Matías, por modelo y sin marca. Los nombres de modelo suelen estar registrados: si el juego se vende o se difunde fuerte, conviene volver a apodos. Los anteriores están en el historial de `modelos.js`

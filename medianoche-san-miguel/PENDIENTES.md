@@ -43,4 +43,4 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 ## Tuneo
 - [x] Rehacer las piezas y adaptarlas a los autos nuevos
 - [x] Cinco niveles de mejoras desbloqueables
-- [ ] Ponerles a los autos los nombres que elija Matías
+- [x] Ponerles a los autos los nombres que eligió Matías
