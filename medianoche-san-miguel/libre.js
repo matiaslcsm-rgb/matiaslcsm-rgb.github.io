@@ -1,10 +1,11 @@
 /* SMU — la carrera de introducción y los desafíos del modo libre. Se carga antes que carrera.js y sólo define cosas. */
 
 /* ---------- LA PRIMERA NOCHE ----------
-   La primera vez, el juego arranca corriendo: el auto de La Sombra, a tope, alrededor de la plaza. Mientras corrés aparecen los
+   La primera vez, el juego arranca corriendo: el auto de La Sombra, a tope, en una vuelta grande que pasa por la plaza, la
+   catedral, Belgrano, Balbín, Lemos, el shopping, Perón, la estación y los dos pasos a nivel. Mientras corrés aparecen los
    comandos, uno por vez. Al final te lo saca y elegís tu primer auto. */
 const INT={on:false,i:0,t:0,a:0,fin:0,g:-1},INICIALES=[6,11,1];
-const INTRO={id:'intro',t:'circuito',n:'La primera noche',r:['Bel×Sar','Bel×Mun','Bal×Mun','Bal×Sar'],v:2,w:0,c:0,i:0,ab:false,rapida:1,dia:'intro',intro:1,fi:1,$:0,get prest(){const[,k,c,n,t]=CORR[4];return{k,c,n,t:{...t,mo:4,cj:4,ni:9,go:4,fr:4,su:4}}}};
+const INTRO={id:'intro',t:'circuito',n:'La primera noche',r:['Bel×Sar','Bel×Mun','Bal×Mun','Bal×Ill','@873,-1205','Roc×Ill','Per×Roc','Per×Tri','Tri×Paz','Bal×Paz','Bal×Sar'],v:1,ini:[150,-95],w:0,c:0,i:0,ab:false,rapida:1,dia:'intro',intro:1,fi:1,$:0,get prest(){const[,k,c,n,t]=CORR[4];return{k,c,n,t:{...t,mo:4,cj:4,ni:9,go:4,fr:4,su:4}}}};
 const intPasos=()=>[
  ['Acelerá cuando diga ¡Ya!',touch?'El auto acelera solo':PAD.on?'Gatillo derecho':'↑ o W',()=>mode!='count',()=>mode=='race'&&pl.v>14,14],
  ['Frená antes de la esquina y doblá',touch?'Botón Freno y las flechas':PAD.on?'Gatillo izquierdo y palanca':'↓ para frenar, ← y → para doblar',()=>intCurva()<75,()=>INT.g>=0&&intPaso(INT.g),16],
@@ -12,15 +13,19 @@ const intPasos=()=>[
  ['Meté nitro en la recta',touch?'Botón Nitro':PAD.on?'A':'Shift',()=>pl.v>22&&intCurva()>90,dt=>{pl.nit=Math.max(pl.nit,.5);if(pl.nitOn)INT.a+=dt;return INT.a>.7},12],
  ['Pegate atrás de otro auto: te chupa y vas más rápido','Se llama rebufo',()=>pl.pos>1&&pl.v>18&&intCurva()>70,()=>pl.reb>.5,8],
  [touch?'Si te trabás, volvés solo a la calle':'Si te trabás, volvés a la calle con '+(PAD.on?'la cruz para arriba':'R'),touch?'Pausa está arriba a la izquierda':PAD.on?'Y cambia la cámara':'C cambia la cámara',()=>pl.v>15,()=>false,5],
- ['Última vuelta: ahora es toda tuya','Pasalos a todos',()=>pl.vuelta>=1,()=>false,4.5]];
+ ['Último tramo: es todo tuyo','Pasalos a todos',()=>intVa()>.72,()=>false,4.5]];
+const intVa=()=>pl.tot/trk.dist;
+// cartel con el nombre del lugar por donde se está pasando
+const INTL=[['Plaza Sarmiento y catedral',60,10,70],['Calle Belgrano',230,-185,60],['Avenida Balbín',430,-590,70],['Estación Lemos',915,-1165,80],['Terrazas de Mayo',790,-1275,110],['Avenida Perón',-330,-370,80],['Estación San Miguel',-190,60,110],['Paso a nivel',-480,290,70]];
+function intLugar(){const l=INTL.find((q,i)=>!INT.vl[i]&&Math.hypot(q[1]-pl.x,q[2]-pl.z)<q[3]);if(!l)return;INT.vl[INTL.indexOf(l)]=1;const e=$('lgr');e.textContent=l[0];e.classList.remove('va');void e.offsetWidth;e.classList.add('va')}
 // metros hasta la próxima esquina, y si la que se estaba mirando ya pasó
 function intCurva(){let m=1e9;for(const g of trk.giros){const d=(((g.i-pl.idx)%trk.K)+trk.K)%trk.K*trk.ds;if(d<m){m=d;INT.p=g.i}}return m}
 const intPaso=i=>{const d=(((pl.idx-i)%trk.K)+trk.K)%trk.K*trk.ds;return d>14&&d<200};
-function introIni(){$('pri').hidden=true;INT.on=true;INT.i=0;INT.t=0;INT.a=0;INT.fin=0;INT.g=-1;INT.v=0;INT.L=intPasos();$('menu').hidden=true;largar(INTRO);pl.nit=1;difC=0;ai.forEach((a,i)=>{a.sk*=.965-i*.008;a.max*=.97})}
+function introIni(){$('pri').hidden=true;INT.on=true;INT.i=0;INT.t=0;INT.a=0;INT.fin=0;INT.g=-1;INT.v=0;INT.L=intPasos();INT.vl=[];$('menu').hidden=true;largar(INTRO);pl.nit=1;difC=0;ai.forEach((a,i)=>{a.sk*=1.09-i*.02;a.max*=1.31-i*.03})}
 function introMostrar(p){$('lec').hidden=false;$('lec').innerHTML='<b></b><span></span><i></i>';const[b,c,d]=$('lec').children;b.textContent=p[0];c.textContent=p[1];d.style.width='0';$('lec').classList.remove('ok')}
-function introPaso(dt){if(!INT.on)return;if(mode=='menu'||ev!==INTRO){INT.on=false;$('lec').hidden=true;return}if(mode=='end'){$('lec').hidden=true;return}const p=INT.L[INT.i];if(!p){return}
+function introPaso(dt){if(!INT.on)return;if(mode=='menu'||ev!==INTRO){INT.on=false;$('lec').hidden=true;return}if(mode=='end'){$('lec').hidden=true;return}if(mode=='race')intLugar();const p=INT.L[INT.i];if(!p){return}
  if(INT.f>0){INT.f-=dt;if(INT.f<=0){$('lec').hidden=true;INT.i++;INT.v=0;INT.a=0;INT.t=0;INT.g=-1}return}
- if(!INT.v){if(INT.i==0||p[2]()){INT.v=1;INT.t=0;INT.g=INT.p??-1;if(!JEF.on)introMostrar(p)}else if(INT.i==4&&(pl.vuelta>=1&&pl.v>20)){INT.i++}return}
+ if(!INT.v){if(INT.i==0||p[2]()){INT.v=1;INT.t=0;INT.g=INT.p??-1;if(!JEF.on)introMostrar(p)}else if(INT.i==4&&intVa()>.5){INT.i++}return}
  INT.t+=dt;$('lec').lastChild.style.width=Math.min(100,INT.t/p[4]*100)+'%';const bien=p[3](dt);if(bien||INT.t>p[4]){INT.f=bien?.7:.05;if(bien){$('lec').classList.add('ok');tono(880,.08);setTimeout(()=>tono(1175,.12),90)}}}
 function introFin(){INT.on=false;INT.fin=1;$('lec').hidden=true;$('end').hidden=true;decir('');avisar('');const g=pl.ok&&pl.pos==1;JEF.on=true;JEF.t=0;JEF.a=pl;document.body.classList.add('jefe');$('jef').hidden=false;$('jez').textContent=g?'Ganaste':'Llegaste '+pl.pos+'º';$('jen').textContent='La Sombra';$('jea').textContent='Dueño del auto que acabás de manejar';$('jef1').textContent='“'+(g?'Manejás bien. Pero ese auto es mío. Armate uno, ganate la calle zona por zona y vení a buscarme.':'Ni con mi auto. Armate uno tuyo, aprendé la calle zona por zona y vení a buscarme.')+'”';$('jes').textContent=touch?'Tocá para seguir':PAD.on?'A para seguir':'Enter para seguir'}
 const empezo=()=>Object.keys(save.hecho).length||(save.xp||0)>0||save.cars.length>2;

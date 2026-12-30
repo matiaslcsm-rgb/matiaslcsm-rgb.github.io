@@ -165,3 +165,11 @@
 - **Desafíos** (`DES`): 18 en Manejo libre. `radar` se cobra solo al pasar; `cola`, `ruta` y `fino` arrancan con el botón. `m` son las metas de bronce, plata y oro; `og` es el oro de las contrarreloj en segundos. Se guardan en `save.des`. Repetir sin mejorar paga $80.
 - **Límites a la vista**: las vallas de las esquinas son sólidas (`o.vmu`) y `cierres()` pone guardarraíl donde la pista corta una calle abierta (sobre todo en avenidas de doble mano separada). `pf.py` busca paredes que no se ven.
 - **Postes y árboles**: no se ponen sobre otra calzada (`enCalzada`) y todos chocan (`chocarPalos`, registro `Z.pal`).
+
+## Versión 2.7
+- **Medidas** (`MED` en `modelos.js`): largo, ancho, alto, entre ejes, voladizo de adelante, del eje al pie del parabrisas y radio de rueda del auto real en el que se inspira cada uno. De ahí salen `len`, `rf`, `S`, `cab`, `ej` (dónde van los ejes), `tb` (parante del medio) y `esc`. La rueda del modelo es siempre de .33 y todo se dibuja relativo a ella.
+- **Cara** (`CARA`): forma propia de faros, parrilla y boca de abajo de cada auto, que `forma()` recorta sobre la trompa. Las luces de atrás también son con forma. Sin logos.
+- **Capó**: tapa entera con su junta (`tp`, `tapaC`), tomas con el labio adelantado y la boca hundida, y branquias (`CA`: `h` material, `t` tomas, `b` branquias, `l` nervios).
+- **Intro**: una vuelta de 5,2 km por la plaza, la catedral, Belgrano, Balbín, Lemos, Terrazas, Perón, los pasos a nivel y la estación. `ini` elige la recta de largada e `INTL` los carteles de cada lugar.
+- **Música**: 13 temas más. Los de Kevin MacLeod son CC BY 4.0 y hay que nombrarlo (sale en Más créditos y en el cartel de la radio); el resto, CC0. Emisora nueva: Calle.
+- `cv.py` saca láminas de autos: `cv.py salida.jpg columnas ancho alto "auto,{piezas},ángulo,altura,distancia"`.

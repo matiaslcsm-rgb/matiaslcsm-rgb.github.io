@@ -99,6 +99,7 @@ Usa three.js r128 y la tipografía Barlow Condensed desde CDN, así que necesita
 - Alturas de edificios: Google Open Buildings 2.5D Temporal, 2023 (CC BY 4.0)
 - Relieve: SRTM (NASA, dominio público), a través de [OpenTopoData](https://www.opentopodata.org)
 - Referencia de cómo es cada calle: fotos de [Mapillary](https://www.mapillary.com) (CC BY-SA 4.0), entre ellas las de andresduhour. No se incluye ninguna foto en el juego
+- Música (2.7): "Volatile Reaction", "Pyro Flow", "Cut and Run", "Latin Industries", "Exhilarate", "Obliteration", "Hustle", "Raw", "No Frills Cumbia" y "Dirt Rhodes", de Kevin MacLeod ([incompetech.com](https://incompetech.com)), licencia [Creative Commons Atribución 4.0](https://creativecommons.org/licenses/by/4.0/); se ajustó el volumen y algunas están recortadas. "Highway Fever" (HoliznaCC0), "Mega Metal" (Loyalty Freak Music) y "Dizzy Racing" (Zane Little Music), CC0
 - Música: pistas CC0 (dominio público) de [OpenGameArt](https://opengameart.org), bajadas de la copia [zuujis-cc0](https://github.com/zuujis-cc0), niveladas y convertidas a MP3:
   - [Eastern Arctic Dubstep](https://opengameart.org/content/eastern-arctic-dubstep), de VishwaJai (`dub1.mp3`)
   - [Ai Contact](https://opengameart.org/content/ai-contact), de Of Far Different Nature (`dub2.mp3`)
