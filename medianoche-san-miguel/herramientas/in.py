@@ -17,7 +17,7 @@ async def main():
     await f("()=>{while(mode=='count')paso(1/60);for(let i=0;i<90;i++){pil();paso(1/60);introPaso(1/60)}"+Z+"return INT.i+' '+$('lec').innerText}")
     for k in range(2,6):
       await f("()=>{let n=0;while(n++<60*60&&mode!='end'&&!(INT.i>="+str(k)+"&&INT.v)){pil();paso(1/60);introPaso(1/60)}for(let i=0;i<12;i++){pil();paso(1/60);introPaso(1/60)}"+Z+"return INT.i+' v'+INT.v+' '+(n/60|0)+'s '+$('lec').innerText.replace(/\\n/g,' / ')}")
-    await f("()=>{let n=0;while(mode!='end'&&n++<60*300){pil();paso(1/60);introPaso(1/60)}n=0;while(!INT.fin&&n++<900)paso(1/60);for(let i=0;i<40;i++){paso(1/60);introPaso(1/60);camara(1/60)}"+Z+"return [mode,INT.fin,'pos',pl.pos,'t',pl.done,ai.map(a=>a.name+':'+(a.done||0).toFixed(0)+'/'+(trk.dist-a.tot|0)).join(' '),save.cash,save.xp,$('jef').innerText.replace(/\\n/g,' / ')].join(' ')}")
+    await f("()=>{let n=0;while(mode!='end'&&n++<60*400){pil();paso(1/60);introPaso(1/60)}n=0;while(!INT.fin&&n++<900)paso(1/60);for(let i=0;i<40;i++){paso(1/60);introPaso(1/60);camara(1/60)}"+Z+"return [mode,INT.fin,'pos',pl.pos,'t',pl.done,ai.map(a=>a.name+':'+(a.done||0).toFixed(0)+'/'+(trk.dist-a.tot|0)).join(' '),save.cash,save.xp,$('jef').innerText.replace(/\\n/g,' / ')].join(' ')}")
     await f("()=>{for(let i=0;i<60;i++)jefeCam(.02);jefeFin();for(let i=0;i<4;i++)dibujar(.3);return ELE.on+' '+mode+' '+save.cars+' '+$('ele').innerText.replace(/\\n/g,' / ')}")
     await f("()=>{$('elb').children[1].click();$('elo').click();for(let i=0;i<4;i++)dibujar(.3);return [save.k,JSON.stringify(save.cars),save.cash,save.tut,mode,JSON.stringify(save.rec||{})].join(' ')}")
     await f("()=>{save.tab=1;CASA=false;save.rq=0;menu();for(let i=0;i<4;i++)dibujar(.3)}")
