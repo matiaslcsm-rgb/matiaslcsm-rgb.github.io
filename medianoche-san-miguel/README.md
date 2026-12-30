@@ -68,7 +68,9 @@ El progreso se guarda en el navegador (`localStorage`).
 | `taller.js` | El taller y su cámara |
 | `musica.js`, `musica/` | La radio y sus pistas |
 | `pista.js` | Guías de las curvas, objetos sueltos, agarre del piso y abolladuras |
-| `carrera.js` | Eventos, manejo, rivales, progreso, sonido y menús |
+| `sonido.js` | Motores calculados explosión por explosión, gomas, golpes, eco de la calle y rivales que suenan |
+| `choques.js` | Impulsos y giros en los choques, autos que salen despedidos, restos que vuelan y estelas de luz |
+| `carrera.js` | Eventos, manejo, rivales, progreso y menús |
 | `mapa.js`, `relieve.js`, `lugares.js` | Datos generados: no editar a mano |
 
 Los datos salen del proyecto [Lluvia](https://github.com/matiaslcsm-rgb/lluvia). Para regenerarlos:

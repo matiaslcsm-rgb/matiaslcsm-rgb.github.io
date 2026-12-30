@@ -54,3 +54,10 @@
 - Menú: secciones 0 Carrera, 1 Rápida, 2 Autos, 3 Tuneo, 4 Ajustes, 5 Guía. `mover` busca el botón más cercano en la dirección apretada
 - Abierto como archivo (`file://`), la música suena sin los filtros del taller porque el navegador los bloquea
 - Peatones: `VECI` en `pista.js`, once mallas repetidas. Frentes de Sarmiento: `SARMIENTO` en `ciudad.js`, sólo lo que se ve en las fotos
+
+## Versión 1.1
+- Referencia visual: sólo fotos reales de la calle (Mapillary, recorrido nocturno del 8 de abril de 2026 y diurno de diciembre de 2021), comparando desde el mismo punto y la misma mirada. No se usa otro proyecto como modelo
+- Corregido según esas fotos: calzada seca y clara (moja sólo si llueve), hormigón beige en los barrios, faroles LED blancos, plátanos grandes que cierran la calle, hilera de árboles en Perón del lado de los estacionados, carril de colectivos de hormigón, alero con postes frente a la plaza, postes de madera y cables, muros y cercos con textura, Belgrano con árboles de Muñoz para afuera
+- Los muros de los barrios (`MUROS`), los aleros (dónde empieza y termina cada uno) y el lugar exacto de cada árbol y poste son aproximados
+- Sonido: `MOTORES` y `tipoMotor` en `sonido.js`. Se revisó midiendo volumen y frecuencias, no de oído
+- Choques: `contraPared` y `chocarAuto` en `choques.js`. `INER` es cuánto cuesta hacer girar el auto

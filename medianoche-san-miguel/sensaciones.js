@@ -29,18 +29,16 @@ const lento_=(piso,t)=>{if(piso<=RIT.piso||RIT.t<=0){RIT.piso=piso;RIT.t=t}},pat
 function ritmo(raw){RIT.t-=raw;const o=RIT.t>0?RIT.piso:1;RIT.v=o<RIT.v?o:lerp(RIT.v,1,1-Math.exp(-raw*7));if(RIT.t<=0)RIT.piso=1;RIT.fovV+=(-RIT.fov*120-RIT.fovV*13)*Math.min(raw,.03);RIT.fov=clamp(RIT.fov+RIT.fovV*Math.min(raw,.03),-7,11);return RIT.v}
 
 /* ---------- SONIDOS ---------- */
-function bucle(type,fr,q){const s=AC.createBufferSource();s.buffer=au.nb;s.loop=true;const b=AC.createBiquadFilter();b.type=type;b.frequency.value=fr;b.Q.value=q;const v=AC.createGain();v.gain.value=0;s.connect(b);b.connect(v);v.connect(au.m);s.start();return[v,b]}
 // ráfaga de ruido con filtro que barre: escape de válvula, arranque del nitro, auto que pasa
 function rafaga(vol,dur,f0,f1,pan,at=.02,q=.8){if(!AC||!au.nb)return;const t=AC.currentTime,s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=au.nb;b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(b);b.connect(g);if(pan&&AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=clamp(pan,-1,1);g.connect(p);p.connect(au.m)}else g.connect(au.m);s.start(t,Math.random());s.stop(t+dur+.05)}
 const SEN={ni:0,gas:0,car:0,pu:0,pos:0,posT:0,fin:0,cer:0,cerT:0};
-function sonarExtra(on){if(!AC||!au.nb)return;if(!au.vie){au.vie=bucle('bandpass',420,.5);au.pur=bucle('highpass',3200,.5);au.adq=bucle('lowpass',170,1.2)}const t=AC.currentTime,v=Math.abs(pl.v||0);au.vie[0].gain.setTargetAtTime(on?clamp((v-14)/60,0,1)**1.4*.34:0,t,.12);au.vie[1].frequency.setTargetAtTime(300+v*13,t,.15);au.pur[0].gain.setTargetAtTime(SEN.pu>0?.2:0,t,.04);const ru=on&&!pl.aire&&v>4?(pl.agr??1)<.95?.5:.1:0;au.adq[0].gain.setTargetAtTime(ru*Math.min(1,v/22),t,.08)}
 
 /* ---------- CONTACTO: lo que se siente cuadro a cuadro ---------- */
 function sentir(dt){SEN.pu=Math.max(0,SEN.pu-dt);const tu=pl.car.tu||{},corre=mode=='race'||mode=='free';
   // nitro: patada al abrirlo
-  if(pl.nitOn&&!SEN.ni&&corre){patada(38);rafaga(.5,.55,500,3800,0,.05);temblar(.5,.7,160);shake=Math.min(1,shake+.12)}if(!pl.nitOn&&SEN.ni){patada(-22);rafaga(.18,.3,2600,600,0)}SEN.ni=pl.nitOn?1:0;
+  if(pl.nitOn&&!SEN.ni&&corre){patada(38);suena('nitro',.75,1,0,.5);temblar(.5,.7,160);shake=Math.min(1,shake+.12)}if(!pl.nitOn&&SEN.ni){patada(-22);rafaga(.18,.3,2600,600,0)}SEN.ni=pl.nitOn?1:0;
   // turbo: suelta presión al levantar el pie
-  const gas=inp.g&&!inp.b?1:0;if(SEN.gas&&!gas&&(tu.mo||0)>1&&SEN.car>.6&&corre)rafaga(.16+.07*(tu.mo-1),.34,4200,1500,0,.012,2.2);SEN.gas=gas;SEN.car=gas?Math.min(1,SEN.car+dt*1.4):Math.max(0,SEN.car-dt*2);
+  const gas=inp.g&&!inp.b?1:0;if(SEN.gas&&!gas&&(tu.mo||0)>1&&SEN.car>.6&&corre)suena(tu.mo>2?'alete':'valv',.3+.1*tu.mo,rz(.9,1.1),0,.4);SEN.gas=gas;SEN.car=gas?Math.min(1,SEN.car+dt*1.4):Math.max(0,SEN.car-dt*2);
   // en la largada, el nitro purga: nubes frías a los costados del capó
   if(mode=='count'&&inp.n){SEN.pu=.08;const s=Math.sin(pl.h),c=Math.cos(pl.h),n=1+(tu.ni||0);for(let i=0;i<n;i++)if(Math.random()<dt*40)for(const m of[-1,1])emitir(pl.x+s*1.1+c*.4*m,pl.y+1,pl.z+c*1.1-s*.4*m,c*m*rr(1.5,3.5)-s,rr(3,5.5),-s*m*rr(1.5,3.5)-c,rr(.35,.7),2)}
   // goma y adoquín en las manos

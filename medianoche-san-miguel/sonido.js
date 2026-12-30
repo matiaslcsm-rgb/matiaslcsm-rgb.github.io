@@ -1,0 +1,110 @@
+/* ---------- SONIDO ----------
+   Todo se fabrica acá, sin grabaciones ajenas. El motor se calcula explosión por explosión: cada cilindro empuja un
+   pulso por el caño, que resuena según el largo y el silenciador. Se arman vueltas cerradas a varias revoluciones,
+   con carga y sin carga, y en carrera se mezclan las dos más cercanas. Los golpes salen de modos de chapa, vidrio y plástico. */
+const SR=44100,buf=(n,sr)=>new AudioBuffer({length:n,sampleRate:sr,numberOfChannels:1});let AC=null,au={};
+const SON={listo:false,mot:new Map,b:{},riv:[]};
+const MOTORES={ // cilindros, reparto de fuerza entre cilindros, largo del caño (ms), cuerpo, aspereza, corte de agudos, vueltas máximas
+ chico:{c:4,v:[1,.9,.96,.86],l:5.1,cu:[[118,4,1],[236,5,.8],[410,5,.62],[820,4,.4],[1650,3,.22]],as:.34,ag:3600,mx:6900},
+ tuner:{c:4,v:[1,.94,.98,.9],l:6.4,cu:[[92,4,1],[184,5,.95],[330,6,.8],[660,4,.55],[1320,3,.36],[2500,2,.2]],as:.5,ag:5400,mx:8200},
+ seis:{c:6,v:[1,.93,.97,.9,.99,.92],l:7.2,cu:[[78,4,1],[160,5,1],[300,5,.8],[590,4,.6],[1180,3,.4],[2300,2,.2]],as:.42,ag:4800,mx:7400},
+ pesado:{c:4,v:[1,.82,.95,.78],l:8.6,cu:[[62,4,1.2],[124,5,1],[248,4,.7],[500,3,.45],[1000,2,.25]],as:.62,ag:2600,mx:5200}};
+const RPMS=[850,1500,2300,3200,4200,5300,6500,7800];
+// un filtro resonante que da dos vueltas al bucle: la segunda ya viene estable y cierra sin salto
+function reson(x,sr,f,q,g,y){const w=TAU*Math.min(f,sr*.45)/sr,a=Math.sin(w)/(2*q),b0=a,a0=1+a,a1=-2*Math.cos(w),a2=1-a,n=x.length;let x1=0,x2=0,y1=0,y2=0;for(let k=0;k<2;k++)for(let i=0;i<n;i++){const v=(b0*x[i]-b0*x2-a1*y1-a2*y2)/a0;x2=x1;x1=x[i];y2=y1;y1=v;if(k)y[i]+=v*g}}
+function vuelta(M,rpm,carga,sr){const ciclo=120/rpm,N=Math.max(2,Math.round(.9/ciclo)),n=Math.round(ciclo*N*sr),x=new Float32Array(n),y=new Float32Array(n);let q=rpm*7+carga*13|1;const az=()=>(q=q*16807%2147483647)/2147483647*2-1;
+ const P=n/N/M.c,an=P*(carga?.34:.2),fu=carga?1:.34;for(let k=0;k<N*M.c;k++){const i0=k*P+az()*P*.012,f=M.v[k%M.c]*fu*(1+az()*(carga?.07:.28));const L=P*.95|0;for(let i=0;i<L;i++){const t=i/an,e=t<.12?t/.12:Math.exp(-(t-.12)*2.4),ru=az()*M.as*e*(carga?.55:.35);x[(i0+i+n|0)%n]+=f*(e*1.25-.42*Math.exp(-(((i-an*1.7)/(an*.8))**2)))+ru*f}}
+ // ida y vuelta por el caño
+ const D=Math.max(8,Math.round(M.l/1000*sr*2)),z=new Float32Array(n);let lp=0;for(let k=0;k<3;k++)for(let i=0;i<n;i++){const r=z[(i-D+n*2)%n];lp+=(r-lp)*.42;z[i]=x[i]-lp*(carga?.58:.66)}
+ for(const[f,Q,g]of M.cu)reson(z,sr,f,Q*.55,g,y);for(let i=0;i<n;i++)y[i]+=z[i]*.18;
+ // admisión: aire que entra, sólo con el pie a fondo
+ if(carga){const r=new Float32Array(n);for(let i=0;i<n;i++)r[i]=az()*(.5+.5*Math.sin(i/P*TAU))*.5;reson(r,sr,420+rpm*.05,1.6,.5,y);reson(r,sr,1500+rpm*.12,2.2,.2,y)}
+ const c=carga?M.ag*(.45+rpm/9000):M.ag*.34,al=1-Math.exp(-TAU*c/sr);let s=0,s2=0,m=0;for(let k=0;k<2;k++)for(let i=0;i<n;i++){s+=(y[i]-s)*al;s2+=(s-s2)*al;if(k){y[i]=0;x[i]=s2}else x[i]=0}
+ for(let i=0;i<n;i++){m=Math.max(m,Math.abs(x[i]))}let e=0;for(let i=0;i<n;i++){x[i]=Math.tanh(x[i]/m*(carga?2.1:1.25));e+=x[i]*x[i]}e=.3/Math.sqrt(e/n);const B=buf(n,sr),d=B.getChannelData(0);for(let i=0;i<n;i++)d[i]=x[i]*e;return B}
+function motor(t){let m=SON.mot.get(t);if(m)return m;const M=MOTORES[t],R=RPMS.filter(r=>r<=M.mx*1.02);m={M,R,on:R.map(r=>vuelta(M,r,1,22050)),off:R.map(r=>vuelta(M,r,0,22050))};SON.mot.set(t,m);return m}
+const tipoMotor=k=>{const C=CARS[k];return C.caja||k>=30&&k<=32?'pesado':[5,14,20,29,31].includes(k)?'seis':C.top>59||[3,15,22,24,26].includes(k)?'tuner':'chico'};
+// voz de motor: dieciséis vueltas girando, siempre suenan dos o tres
+function voz(t,n,dest){const m=motor(t),g=AC.createGain();g.gain.value=0;g.connect(dest);const L=[];m.R.forEach((r,i)=>{for(const[B,c]of[[m.on[i],1],[m.off[i],0]]){const s=AC.createBufferSource(),v=AC.createGain();s.buffer=B;s.loop=true;v.gain.value=0;s.connect(v);v.connect(g);s.start(0,Math.random()*B.duration);L.push({s,v,r,c,i})}});return{t,m,g,L,fin(){L.forEach(l=>{try{l.s.stop()}catch(e){}});g.disconnect()}}}
+function girar(V,rev,carga,t,dop=1){const M=V.m.M,rpm=lerp(850,M.mx,clamp(rev,0,1.06)),R=V.m.R;let i=0;while(i<R.length-2&&R[i+1]<rpm)i++;const u=clamp((rpm-R[i])/(R[i+1]-R[i]),0,1);for(const l of V.L){const p=l.i==i?Math.cos(u*Math.PI/2):l.i==i+1?Math.sin(u*Math.PI/2):0,c=l.c?Math.sqrt(carga):Math.sqrt(1-carga)*.72;l.v.gain.setTargetAtTime(p*c,t,.025);if(p>0)l.s.playbackRate.setTargetAtTime(rpm/l.r*dop,t,.02)}return rpm}
+
+/* ---------- GOLPES Y RUIDOS PREPARADOS ---------- */
+function hornea(dur,f){const sr=SR,n=dur*sr|0,B=buf(n,sr),d=B.getChannelData(0);f(d,sr,n);let m=0;for(let i=0;i<n;i++)m=Math.max(m,Math.abs(d[i]));for(let i=0;i<n;i++)d[i]*=.92/(m||1);const c=Math.min(200,n/8|0);for(let i=0;i<c;i++)d[n-1-i]*=i/c;return B}
+const modos=(d,sr,L,at=0)=>{for(const[f,g,de,fa=0]of L){const w=TAU*f/sr,i0=at*sr|0,k=Math.exp(-1/(de*sr));let e=g,c=Math.cos(fa),s=Math.sin(fa),cw=Math.cos(w),sw=Math.sin(w);for(let i=i0;i<d.length&&e>1e-4;i++){d[i]+=s*e;const q=c*cw-s*sw;s=s*cw+c*sw;c=q;e*=k}}},
+ polvo=(d,sr,at,dur,g,f0,f1,pot=2)=>{let a=0,b=0;const i0=at*sr|0,n=dur*sr|0;for(let i=0;i<n&&i0+i<d.length;i++){const t=i/n,x=Math.random()*2-1,h=1-Math.exp(-TAU*f1/sr),l=1-Math.exp(-TAU*f0/sr);a+=(x-a)*h;b+=(a-b)*l;d[i0+i]+=(a-b)*g*(1-t)**pot}},rz=(a,b)=>a+Math.random()*(b-a);
+function chapa(d,sr,at,g,ba,n,de){const L=[];for(let i=0;i<n;i++)L.push([ba*(1+i*rz(.5,.95))*rz(.94,1.07),g/(1+i*.22)*rz(.5,1),de*rz(.4,1.2)/(1+i*.12),rz(0,6)]);modos(d,sr,L,at)}
+function vidrios(d,sr,at,n,g){for(let k=0;k<n;k++){const t=at+Math.random()**1.6*.75;modos(d,sr,[[rz(2600,7800),g*rz(.2,1)*(1-t*.6),rz(.012,.06)],[rz(4200,10500),g*rz(.1,.6),rz(.008,.03)]],t)}}
+function crujido(d,sr,at,dur,n,g){for(let k=0;k<n;k++){const t=at+Math.random()**1.5*dur;polvo(d,sr,t,rz(.006,.03),g*rz(.3,1)*(1-(t-at)/dur*.7),rz(300,900),rz(1800,5200),1.4)}}
+function preparar_sonidos(){const b=SON.b,V=(k,f)=>Array.from({length:k},f);
+ b.leve=V(4,()=>hornea(.38,(d,s)=>{modos(d,s,[[rz(85,115),1,.05]]);chapa(d,s,0,.34,rz(230,330),7,.06);crujido(d,s,0,.09,6,.5)}));
+ b.medio=V(4,()=>hornea(.85,(d,s)=>{modos(d,s,[[rz(58,76),1.5,.1],[rz(120,150),.8,.07]]);chapa(d,s,.002,.6,rz(150,220),12,.13);crujido(d,s,.004,.24,26,.95);chapa(d,s,rz(.09,.16),.22,rz(380,560),6,.09);vidrios(d,s,.03,8,.14)}));
+ b.fuerte=V(4,()=>hornea(1.9,(d,s)=>{modos(d,s,[[rz(38,48),2.4,.2],[rz(72,90),1.6,.14],[rz(140,170),.9,.1]]);polvo(d,s,0,.16,1.7,120,2600,1.6);chapa(d,s,.003,.95,rz(105,150),18,.26);crujido(d,s,.006,.42,60,1.25);chapa(d,s,rz(.1,.17),.5,rz(210,300),10,.2);vidrios(d,s,.05,46,.42);for(let i=0;i<7;i++)chapa(d,s,rz(.4,1.3),rz(.05,.16),rz(500,1500),5,.07)}));
+ b.arbol=V(2,()=>hornea(.8,(d,s)=>{modos(d,s,[[52,2,.12],[rz(150,190),1,.06],[rz(310,360),.7,.04]]);crujido(d,s,0,.3,34,1);chapa(d,s,.004,.4,170,8,.12);polvo(d,s,.08,.6,.3,900,5200,1.3)}));
+ b.auto=V(4,()=>hornea(1.2,(d,s)=>{modos(d,s,[[rz(48,60),1.8,.13],[rz(100,130),1,.09]]);chapa(d,s,0,.75,rz(130,180),14,.18);chapa(d,s,rz(.012,.03),.7,rz(170,250),12,.15);crujido(d,s,.003,.3,40,1.05);vidrios(d,s,.04,18,.26)}));
+ b.plas=V(3,()=>hornea(.3,(d,s)=>{modos(d,s,[[rz(180,260),.8,.03],[rz(420,620),.5,.025]]);crujido(d,s,0,.1,10,.8)}));
+ b.vid=[hornea(1,(d,s)=>{polvo(d,s,0,.05,.7,2200,9000);vidrios(d,s,0,70,.5)})];
+ b.cambio=V(3,()=>hornea(.2,(d,s)=>{modos(d,s,[[rz(95,120),1,.03],[rz(620,760),.32,.02],[rz(1500,1900),.2,.012]]);polvo(d,s,0,.02,.5,800,5000);modos(d,s,[[rz(140,170),.5,.03]],.055)}));
+ b.explo=V(4,()=>hornea(.34,(d,s)=>{modos(d,s,[[rz(70,95),1.3,.04],[rz(180,240),.8,.03]]);polvo(d,s,0,.09,1.4,140,3400,2.2);polvo(d,s,rz(.05,.09),.08,.7,160,2600,2)}));
+ b.valv=[hornea(.5,(d,s,n)=>{let a=0;for(let i=0;i<n;i++){const t=i/s,e=Math.exp(-t*8)*(1-Math.exp(-t*220)),h=(Math.random()*2-1);a+=(h-a)*.62;d[i]=(h-a)*e*(1+.55*Math.sin(TAU*(34-t*30)*t))}})];
+ b.alete=[hornea(.42,(d,s,n)=>{let a=0;for(let i=0;i<n;i++){const t=i/s,f=26-t*22,p=(t*f)%1,h=Math.random()*2-1;a+=(h-a)*.5;d[i]=(h-a*.6)*Math.exp(-p*7)*Math.exp(-t*4.5)}})];
+ b.nitro=[hornea(.9,(d,s,n)=>{let a=0,c=0;for(let i=0;i<n;i++){const t=i/s,h=Math.random()*2-1;a+=(h-a)*(.08+.5*Math.min(1,t*5));c+=(h-c)*.02;d[i]=(h-a)*.5*Math.min(1,t*14)*Math.exp(-t*2.6)+c*2.4*Math.exp(-t*7)}modos(d,s,[[52,1.1,.13]])})];
+ b.goma=[hornea(.35,(d,s)=>{for(let k=0;k<5;k++)modos(d,s,[[rz(640,980),.6,.05],[rz(1300,1900),.3,.03]],k*.018);polvo(d,s,0,.12,.5,500,3000)})];
+ b.piedra=V(3,()=>hornea(.14,(d,s)=>{modos(d,s,[[rz(900,2400),.7,.012],[rz(300,500),.5,.02]])}));
+ b.tac=[hornea(.05,(d,s)=>{modos(d,s,[[1850,.8,.006],[3700,.4,.004],[420,.5,.01]])})];b.elige=[hornea(.16,(d,s)=>{modos(d,s,[[210,1,.03],[840,.5,.03],[1680,.35,.05]]);polvo(d,s,0,.05,.4,1500,7000)})];
+ b.pistola=[hornea(.75,(d,s)=>{for(let k=0;k<17;k++){const t=.02+k*.034;chapa(d,s,t,.5*(k<14?1:.5),900+k*9,5,.012);polvo(d,s,t,.012,.6,700,5000)}for(let i=0;i<d.length;i++){const t=i/s;d[i]+=.22*Math.sin(TAU*(310*t+150*t*t))*(t<.62?1:Math.exp(-(t-.62)*30))*(.6+.4*Math.sin(TAU*29*t))}})];
+ b.bocina=V(3,()=>{const f=[392,440,349][Math.random()*3|0];return hornea(.75,(d,s,n)=>{for(let i=0;i<n;i++){const t=i/s,e=Math.min(1,t*60)*Math.min(1,(.75-t)*22),q=k=>Math.tanh(Math.sin(TAU*f*k*t)*2.6);d[i]=(q(1)+q(1.26)*.9)*e}})});
+ // bucles: goma que chilla, goma que raspa, chapa contra pared, viento, rodadura, lluvia, ciudad
+ const lazo=(dur,f)=>{const sr=SR,n=dur*sr|0,x=n*.25|0,B=buf(n,sr),d=B.getChannelData(0),t=new Float32Array(n+x);f(t,sr,n+x);let m=0;for(let i=0;i<n;i++){d[i]=i<x?t[i]*Math.sqrt(i/x)+t[n+i]*Math.sqrt(1-i/x):t[i];m=Math.max(m,Math.abs(d[i]))}for(let i=0;i<n;i++)d[i]*=.9/m;return B};
+ b.chilla=lazo(1.7,(d,s,n)=>{let p=0,v=0,a=1,r=0;for(let i=0;i<n;i++){if(i%64==0){r+=(Math.random()*2-1-r*.12)*.35;a+=(rz(.55,1.1)-a)*.05}v+=(r-v)*.01;const f=770*(1+v*.055);p+=f/s;const h=Math.random()*2-1;d[i]=a*(Math.sin(TAU*p)*.6+Math.sin(TAU*p*2.01+.6)*.42+Math.sin(TAU*p*3.02)*.26+Math.sin(TAU*p*4.7)*.1)*(.8+h*.22)}});
+ const filtra=(d,s,L)=>{const x=Float32Array.from(d,()=>Math.random()*2-1);d.fill(0);for(const[f,q,g]of L)reson(x,s,f,q,g,d)};
+ b.raspa=lazo(1.5,(d,s)=>filtra(d,s,[[520,1.1,1],[1150,1.5,.8],[2300,1.2,.35]]));
+ b.pared=lazo(1.6,(d,s,n)=>{filtra(d,s,[[310,5,.8],[740,8,.9],[1480,10,.8],[2650,9,.55],[4200,7,.35]]);let a=1;for(let i=0;i<n;i++){if(i%180==0)a+=(rz(.25,1.3)-a)*.4;d[i]=Math.tanh(d[i]*a*1.8)}});
+ b.viento=lazo(3,(d,s,n)=>{filtra(d,s,[[240,.6,1],[620,.7,.5],[1500,.8,.16]]);let a=1;for(let i=0;i<n;i++){if(i%900==0)a+=(rz(.7,1.2)-a)*.12;d[i]*=a}});
+ b.rueda=lazo(1.8,(d,s)=>filtra(d,s,[[85,1,1],[190,1.4,.7],[480,1.2,.28],[1300,1,.1]]));
+ b.aire=lazo(1.6,(d,s)=>filtra(d,s,[[95,1.4,.9],[1900,.7,.8],[5200,.8,.7]]));
+ b.agua=lazo(2.6,(d,s,n)=>{filtra(d,s,[[1800,.5,.5],[5200,.5,1]]);for(let k=0;k<240;k++)modos(d,s,[[rz(1500,5200),rz(.05,.35),rz(.004,.012)]],rz(0,n/s-.05))});
+ b.ciudad=lazo(5,(d,s,n)=>{filtra(d,s,[[60,.8,1],[130,1,.8],[340,.9,.2]]);for(let i=0;i<n;i++)d[i]*=.8+.2*Math.sin(TAU*i/n*3)})}
+// eco de calle angosta: rebotes cortos en los frentes y cola suave. En el bajonivel, una cueva.
+function eco(dur,co,n){const sr=AC.sampleRate,L=dur*sr|0,B=AC.createBuffer(2,L,sr);for(let c=0;c<2;c++){const d=B.getChannelData(c);let a=0;for(let i=0;i<L;i++){const t=i/L;a+=((Math.random()*2-1)-a)*lerp(.55,.12,t);d[i]=a*(1-t)**co*.35}for(let k=0;k<n;k++){const i=(.018+k*.019+Math.random()*.012)*sr|0;for(let j=0;j<70&&i+j<L;j++)d[i+j]+=(Math.random()*2-1)*.9/(1+k*.7)*(1-j/70)}}const v=AC.createConvolver();v.buffer=B;return v}
+
+function audio(){if(AC){if(AC.state=='suspended')AC.resume();return}try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+ const G=v=>{const g=AC.createGain();g.gain.value=v;return g},m=au.m=G(save.son?.54:0),lim=AC.createDynamicsCompressor();lim.threshold.value=-9;lim.ratio.value=8;lim.attack.value=.003;lim.release.value=.16;m.connect(lim);lim.connect(AC.destination);
+ au.mu=G(save.mus);au.pat=G(1);au.mu.connect(au.pat);au.pat.connect(AC.destination);
+ au.dir=G(1);au.dir.connect(m);au.ec=G(.22);au.e1=eco(.95,2.6,6);au.e2=eco(2.2,1.7,11);au.e2g=G(0);au.ec.connect(au.e1);au.e1.connect(m);au.ec.connect(au.e2g);au.e2g.connect(au.e2);au.e2.connect(m);
+ // escape del jugador: saturación, cuerpo y presencia
+ au.mot=G(0);const ws=AC.createWaveShaper(),cu=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;cu[i]=Math.tanh(x*1.9)*.82}ws.curve=cu;au.lp=AC.createBiquadFilter();au.lp.type='lowpass';au.lp.frequency.value=9000;au.lp.Q.value=.4;const ba=AC.createBiquadFilter();ba.type='lowshelf';ba.frequency.value=140;ba.gain.value=5;au.mot.connect(ws);ws.connect(ba);ba.connect(au.lp);au.lp.connect(au.dir);const em=G(.5);au.lp.connect(em);em.connect(au.ec);
+ au.nb=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);{const d=au.nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ if(!SON.b.leve)preparar_sonidos();const L=(k,rate=1)=>{const s=AC.createBufferSource(),g=G(0),f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=16000;s.buffer=SON.b[k];s.loop=true;s.playbackRate.value=rate;s.connect(f);f.connect(g);g.connect(au.dir);s.start(0,Math.random());return{g:g.gain,r:s.playbackRate,f:f.frequency,n:g}};
+ au.L={ch:L('chilla'),ch2:L('chilla',.81),ra:L('raspa'),pa:L('pared'),vi:L('viento'),ru:L('rueda'),ni:L('aire'),ag:L('agua'),ci:L('ciudad'),pu:L('aire',1.5)};au.L.pa.n.connect(au.ec);au.L.ch.n.connect(au.ec);
+ au.tuo=AC.createOscillator();au.tuo.type='triangle';au.tu=G(0);au.tuo.connect(au.tu);au.tu.connect(au.dir);au.tuo.start();au.next=AC.currentTime+.1;au.step=0;SON.listo=true}
+// dispara un sonido preparado: volumen, tono, costado, eco
+function suena(k,vol=1,tono_=1,pan=0,ecoN=.35){if(!AC||!SON.listo)return;const L=SON.b[k];if(!L)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=L[Math.random()*L.length|0];s.playbackRate.value=tono_*rz(.95,1.06);g.gain.value=vol;s.connect(g);let o=g;if(pan&&AC.createStereoPanner){o=AC.createStereoPanner();o.pan.value=clamp(pan,-1,1);g.connect(o)}o.connect(au.dir);if(ecoN){const e=AC.createGain();e.gain.value=ecoN;o.connect(e);e.connect(au.ec)}s.start()}
+const lado=(x,z)=>{const dx=x-pl.x,dz=z-pl.z,d=Math.hypot(dx,dz)||1;return clamp(-(dx*Math.cos(pl.h)-dz*Math.sin(pl.h))/d,-1,1)*Math.min(1,d/4)};
+function nota(t,dur,type,fr,vol,to,dst){if(!AC)return;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);g.connect(dst||au.m);if(type=='n'){const s=AC.createBufferSource(),b=AC.createBiquadFilter();s.buffer=au.nb;b.type='highpass';b.frequency.value=fr;s.connect(b);b.connect(g);s.start(t,Math.random()*.5);s.stop(t+dur)}else{const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(fr,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);o.connect(g);o.start(t);o.stop(t+dur)}}
+// avisos del juego: dos armónicos y un golpecito, en vez del pitido
+const tono=(f,d)=>{if(!AC)return;const t=AC.currentTime;nota(t,d+.06,'triangle',f,.16);nota(t,d*.6+.03,'sine',f*2,.07);nota(t,.02,'n',3000,.05)};
+// cambio de marcha: golpe de caja y contraexplosión
+const soplo=(k=0)=>{suena('cambio',.42);if(pl.rev>.7)suena('explo',.22+.13*k,rz(.9,1.15),0,.6)};
+let golT=-9;const golpe=(h,q,pan=0)=>{impacto(h);if(h>6&&mode=='race'&&reloj-golT>.6){golT=reloj;pl.gol=(pl.gol||0)+1}if(!AC)return;const v=clamp(h/22,.12,1);if(h<4)suena('leve',v*1.1,rz(.9,1.2),pan);else if(q=='arbol')suena('arbol',.35+v*.7,1,pan,.5);else if(q=='auto')suena('auto',.3+v*.75,lerp(1.12,.86,v),pan,.5);else if(h<10)suena('medio',.35+v*.6,1,pan,.45);else{suena('fuerte',.55+v*.5,lerp(1.08,.86,v),pan,.7);if(h>18)suena('vid',.4,1,pan)}
+ // el golpe tapa la música un instante
+ if(h>8){const t=AC.currentTime,g=au.pat.gain;g.cancelScheduledValues(t);g.setTargetAtTime(clamp(1-h*.03,.25,.8),t,.01);g.setTargetAtTime(1,t+.16,.35)}};
+function vozJugador(){const t=tipoMotor(save.k);if(au.vz&&au.vz.t==t)return au.vz;if(au.vz)au.vz.fin();return au.vz=voz(t,0,au.mot)}
+function sonar(){if(!AC||!SON.listo)return;const t=AC.currentTime,on=(mode=='race'||mode=='free'||mode=='count')&&!pausa,v=Math.abs(pl.v||0),L=au.L,V=vozJugador(),drag=ev.t=='picada',S=(g,x,k=.05)=>g.setTargetAtTime(on?x:0,t,k),gas=mode=='count'?(inp.g||0):(touch&&!inp.b&&!drag?1:inp.g||0),tu=pl.car.tu||{};
+ // vueltas: en la largada el motor sube y baja con el pie
+ if(mode=='count'&&!drag)SON.rv=lerp(SON.rv||.06,gas?.93+.05*Math.sin(t*34):.06,gas?.14:.06);const rev=mode=='count'?(drag?pl.rpm:SON.rv):pl.rev;let car=clamp(gas*(pl.corteM>0||pl.corte>0?.05:1)+(pl.nitOn?.3:0),0,1);SON.ca=lerp(SON.ca||0,car,.35);
+ // corte: al tope de vueltas el encendido salta
+ const tope=rev>.985&&gas&&(drag||pl.mar==6||mode=='count')&&Math.sin(t*TAU*13)>0?.25:1;girar(V,rev,SON.ca,t);V.g.gain.setTargetAtTime(1,t,.05);S(au.mot.gain,(.5+.34*SON.ca+.12*rev)*tope*(tu.es?1+.09*tu.es:1),.022);au.lp.frequency.setTargetAtTime((modoCam==2?2600:9500)+rev*2500,t,.08);
+ // levantar el pie arriba de vueltas: petardea
+ if(on&&SON.ga&&!gas&&rev>.62)SON.pe=.5+.2*(tu.es||0);SON.ga=gas;if((SON.pe=(SON.pe||0)-.016)>0&&Math.random()<.1&&on){suena('explo',rz(.08,.26),rz(.9,1.4),0,.5);if(Math.random()<.5)pl.fuego=.07}
+ // gomas
+ const sl=pl.aire?0:Math.abs(pl.sl||0),pat=pl.pat&&v<12?1:0,fr=inp.b&&v>12&&!pl.aire?1:0,seco=clima==1?.35:1,q=clamp((sl-2.6)/7,0,1)*clamp(v/10,0,1);S(L.ch.g,(q*.34+pat*.2)*seco,.06);S(L.ch2.g,(clamp((sl-6)/8,0,1)*.26+pat*.16)*seco,.07);L.ch.r.setTargetAtTime(.84+q*.14+v*.0022,t,.1);L.ch2.r.setTargetAtTime(.7+q*.1+v*.002,t,.1);S(L.ra.g,clamp(q*.3+fr*.16*clamp(v/30,.3,1)+pat*.2,0,.42),.05);L.ra.r.setTargetAtTime(.75+v*.008,t,.1);
+ S(L.vi.g,clamp((v-12)/62,0,1)**1.5*.62,.12);L.vi.r.setTargetAtTime(.7+v*.011,t,.2);const as=(pl.agr??1)<.95;S(L.ru.g,pl.aire?0:clamp(v/40,0,1)*(as?.62:.26),.07);L.ru.r.setTargetAtTime(.55+v*.016,t,.12);S(L.ni.g,pl.nitOn?.42:0,.05);L.ni.r.setTargetAtTime(.9+rev*.35,t,.1);S(L.pu.g,SEN.pu>0?.3:0,.03);
+ // roce contra una pared o contra otro auto
+ pl.roT=Math.max(0,(pl.roT||0)-.016);S(L.pa.g,pl.roT>0?clamp(v/26,.1,1)*.5:0,.03);L.pa.r.setTargetAtTime(.62+v*.012,t,.06);
+ L.ag.g.setTargetAtTime(clima==1&&mode!='menu'&&!pausa?.2:0,t,.3);L.ci.g.setTargetAtTime(on?.11:0,t,.5);au.e2g.gain.setTargetAtTime(pl.tun?1.6:0,t,.1);au.ec.gain.setTargetAtTime(pl.tun?.5:.24,t,.1);
+ // turbo
+ const mo=tu.mo||0;S(au.tu.gain,mo>1?Math.max(0,SEN.car*rev-.35)*.045*(mo-.6):0,.07);au.tuo.frequency.setTargetAtTime(2600+rev*5200*SEN.car,t,.1);
+ rivalesSuenan(t,on);
+ if(RADIO.lp){const z=pausa||mode=='end';RADIO.lp.frequency.setTargetAtTime(z?650:19000,t,.12);RADIO.ga.gain.setTargetAtTime(mode=='menu'?.5:z?.42:.6,t,.15)}}
+// los dos autos más cercanos también rugen, cada uno de su lado y con el tono corrido al pasar
+function rivalesSuenan(t,on){const L=on?[...ai.filter(a=>!a.fuera),...tran.filter(o=>o.x<9e4)].map(a=>[Math.hypot(a.x-pl.x,a.z-pl.z),a]).filter(q=>q[0]<62).sort((a,b)=>a[0]-b[0]):[];while(SON.riv.length<2){const p=AC.createStereoPanner?AC.createStereoPanner():AC.createGain(),g=AC.createGain();g.gain.value=0;p.connect(g);g.connect(au.dir);const e=AC.createGain();e.gain.value=.5;g.connect(e);e.connect(au.ec);SON.riv.push({p,g,v:null})}
+ SON.riv.forEach((R,i)=>{const q=L[i];if(!q){R.g.gain.setTargetAtTime(0,t,.12);return}const a=q[1],riv=a.car&&a.car.C?a.car:null,ti=riv?tipoMotor(CARS.findIndex(c=>c.n==a.car.C.n)):a.m.tipo=='bondi'?'pesado':'chico';if(!R.v||R.v.t!=ti){if(R.v)R.v.fin();R.v=voz(ti,0,R.p);R.v.g.gain.value=1}const ux=(a.x-pl.x)/(q[0]||1),uz=(a.z-pl.z)/(q[0]||1),vx=riv?a.vx||0:Math.sin(a.h)*a.v,vz=riv?a.vz||0:Math.cos(a.h)*a.v,vr=(vx-pl.vx)*ux+(vz-pl.vz)*uz,av=Math.abs(a.v||0),rv=riv?.3+.62*((av/11)%1)*clamp(av/12,0,1):.12+.3*((av/7)%1);R.r=lerp(R.r??rv,rv,.12);girar(R.v,R.r,a.ax>-1?.85:.15,t,clamp(330/(330+vr*1.7),.72,1.4));if(R.p.pan)R.p.pan.setTargetAtTime(lado(a.x,a.z)*.8,t,.06);R.g.gain.setTargetAtTime((riv?.5:.26)*Math.pow(1-q[0]/64,2.1),t,.06)})}

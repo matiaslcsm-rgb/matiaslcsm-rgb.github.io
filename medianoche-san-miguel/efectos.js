@@ -8,7 +8,7 @@ const fxLuz=fxMat('uniform sampler2D t;uniform vec2 d;void main(){vec3 c=vec3(0.
  fxFin=fxMat(`uniform sampler2D t,l;uniform float mo,ni,as,ti;void main(){vec2 c=v-vec2(.5,.46);float r=length(c*vec2(as,1.));float k=mo*smoothstep(.2,.85,r);vec3 s=vec3(0.);
  if(k>.002){for(int i=0;i<8;i++){s+=texture2D(t,v-c*k*(float(i)/8.)).rgb;}s/=8.;}else s=texture2D(t,v).rgb;
  s*=mix(vec3(1.),vec3(.93,1.02,1.16),ni*smoothstep(.15,.8,r));
- if(ni>.02){vec2 q=c*ni*.02*smoothstep(.12,.8,r);s.r+=texture2D(t,v-q).r-texture2D(t,v).r;s.b+=texture2D(t,v+q).b-texture2D(t,v).b;}
+ if(ni>.02){vec2 q=c*ni*.01*smoothstep(.12,.8,r);s.r+=texture2D(t,v-q).r-texture2D(t,v).r;s.b+=texture2D(t,v+q).b-texture2D(t,v).b;}
  s+=texture2D(l,v).rgb*(.42+ni*.15);
  float y=dot(s,vec3(.3,.59,.11));s=mix(vec3(y),s,1.14);
  s*=mix(vec3(.86,1.02,1.06),vec3(1.07,1.01,.9),smoothstep(.08,.6,y));
@@ -21,4 +21,4 @@ function fxTam(){const v=ren.getDrawingBufferSize(new T.Vector2),w=v.x|0,h=v.y|0
 const fxCero=new T.Vector2;function componer(mov,nit,dt){if(!FX.on)return;fxTam();FX.mov=lerp(FX.mov,mov,1-Math.exp(-dt*6));FX.nit=lerp(FX.nit,nit,1-Math.exp(-dt*7));ren.copyFramebufferToTexture(fxCero,FX.tx);const a=FX.a,b=FX.b;
  fxLuz.uniforms.t.value=FX.tx;fxLuz.uniforms.d.value.set(1/a.width/4,1/a.height/4);fxPasa(fxLuz,a);
  for(let i=1;i<3;i++){fxDes.uniforms.t.value=a.texture;fxDes.uniforms.d.value.set(i/a.width,0);fxPasa(fxDes,b);fxDes.uniforms.t.value=b.texture;fxDes.uniforms.d.value.set(0,i/a.height);fxPasa(fxDes,a)}
- const u=fxFin.uniforms;u.t.value=FX.tx;u.l.value=a.texture;u.mo.value=FX.mov;u.ni.value=FX.nit;u.as.value=FX.w/FX.h;u.ti.value=(u.ti.value+.37)%7;fxPasa(fxFin,null)}
+ const u=fxFin.uniforms;u.t.value=FX.tx;u.l.value=a.texture;u.mo.value=FX.mov+(FX.go||0)*.12;u.ni.value=FX.nit+(FX.go||0)*.8;u.as.value=FX.w/FX.h;u.ti.value=(u.ti.value+.37)%7;fxPasa(fxFin,null)}

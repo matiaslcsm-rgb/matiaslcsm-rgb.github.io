@@ -52,7 +52,7 @@ function cosas(dt){cT-=dt;if(cT<=0){cT=.3;cAct.length=0;const X=Math.floor(pl.x/
   for(const a of autos){const s=Math.sin(a.h),k=Math.cos(a.h),L=2.15,A=.92,v=Math.hypot(a.vx,a.vz)||Math.abs(a.v);if(a!=pl&&Math.hypot(a.x-pl.x,a.z-pl.z)>120||v<.5)continue;
     for(const c of cAct){const dx=c.x-a.x,dz=c.z-a.z;if(dx*dx+dz*dz>8)continue;const lz=dx*s+dz*k,lx=dx*k-dz*s,q=COSA[c.t];if(Math.abs(lz)>L+q.r||Math.abs(lx)>A+q.r||Math.abs(c.y-q.h/2-a.y)>1.1||c.inm>reloj)continue;
       const VX=a==pl?a.vx:s*a.v,VZ=a==pl?a.vz:k*a.v,o=(Math.sign(lx)||1)*rr0(.05,.28)*v+lx*2;c.v={x:VX*rr0(.85,1.2)+k*o,y:1.2+v*rr0(.07,.17),z:VZ*rr0(.85,1.2)-s*o,a:rr0(-9,9),b:rr0(-6,6),c:rr0(-9,9)};c.inm=reloj+.25;c.q=0;cMov.add(c);
-      if(a==pl){const f=1-q.m*.045;pl.vx*=f;pl.vz*=f;shake=Math.min(1,shake+.06+q.m*.12);if(AC){const t=AC.currentTime;c.t=='tacho'?(nota(t,.2,'triangle',120,.4,50),nota(t+.02,.12,'n',500,.14)):c.t=='cono'?nota(t,.09,'triangle',210,.3,90):(nota(t,.07,'n',1400,.16),nota(t+.04,.1,'triangle',300,.2,120))}if(mode=='race'||mode=='free')pl.nit=Math.min(1,pl.nit+.008)}}}
+      if(a==pl){const f=1-q.m*.045;pl.vx*=f;pl.vz*=f;shake=Math.min(1,shake+.06+q.m*.12);c.t=='tacho'?suena('medio',.4,1.35):suena('plas',c.t=='cono'?.5:.7,c.t=='cono'?1.1:.8);if(mode=='race'||mode=='free')pl.nit=Math.min(1,pl.nit+.008)}}}
   for(const c of cMov){const v=c.v,q=COSA[c.t],piso=altura(c.x,c.z);c.x+=v.x*dt;c.z+=v.z*dt;c.y+=v.y*dt;v.y-=16*dt;c.rx+=v.a*dt;c.a+=v.b*dt;c.rz+=v.c*dt;const b=piso+q.r*.8;
     if(c.y<b){c.y=b;const f=Math.exp(-dt*4);if(v.y<-1.2){v.y*=-.36;v.a*=.6;v.c*=.6}else{v.y=0;c.q+=dt}v.x*=f;v.z*=f;v.a*=f;v.c*=f;v.b*=f;
       // al frenarse queda acostado
@@ -67,7 +67,7 @@ const agarreVia=w=>w?w.adoq?clima==1?.74:.86:w.horm?.97:1:1;
 function piso(c,dt){const n=cerca(c.x,c.z,c.tun?abajo:soloVias),w=n.s&&n.s.w,v=Math.abs(c.v),ver=n.d>.1&&!c.tun;c.adoq=!!(w&&w.adoq);c.pasto=n.d>2&&!c.tun&&!!enLibre(c.x,c.z);c.agr=c.pasto?.8:ver?.92:agarreVia(w);if(c.aire)return;
   // el adoquín hace temblar el auto; los rieles pegan un salto seco
   if(c.adoq&&v>4)c.vhu=(c.vhu||0)+Math.sin(reloj*61)*Math.min(1,v/16)*.1;
-  let r=0;if(v>6)for(const p of PASO){const dx=c.x-p.x,dz=c.z-p.z;if(dx*dx+dz*dz<90&&Math.abs(dx*p.dx+dz*p.dz)<1.6)r=1}if(r&&!c.riel){c.vhu=(c.vhu||0)-.55*Math.min(1,v/20);shake=Math.min(1,shake+.1);if(AC){nota(AC.currentTime,.07,'triangle',95,.3,50);nota(AC.currentTime+2.6/v,.07,'triangle',95,.3,50)}}c.riel=r}
+  let r=0;if(v>6)for(const p of PASO){const dx=c.x-p.x,dz=c.z-p.z;if(dx*dx+dz*dz<90&&Math.abs(dx*p.dx+dz*p.dz)<1.6)r=1}if(r&&!c.riel){c.vhu=(c.vhu||0)-.55*Math.min(1,v/20);shake=Math.min(1,shake+.1);suena('leve',.4,.6);setTimeout(()=>suena('leve',.34,.62),2600/v);}c.riel=r}
 
 /* ---------- ABOLLADURAS ----------
    Hunde los vértices de la chapa cerca del golpe. Dura hasta la próxima carrera. */
