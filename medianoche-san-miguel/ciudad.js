@@ -19,13 +19,20 @@ MAPA.ways.forEach((w,i)=>{const t=MAPA.types[w[1]],a=w[2],b=w[3],p=[N[a],...dec(
    y le agrega una esquina, así las pistas, los rivales y las vallas los toman como una calle más. */
 const PASAJES=[
  {n:'Feria Persa',hw:4.3,p:[[-711.5,700.5],[-704.3,707.4],[-690,719.6],[-684.6,723.4],[-679,724.6],[-673.6,722.9],[-669,718.6],[-657.3,702.3],[-651.5,695.6]]},
- {n:'Vías del San Martín',hw:4.9,via:1,p:[[150,320.5],[268.5,414],[356.5,493.5],[370.5,506.5],[527.5,647.5],[553.5,672.5],[699,831],[772.5,911.5],[867.5,1017.5],[955,1115],[1045.5,1212.5],[1133,1309.5],[1171.5,1347.5]],c:[2,5]}];
+ {n:'Vías del San Martín',hw:4.9,via:1,p:[[150,320.5],[268.5,414],[356.5,493.5],[370.5,506.5],[527.5,647.5],[553.5,672.5],[699,831],[772.5,911.5],[867.5,1017.5],[955,1115],[1045.5,1212.5],[1133,1309.5],[1171.5,1347.5]],c:[2,5]},
+ {n:'Terrazas de Mayo',hw:4.6,p:[[989,-1242],[989,-1257],[989,-1312],[986,-1322],[978.5,-1328],[970,-1327],[963.5,-1320.5],[961,-1311],[958.5,-1280],[956,-1271],[950.5,-1264.8],[943,-1262.6],[936,-1262.3],[916,-1261.2],[896,-1260],[870,-1258.6],[846,-1257],[829,-1256]]},
+ {n:'Playa del shopping',hw:4.6,p:[[897.0,-1276.0],[892.0,-1277.3],[888.3,-1281.0],[887.0,-1286.0],[888.3,-1291.0],[892.0,-1294.7],[897.0,-1296.0],[927.0,-1296.0],[932.0,-1294.7],[935.7,-1291.0],[937.0,-1286.0],[935.7,-1281.0],[932.0,-1277.3],[927.0,-1276.0],[897.0,-1276.0]],c:[3,7,10],nudo:1},
+ {n:'Playa del shopping',hw:4.2,p:[[887,-1286],[876,-1279],[868,-1266],[864,-1246]],nudo:1},
+ {n:'Hospital Larcade',hw:4,p:[[-840.1,-808.0],[-846.2,-801.4],[-848.2,-798.3],[-848.7,-794.8],[-847.2,-791.4],[-831.0,-776.5],[-811.9,-758.9],[-801.6,-749.4]]}];
+/* Rampas altas: suben, siguen planas y se cortan de golpe. t va a lo largo desde (x,z). */
+const RAMPAS=[{x:937,z:-1262.35,dx:-.9985,dz:.0561,w:7.4,l:17,m:34,b:5,h:3.7,lab:.75}];
+const rampa=(x,z)=>{for(const r of RAMPAS){const a=x-r.x,b=z-r.z,t=a*r.dx+b*r.dz;if(t<0||t>r.m||Math.abs(-a*r.dz+b*r.dx)>r.w)continue;return r.h*smo(0,1,t/r.l)+(t>r.m-r.b?r.lab*((t-r.m+r.b)/r.b)**1.6:0)}return 0};
 const enBoca=(x,z)=>PASAJES.some(q=>[q.p[0],q.p[1],q.p[q.p.length-1],q.p[q.p.length-2]].some((e,i)=>(i%2==0||!q.via)&&Math.hypot(e[0]-x,e[1]-z)<q.hw+(q.via?3:3.6)));// la boca queda despejada: ni postes, ni faroles, ni árboles
 const largoDe=p=>{let l=0;for(let k=1;k<p.length;k++)l+=Math.hypot(p[k].x-p[k-1].x,p[k].z-p[k-1].z);return l};
-function partirCalle(x,z){let b=null,bd=1e9,bk=0,bt=0;for(const w of W){if(w.paseo)continue;for(let k=1;k<w.p.length;k++){const p=w.p[k-1],q=w.p[k],dx=q.x-p.x,dz=q.z-p.z,l=dx*dx+dz*dz||1,t=clamp(((x-p.x)*dx+(z-p.z)*dz)/l,0,1),d=Math.hypot(x-p.x-dx*t,z-p.z-dz*t);if(d<bd){bd=d;b=w;bk=k;bt=t}}}
+function partirCalle(x,z,nu){{const i=N.findIndex(n=>Math.hypot(n.x-x,n.z-z)<1.5);if(i>=0)return i}if(nu&&!W.some(w=>!w.paseo&&w.p.some((p,k)=>k&&(()=>{const o=w.p[k-1],dx=p.x-o.x,dz=p.z-o.z,l=dx*dx+dz*dz||1,t=clamp(((x-o.x)*dx+(z-o.z)*dz)/l,0,1);return Math.hypot(x-o.x-dx*t,z-o.z-dz*t)<9})()))){N.push({x,z,w:[]});return N.length-1}let b=null,bd=1e9,bk=0,bt=0;for(const w of W){if(w.paseo)continue;for(let k=1;k<w.p.length;k++){const p=w.p[k-1],q=w.p[k],dx=q.x-p.x,dz=q.z-p.z,l=dx*dx+dz*dz||1,t=clamp(((x-p.x)*dx+(z-p.z)*dz)/l,0,1),d=Math.hypot(x-p.x-dx*t,z-p.z-dz*t);if(d<bd){bd=d;b=w;bk=k;bt=t}}}
   const P=b.p[bk-1],Q=b.p[bk],m={x:lerp(P.x,Q.x,bt),z:lerp(P.z,Q.z,bt)};for(const i of[b.a,b.b])if(Math.hypot(N[i].x-m.x,N[i].z-m.z)<9)return i;
   const j=N.length,o={...b,i:W.length,a:j,p:[{...m},...b.p.slice(bk)]};N.push({...m,w:[]});N[b.b].w[N[b.b].w.indexOf(b)]=o;b.p=[...b.p.slice(0,bk),{...m}];b.b=j;b.len=largoDe(b.p);o.len=largoDe(o.p);W.push(o);N[j].w.push(b,o);return j}
-PASAJES.forEach(q=>{const V=q.p.map(([x,z])=>({x,z})),C=[0,...(q.c||[]),V.length-1],E=C.map(i=>partirCalle(V[i].x,V[i].z));for(let k=1;k<C.length;k++){const p=V.slice(C[k-1],C[k]+1);p[0]={x:N[E[k-1]].x,z:N[E[k-1]].z};p[p.length-1]={x:N[E[k]].x,z:N[E[k]].z};const o={i:W.length,name:q.n,s:q.n,t:'living_street',hw:q.hw,a:E[k-1],b:E[k],p,av:false,on:true,paseo:true,adn:1,via:q.via,adoq:!!q.via,len:largoDe(p),mano:0};W.push(o);N[o.a].w.push(o);N[o.b].w.push(o)}});
+PASAJES.forEach(q=>{const V=q.p.map(([x,z])=>({x,z})),C=[0,...(q.c||[]),V.length-1],E=C.map(i=>partirCalle(V[i].x,V[i].z,q.nudo));for(let k=1;k<C.length;k++){const p=V.slice(C[k-1],C[k]+1);p[0]={x:N[E[k-1]].x,z:N[E[k-1]].z};p[p.length-1]={x:N[E[k]].x,z:N[E[k]].z};const o={i:W.length,name:q.n,s:q.n,t:'living_street',hw:q.hw,a:E[k-1],b:E[k],p,av:false,on:true,paseo:true,adn:1,via:q.via,adoq:!!q.via,len:largoDe(p),mano:0};W.push(o);N[o.a].w.push(o);N[o.b].w.push(o)}});
 W.forEach(o=>{for(let k=1;k<o.p.length;k++){const p=o.p[k-1],q=o.p[k],l=Math.hypot(q.x-p.x,q.z-p.z)||.01;SEG.push({w:o,x:p.x,z:p.z,dx:(q.x-p.x)/l,dz:(q.z-p.z)/l,l,r:o.hw,on:true})}});
 N.forEach(n=>{n.r=Math.max(4,...n.w.map(w=>w.hw));n.av=n.w.filter(w=>w.av).length;if(n.w.length>1)SEG.push({n,x:n.x,z:n.z,dx:1,dz:0,l:0,r:(n.r+1.7)*1.55-1.7,on:true})});
 SEG.forEach(s=>{const e=24,x0=Math.min(s.x,s.x+s.dx*s.l)-e,x1=Math.max(s.x,s.x+s.dx*s.l)+e,z0=Math.min(s.z,s.z+s.dz*s.l)-e,z1=Math.max(s.z,s.z+s.dz*s.l)+e;for(let x=Math.floor(x0/GS);x<=Math.floor(x1/GS);x++)for(let z=Math.floor(z0/GS);z<=Math.floor(z1/GS);z++){const k=x*4096+z;let c=grid.get(k);c||grid.set(k,c=[]);c.push(s)}});
@@ -66,7 +73,7 @@ const enTun=(x,z)=>{if(!TUN)return null;let u=0,b=null,bd=1e9;for(let k=1;k<TUN.
    RMP guarda el lugar; u va a lo largo de la calle y v a lo ancho. */
 const RMP={on:false};
 const alzada=(x,z)=>{if(!RMP.on||Math.abs(x-RMP.x)>32||Math.abs(z-RMP.z)>32)return 0;const a=x-RMP.x,b=z-RMP.z,u=Math.abs(a*RMP.dx+b*RMP.dz-RMP.uc),v=-a*RMP.dz+b*RMP.dx;if(v<RMP.v0||v>RMP.v1||u>RMP.md+RMP.l)return 0;return u<=RMP.md?RMP.h:RMP.h*Math.pow(1-(u-RMP.md)/RMP.l,1.18)};
-const suelo=(x,z,t)=>{if(t){const u=enTun(x,z);if(u!=null){const h=hondo(u);if(h>0)return terreno(x,z)-h}}return altura(x,z)+alzada(x,z)};
+const suelo=(x,z,t)=>{if(t){const u=enTun(x,z);if(u!=null){const h=hondo(u);if(h>0)return terreno(x,z)-h}}return altura(x,z)+alzada(x,z)+rampa(x,z)};
 // por cuál de los dos niveles va algo que se mueve: sólo se elige en las bocas, donde están a la par
 const nivel=(o,x,z)=>{if(!TUN||Math.abs(x+460)>190||Math.abs(z+110)>190){o.tun=false;return}const u=enTun(x,z);if(u==null){o.tun=false;return}if(hondo(u)<.45){const c=cerca(x,z,soloVias);o.tun=!!c.s&&c.s.w===TUN}};
 const arriba=s=>s.on&&s.w!==TUN,abajo=s=>s.on&&(s.w===TUN||!!s.n);

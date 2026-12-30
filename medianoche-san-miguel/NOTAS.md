@@ -97,3 +97,11 @@
 - **Pasajes** (`PASAJES` en `ciudad.js`): calles que van por adentro de un edificio o por las vías. Parten la calle que tocan y agregan la esquina. Una pista los usa si lleva `ade` o `tren`
 - **Feria persa por adentro** y **Por las vías** (`trenes.js`: tren de frente, bocina, campana del paso a nivel)
 - Las pistas de los lugares se abren con las zonas (`lugOk`)
+
+## Versión 1.7
+- **Shopping por adentro** (`techado` y el bloque del shopping en `sitios.js`): entrada por Av. Lemos, galería con locales inventados, salida a la playa, rampa al primer piso y salto hacia Illia
+- **Rampas altas** (`RAMPAS`, `rampa` en `ciudad.js`): suben, siguen planas y se cortan. `caida` maneja el golpe de la suspensión y no cuenta como choque
+- **Derrape en la playa:** óvalo en el estacionamiento de Terrazas de Mayo
+- **Hospital por adentro:** entrada por la guardia sobre Perón y salida a Irigoin
+- **Público** (`publico.js`): gente, vallas, banderas, reflectores y autos con neón en duelos, picadas y derrapes (`fiesta`). El resto sigue con la ciudad de un día normal
+- `solo:1` en una pista la deja en un solo sentido; con `ade:1` no lleva tránsito

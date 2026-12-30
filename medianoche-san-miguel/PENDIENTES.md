@@ -4,11 +4,11 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 
 ## Pistas y lugares
 - [x] **Feria persa:** poder pasar por adentro, como atajo o como parte de la pista, con puestos de feria a los lados
-- [ ] **Shopping:** entrar por un lado, cruzarlo por adentro, pasar al estacionamiento, subir un piso y saltar de vuelta a la calle
-- [ ] **Shopping:** pista de derrape en el estacionamiento
-- [ ] **Hospital Larcade:** armar un recorrido del mismo estilo
+- [x] **Shopping:** entrar por un lado, cruzarlo por adentro, pasar al estacionamiento, subir un piso y saltar de vuelta a la calle
+- [x] **Shopping:** pista de derrape en el estacionamiento
+- [x] **Hospital Larcade:** armar un recorrido del mismo estilo
 - [x] **Vías:** correr por las vías y esquivar un tren que viene de frente, con el ruido del paso a nivel
-- [ ] **Dos ambientes:** pistas preparadas para la carrera, con gente alentando, y circuitos con la ciudad de un día normal donde hay que esquivar tránsito (esto último ya está y se queda)
+- [x] **Dos ambientes:** pistas preparadas para la carrera, con gente alentando, y circuitos con la ciudad de un día normal donde hay que esquivar tránsito (esto último ya está y se queda)
 
 ## Modelos
 - [ ] **Autos:** seguir modelando (hecho en la 1.5: llantas, discos, pinzas, zócalos y pasarruedas). Era: frenos que no sean bloques, sin puntas ni cortes bruscos en la carrocería
