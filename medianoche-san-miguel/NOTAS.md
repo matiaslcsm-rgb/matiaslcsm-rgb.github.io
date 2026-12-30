@@ -66,3 +66,4 @@
 - Según fotos: Sarmiento de hormigón, con más árboles del lado sudoeste y pocos pasando Italia; D'Elía de asfalto, con túnel de árboles y autos de los dos lados; Charlone adoquinada en el cruce con Sarmiento; más autos estacionados y postes de cemento claro en los barrios. El largo del adoquinado de Charlone es estimado
 - `charco`: la luz de los faroles aclara sin quemar aunque se junten varias en una esquina
 - Trabado contra algo con el pie a fondo: a los 3,4 segundos vuelve solo a la calle (`destrabar`)
+- 1.3: los cables de la calle tienen cuerpo (antes eran líneas de un píxel que no se veían) y los ligustros quedan sólo lejos del centro
