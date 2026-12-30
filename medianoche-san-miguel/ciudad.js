@@ -1,4 +1,4 @@
-/* Medianoche San Miguel · la ciudad: calles, edificios, luces y consultas de espacio.
+/* SMU (San Miguel Underground) · la ciudad: calles, edificios, luces y consultas de espacio.
    Los datos vienen de mapa.js (MAPA) y lugares.js (LUGARES). x = este, z = sur, en metros; (0,0) = centro de la plaza. */
 const $=i=>document.getElementById(i),T=window.THREE,TAU=Math.PI*2;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,angd=a=>Math.atan2(Math.sin(a),Math.cos(a));

@@ -1,4 +1,4 @@
-/* Medianoche San Miguel · pista: guías en las curvas, cortes de calle, cosas que vuelan, agarre del piso y abolladuras. */
+/* SMU (San Miguel Underground) · pista: guías en las curvas, cortes de calle, cosas que vuelan, agarre del piso y abolladuras. */
 
 /* ---------- GUÍAS EN LAS CURVAS ----------
    Del lado de afuera de cada esquina que se dobla va una defensa curva: acompaña la trayectoria en vez de ser una pared de frente. */

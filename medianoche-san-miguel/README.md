@@ -1,4 +1,4 @@
-# Medianoche San Miguel
+# SMU · San Miguel Underground
 
 Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre en el navegador, en celular y en computadora.
 

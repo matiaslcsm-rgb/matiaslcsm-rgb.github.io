@@ -1,4 +1,4 @@
-/* Medianoche San Miguel · carreras: eventos, manejo, rivales, tránsito, pantallas y sonido. */
+/* SMU (San Miguel Underground) · carreras: eventos, manejo, rivales, tránsito, pantallas y sonido. */
 
 /* ---------- EVENTOS ----------
    Los recorridos se escriben como esquinas (calle × calle) y se arman solos sobre el mapa. */

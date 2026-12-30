@@ -1,4 +1,4 @@
-/* Medianoche San Miguel · radio: pistas CC0 (dominio público) de OpenGameArt. Se cargan de a una. */
+/* SMU (San Miguel Underground) · radio: pistas CC0 (dominio público) de OpenGameArt. Se cargan de a una. */
 const GEN=['Mezcla','Dubstep','Electro','Rock'];
 const PISTAS=[
  {f:'dub1',g:1,t:'Eastern Arctic Dubstep',a:'VishwaJai',u:'eastern-arctic-dubstep'},

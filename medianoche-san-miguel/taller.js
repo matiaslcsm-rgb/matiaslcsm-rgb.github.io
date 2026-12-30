@@ -1,4 +1,4 @@
-/* Medianoche San Miguel · el taller: donde se elige y se arma el auto. Escena aparte de la ciudad. */
+/* SMU (San Miguel Underground) · el taller: donde se elige y se arma el auto. Escena aparte de la ciudad. */
 const TAL=new T.Scene();TAL.background=new T.Color(0x07090a);TAL.fog=new T.Fog(0x07090a,9,24);
 const talGira=new T.Group,talEsp=new T.Group;TAL.add(talGira,talEsp);talEsp.scale.y=-1;
 {const L=(c,e)=>new T.MeshLambertMaterial({color:c,emissive:e||0}),B=(w,h,d,m,x,y,z,g=TAL)=>caja(w,h,d,m,x,y,z,g),S=new T.Group;
@@ -20,7 +20,7 @@ const talGira=new T.Group,talEsp=new T.Group;TAL.add(talGira,talEsp);talEsp.scal
  for(const[x,z,c]of[[-6.8,4.6,0x1f4f86],[-6.8,5.4,0x7a2416]]){const m=new T.Mesh(new T.CylinderGeometry(.3,.3,.92,16),L(c));m.position.set(x,.46,z);S.add(m)}
  for(let j=0;j<3;j++){B(.5,.04,3.4,gr,7.2,1.2+j*.7,4.6,S);for(let i=0;i<7;i++)B(.3,.18+((i*7+j*3)%4)*.07,.32,[rojo,gr,am,neg][(i+j*2)%4],7.2,1.32+j*.7+((i*7+j*3)%4)*.035,3.2+i*.46,S)}for(const z of[2.9,6.3])B(.5,2.7,.06,gr,7.2,1.35,z,S);
  // cartel de neón
- const neon=new T.Mesh(new T.PlaneGeometry(2.6,.9),new T.MeshBasicMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,map:tex(cv(512,176,g=>{g.font='italic 800 96px '+TIP;g.textAlign='center';g.textBaseline='middle';g.shadowColor='#c8f135';g.shadowBlur=26;g.strokeStyle='#e9ffb0';g.lineWidth=4;for(let i=0;i<3;i++)g.strokeText('MEDIANOCHE',256,88)}))}));neon.position.set(4.7,3.72,-6.9);S.add(neon);
+ const neon=new T.Mesh(new T.PlaneGeometry(2.6,.9),new T.MeshBasicMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,map:tex(cv(512,176,g=>{g.font='italic 800 96px '+TIP;g.textAlign='center';g.textBaseline='middle';g.shadowColor='#c8f135';g.shadowBlur=26;g.strokeStyle='#e9ffb0';g.lineWidth=4;for(let i=0;i<3;i++)g.strokeText('SMU',256,88)}))}));neon.position.set(4.7,3.72,-6.9);S.add(neon);
  TAL.add(S);const S2=S.clone();S2.scale.y=-1;S2.position.y=-.0;TAL.add(S2);
  // piso de cemento lustrado: deja ver el reflejo por debajo
  const pt=tex(cv(1024,1024,g=>{g.fillStyle='#1c2022';g.fillRect(0,0,1024,1024);let r=11;const R=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<900;i++){g.fillStyle=R()<.5?'#ffffff08':'#00000018';const a=R()*70;g.beginPath();g.ellipse(R()*1024,R()*1024,a,a*.6,R()*3,0,TAU);g.fill()}g.strokeStyle='#0006';g.lineWidth=2;for(let i=1;i<4;i++){g.strokeRect(-9,i*256,1050,0);g.strokeRect(i*256,-9,0,1050)}g.strokeStyle='#c8f135';g.lineWidth=9;g.globalAlpha=.8;g.strokeRect(352,300,320,424);g.globalAlpha=.5;g.lineWidth=7;for(const[x,y]of[[430,360],[600,640]]){g.strokeStyle='#0a0b0b';g.beginPath();g.arc(x,y,70,.4,2.6);g.stroke()}}));

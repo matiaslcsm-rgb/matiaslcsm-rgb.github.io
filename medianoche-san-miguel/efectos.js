@@ -1,4 +1,4 @@
-/* Medianoche San Miguel · efectos de pantalla: copia el cuadro dibujado, saca el resplandor de las luces
+/* SMU (San Miguel Underground) · efectos de pantalla: copia el cuadro dibujado, saca el resplandor de las luces
    y lo compone con barrido de velocidad, color de noche y viñeta. Se apaga solo si el equipo no da. */
 const FX={on:true,tx:null,a:null,b:null,w:0,h:0,mov:0,nit:0};
 const fxCam=new T.OrthographicCamera(-1,1,1,-1,0,1),fxSc=new T.Scene,fxQ=new T.Mesh(new T.PlaneGeometry(2,2));fxQ.frustumCulled=false;fxSc.add(fxQ);

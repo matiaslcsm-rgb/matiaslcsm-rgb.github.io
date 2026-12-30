@@ -1,4 +1,4 @@
-/* Medianoche San Miguel — los cuatro lugares que todos conocen, modelados mirando fotos:
+/* SMU (San Miguel Underground) — los cuatro lugares que todos conocen, modelados mirando fotos:
    la Feria Persa (el castillo de colores de Balbín), el Hospital Larcade, el shopping Terrazas de Mayo y la estación Lemos. */
 const SITIOS=[];
 {

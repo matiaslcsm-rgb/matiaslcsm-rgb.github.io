@@ -1,4 +1,4 @@
-/* Medianoche San Miguel — progresión (sponsors y tapas de revista) y sensación de manejo
+/* SMU (San Miguel Underground) — progresión (sponsors y tapas de revista) y sensación de manejo
    (tiempo, golpes de cámara, sonidos de contacto con el aire, joystick). */
 
 /* ---------- SPONSORS ---------- */

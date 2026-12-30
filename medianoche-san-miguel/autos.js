@@ -1,4 +1,4 @@
-/* Medianoche San Miguel · autos: carrocerías inventadas, piezas de tuneo y tránsito. */
+/* SMU (San Miguel Underground) · autos: carrocerías inventadas, piezas de tuneo y tránsito. */
 const lam=(c,e=0)=>new T.MeshLambertMaterial({color:c,emissive:e});
 const caja=(w,h,d,m,x,y,z,g)=>{const k=new T.Mesh(new T.BoxGeometry(w,h,d),m);k.position.set(x,y,z);g.add(k);return k};
 // une todas las mallas de un grupo que comparten material: menos llamadas de dibujo

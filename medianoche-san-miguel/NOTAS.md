@@ -37,3 +37,4 @@
 - Reputación por nivel: `pide` en `carrera.js`; cuánto da cada carrera: `resultado`
 - Para sumar un tema: el MP3 en `musica/` y una línea en `PISTAS` de `musica.js`
 - Al publicar cambios, subir el número de `?v=` en `index.html` para que nadie mezcle archivos viejos con nuevos
+- El juego se llamó "Medianoche San Miguel" hasta diciembre de 2026. La carpeta, el link y las claves de guardado (`msm2`) quedaron con el nombre viejo a propósito, para no romper enlaces ni perder progreso

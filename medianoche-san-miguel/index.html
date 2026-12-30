@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Medianoche San Miguel</title>
+<title>SMU · San Miguel Underground</title>
 <meta name="claude:search" content="Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires, con las calles, los edificios y las alturas reales de la ciudad. Tiene modo carrera con 25 eventos: circuito, sprint, picada con cambios, derrape, eliminación y duelos contra jefes. Autos estilo años 90 para tunear, tránsito con colectivos, lluvia, neblina y manejo libre. Arcade street racing game with car tuning.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0b1213">
@@ -28,7 +28,8 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;background:linear-gradient(#07090ae6,#07090a00 19%,#07090a00 42%,#07090aeb 62%)}
 #top,#pan{pointer-events:auto}#top{pointer-events:none}
 #top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 16px 0}
-h1{margin:0;font:italic 800 clamp(34px,8.4vw,66px)/.84 var(--tip);letter-spacing:-.01em;text-shadow:0 2px 0 #000,0 0 26px #000}
+h1 small{display:block;font-size:max(15px,.3em);line-height:1.1;letter-spacing:.02em;color:#c8f135;margin-top:.18em}
+h1{margin:0;font:italic 800 clamp(52px,12vw,96px)/.8 var(--tip);letter-spacing:-.01em;text-shadow:0 2px 0 #000,0 0 26px #000}
 #fic{display:grid;justify-items:end;gap:5px;font:italic 800 19px/1 var(--tip);text-shadow:0 1px 6px #000}
 #cash{font-size:30px;color:var(--acid);white-space:nowrap}
 #rep{display:flex;align-items:center;gap:8px}#rn1{display:grid;place-items:center;width:34px;height:34px;background:var(--sod);color:#1c0f00;font-size:23px;text-shadow:none;clip-path:polygon(22% 0,100% 0,78% 100%,0 100%)}
@@ -63,7 +64,7 @@ h1{margin:0;font:italic 800 clamp(34px,8.4vw,66px)/.84 var(--tip);letter-spacing
 #rad{position:fixed;left:0;bottom:24%;z-index:4;pointer-events:none;padding:8px 26px 9px 16px;background:#0b1213e0;border-left:5px solid var(--acid);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);transform:translateX(-105%);transition:transform .45s cubic-bezier(.2,.8,.3,1);max-width:80vw}#rad.va{transform:none}#rad i{display:block;font:600 14px/1 var(--tip);color:var(--sod)}#rad b{display:block;font:italic 800 23px/1.05 var(--tip)}#rad span{font-size:15px;color:var(--gris)}
 </style>
 <div id="menu">
-  <div id="top"><h1>Medianoche <br>San Miguel</h1><div id="fic"><b id="cash"></b><div id="rep"><span id="rn1"></span><div><span id="rn2"></span><span class="bar"><i id="rn3"></i></span></div></div><span id="rn4"></span></div></div>
+  <div id="top"><h1>SMU <small>San Miguel Underground</small></h1><div id="fic"><b id="cash"></b><div id="rep"><span id="rn1"></span><div><span id="rn2"></span><span class="bar"><i id="rn3"></i></span></div></div><span id="rn4"></span></div></div>
   <div id="pan">
     <div class="opts" id="tabs"></div>
     <div id="pv"><canvas id="mm" width="236" height="236"></canvas><div><p id="tn"></p><p id="tl"></p></div></div>
@@ -125,10 +126,10 @@ h1{margin:0;font:italic 800 clamp(34px,8.4vw,66px)/.84 var(--tip);letter-spacing
 #pa2{width:min(88vw,400px)}
 @media(min-width:900px) and (min-height:521px){#menu{background:linear-gradient(90deg,#0b1213d9 0 30%,#0b121300 62%)}#pan{margin:0;width:500px;padding:0 0 22px 24px}#top{padding:22px 26px 0 24px}#cred{text-align:left}}
 @media(orientation:landscape) and (max-height:520px){
- #menu{background:linear-gradient(90deg,#0b1213e6 0 52%,#0b121300 80%);display:block;overflow:auto}#top{width:min(56vw,480px);padding:8px 14px 6px}h1{font-size:28px}#cash{font-size:24px}#pan{margin:0;width:min(56vw,480px);gap:6px}#mm{width:84px;height:84px}#rl{max-height:96px}
+ #menu{background:linear-gradient(90deg,#0b1213e6 0 52%,#0b121300 80%);display:block;overflow:auto}#top{width:min(56vw,480px);padding:8px 14px 6px}h1{font-size:38px}#cash{font-size:24px}#pan{margin:0;width:min(56vw,480px);gap:6px}#mm{width:84px;height:84px}#rl{max-height:96px}
  .touch #dash{bottom:6px;right:50%;transform:translateX(50%);width:134px;height:134px;opacity:.9}#go{position:sticky;bottom:0}.touch #spd{font-size:34px}.touch #mar{top:-21px;font-size:18px}#rad{bottom:52%}#map{width:112px;height:112px}#msg{top:42%;font-size:70px}#sub{top:35%}#gir{top:34%;left:36%}#rpm{top:44%}#pre{top:34%}.capa h2{font-size:40px}.capa>button{min-height:44px}}
 #sp p{margin:0 0 5px;font-size:15px}#sp{margin-bottom:7px}#sp button small{white-space:normal;line-height:1.15}#df{margin-top:7px}#ftp{width:100%;margin-top:7px;min-height:44px;background:#ffb52e;color:#1c0f00;font:italic 800 18px/1 var(--tip);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}#tapi{height:min(68vh,640px);aspect-ratio:3/4;box-shadow:0 18px 60px #000;transform:rotate(-2deg)}#taps{color:#fff;padding:12px;font-size:18px}
-@media(min-width:900px) and (min-height:521px) and (max-height:760px){h1{font-size:44px}#mm{width:72px;height:72px}#df button{padding-top:3px;padding-bottom:3px;min-height:40px}#ev button{padding-top:3px;padding-bottom:3px;min-height:0}#de{margin:3px 0}#zo button{min-height:36px}#sp{margin-bottom:4px}}
+@media(min-width:900px) and (min-height:521px) and (max-height:760px){h1{font-size:68px}#mm{width:72px;height:72px}#df button{padding-top:3px;padding-bottom:3px;min-height:40px}#ev button{padding-top:3px;padding-bottom:3px;min-height:0}#de{margin:3px 0}#zo button{min-height:36px}#sp{margin-bottom:4px}}
 @media(min-width:900px) and (min-height:521px) and (max-height:685px){#de{display:none}#tapi{height:60vh}}
 </style>
 <div id="hud" hidden>
@@ -154,7 +155,7 @@ h1{margin:0;font:italic 800 clamp(34px,8.4vw,66px)/.84 var(--tip);letter-spacing
 // Carga en orden y con avance visible. Si algo falla, lo dice en pantalla.
 {const L=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','mapa.js','relieve.js','lugares.js','ciudad.js','sitios.js','efectos.js','autos.js','taller.js','musica.js','pista.js','sensaciones.js','carrera.js'],T=['el motor 3D','el mapa','el relieve','la catedral','las calles','la feria y el shopping','los efectos','los autos','el taller','la radio','la pista','los sponsors','las carreras'],b=document.getElementById('go');
 const mal=t=>{b.textContent='No se pudo cargar '+t+'. Recargá la página.'};
-const sig=i=>{if(i==L.length)return;b.textContent='Cargando '+T[i]+'…';const s=document.createElement('script');s.src=L[i]+(i?'?v=12':'');s.onload=()=>setTimeout(()=>sig(i+1),20);s.onerror=()=>mal(T[i]);document.body.append(s)};
+const sig=i=>{if(i==L.length)return;b.textContent='Cargando '+T[i]+'…';const s=document.createElement('script');s.src=L[i]+(i?'?v=13':'');s.onload=()=>setTimeout(()=>sig(i+1),20);s.onerror=()=>mal(T[i]);document.body.append(s)};
 addEventListener('error',e=>{if(b.disabled&&e.message)mal('el juego en este navegador')});sig(0)}
 </script>
 </body>
