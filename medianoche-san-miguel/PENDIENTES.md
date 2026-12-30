@@ -11,8 +11,8 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 - [x] **Dos ambientes:** pistas preparadas para la carrera, con gente alentando, y circuitos con la ciudad de un día normal donde hay que esquivar tránsito (esto último ya está y se queda)
 
 ## Modelos
-- [ ] **Autos:** seguir modelando (hecho en la 1.5: llantas, discos, pinzas, zócalos y pasarruedas). Era: frenos que no sean bloques, sin puntas ni cortes bruscos en la carrocería
-- [ ] **Ciudad:** pasar lo que se ve de cerca a piezas modeladas
+- [ ] **Autos:** seguir modelando (hecho en la 1.5: llantas, discos, pinzas, zócalos y pasarruedas; en la 1.9: espejos, ópticas, butacas, luces de giro, canaletas y escape). Era: frenos que no sean bloques, sin puntas ni cortes bruscos en la carrocería
+- [ ] **Ciudad:** pasar lo que se ve de cerca a piezas modeladas (hecho en la 1.9: plaza Sarmiento). Falta: motos, bolsas de basura y autos estacionados
 - [x] Guardar lo modelado en su propia carpeta (`modelado/`)
 
 ## Progresión (a definir entre los dos)

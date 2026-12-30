@@ -111,3 +111,9 @@
 - **Barrios:** según fotos de Coronel Charlone. Pasto más ancho, vereda de hormigón clara y rejas con ligustro delante de las casas retiradas de la línea. Los comercios no llevan reja (`localEn`)
 - **Árboles** (`cano`): troncos y ramas redondeados, y hojas más amarillas
 - **Ajustes, Pistas:** `save.abr` abre todas las pistas de los lugares en Rápida sin tocar la carrera
+
+## Versión 1.9
+- **Plaza Sarmiento** (`plaza.js`): plantas en los canteros (los lugares salen de `PLZ`, que llena `copasPlaza`), pasto con textura (`PASTO`) y matitas, árboles con rejita y vereda ancha sobre Balbín, refugio de techo a cuatro aguas, casetas y juegos. La forma y los lugares son de OpenStreetMap; el lado de Balbín, de fotos de Mapillary de diciembre de 2021. El interior de la plaza no tiene fotos: bancos, juegos y casetas son inventados
+- El pasto con textura (`cesp`) vale para todos los parques
+- **Rejas:** ya no tapan comercios (`localEn`, `esq`)
+- **Autos** (`carro.js`): espejos con carcasa, brazo y vidrio, lentes abombadas en faros y luces, butacas de cantos redondos (`ALMO`), luz de giro, canaletas, rejilla del parabrisas, silenciador y gancho. Los de la calle llevan una versión más liviana
