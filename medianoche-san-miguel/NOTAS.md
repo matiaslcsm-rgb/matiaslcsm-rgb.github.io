@@ -173,3 +173,8 @@
 - **Intro**: una vuelta de 5,2 km por la plaza, la catedral, Belgrano, Balbín, Lemos, Terrazas, Perón, los pasos a nivel y la estación. `ini` elige la recta de largada e `INTL` los carteles de cada lugar.
 - **Música**: 13 temas más. Los de Kevin MacLeod son CC BY 4.0 y hay que nombrarlo (sale en Más créditos y en el cartel de la radio); el resto, CC0. Emisora nueva: Calle.
 - `cv.py` saca láminas de autos: `cv.py salida.jpg columnas ancho alto "auto,{piezas},ángulo,altura,distancia"`.
+
+## Versión 2.8
+- **Silueta propia por auto** (`LIN` en `modelos.js`): alturas del capó, cintura y cola, dónde nacen y mueren la luneta y el techo, forma de las ventanas, trompa, caída del techo, nervio del costado y guardabarros, en metros, sacadas a ojo de fotos de Wikimedia Commons (sólo como referencia, no hay fotos en el juego). Con eso se arman `S`, `cab`, `wr`, `vw`, `co_` y `dfr`. `MED` sigue dando las medidas generales.
+- `hueco()` hace ventanas de cualquier forma: bordes distintos abajo y arriba (`[abajo, arriba]`) y esquinas a gusto. Las SUV llevan tercera ventana y los de cuatro puertas, parante negro.
+- Ópticas nuevas: `claro` (parábola grande de los noventa largos), `lupa` (fondo oscuro, sin naranja) y `aro` (un faro redondo).
