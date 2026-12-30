@@ -12,7 +12,7 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 
 ## Modelos
 - [ ] **Autos:** seguir modelando (hecho en la 1.5: llantas, discos, pinzas, zócalos y pasarruedas; en la 1.9: espejos, ópticas, butacas, luces de giro, canaletas y escape). Era: frenos que no sean bloques, sin puntas ni cortes bruscos en la carrocería
-- [ ] **Ciudad:** pasar lo que se ve de cerca a piezas modeladas (hecho en la 1.9: plaza Sarmiento; en la 2.0: motos, bolsas, tachos y carteles de vereda). Falta: refugios de colectivo, semáforos y puestos de diarios
+- [x] **Ciudad:** pasar lo que se ve de cerca a piezas modeladas (hecho en la 1.9: plaza Sarmiento; en la 2.0: motos, bolsas, tachos y carteles de vereda). En la 2.5: refugios de colectivo, semáforos y puestos de diarios
 - [x] Guardar lo modelado en su propia carpeta (`modelado/`)
 
 ## Progresión (a definir entre los dos)
@@ -49,3 +49,9 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 - [x] Conducción libre desde el taller para probar
 - [x] Nitro como pieza aparte
 - [x] Que cada auto se sienta distinto
+- [x] Belgrano cuadra por cuadra
+- [ ] Italia y Charlone cuadra por cuadra
+- [x] Rivales con personalidad y presentación de los jefes
+- [x] Fantasma, repetición, desafío del día, tuercas escondidas y dos jugadores
+- [ ] Fotos de adentro de la plaza, el shopping y el hospital
+- [ ] Auto real para Cuadrado '88, Hatch '92, Sedán '95, Pick-up '94, Cupé '98 y Deportivo '99

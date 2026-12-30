@@ -59,7 +59,8 @@ function mando(){let L;try{L=navigator.getGamepads?navigator.getGamepads():[]}ca
   const A=ap(0),B=ap(1),X=ap(2),Y=ap(3),LB=ap(4),RB=ap(5),ST=ap(9),iz=ap(14),de=ap(15),ar=ap(12),ab=ap(13);
   if(!$('tap').hidden){if(A)$('tapc').click();return}
   if(mode=='menu'){audioPad(A||LB||RB);if(typeof TIT!='undefined'&&TIT.on){if(A||B||ST)cerrarPortada();return}if(X&&$('pri').hidden&&save.tab==3&&!(CASA&&grande()))confTecla((cfA()+1)%5);if(CASA&&grande()&&$('pri').hidden){if(iz||de||LB||RB)girarCasa(de||RB?1:-1);else if(A||ar)entrar();else if(B)abrirPortada();else if(ST&&!$('go').disabled)$('go').click();return}if(B&&$('pri').hidden&&grande()){salirCasa();return}if(LB||RB)seccion(RB?1:-1);if(iz||de||ar||ab)mover(de?1:iz?-1:0,ab?1:ar?-1:0);if(A){const b=document.activeElement;if(b&&b!==document.body&&visibles().includes(b)){NAVE.sel=clave(b);b.click()}else foco()}if(ST&&!$('go').disabled&&!$('go').hidden)$('go').click();if(B&&!$('pri').hidden)$('pri2').click();return}
-  if(!$('end').hidden){if(A)$('ga').click();else if(B)$('ag').click();return}
+  if(REP.on){if(B||ST)repCerrar();if(Y)repTecla('KeyC');if(X)repTecla('KeyV');return}if(JEF.on){if(A||B||ST)jefeFin();return}
+  if(!$('end').hidden){if(A)$('ga').click();else if(B)$('ag').click();else if(Y&&!$('are').hidden)repVer();return}
   if(ST){pausar(!pausa);return}if(ev.taller&&mode=='free'&&!pausa){if(LB)perfilPrueba((cfA()+1)%5);if(ap(8)){volverTaller();return}}if(pausa){if(ar||ab)mover(0,ab?1:-1);if(iz||de)mover(de?1:-1,0);if(A){const b=document.activeElement;b&&visibles().includes(b)?b.click():pausar(false)}if(B)pausar(false);return}
   inp.s=x||(v(15)?1:v(14)?-1:0);inp.g=v(7)>.06?v(7):0;inp.b=v(6)>.06?v(6):0;inp.h=v(1)>.5||v(5)>.5?1:0;const n=v(0)>.5||v(2)>.5?1:0;if((n&&!inp.n)||(inp.g&&!PAD.ga))largadaJusta();PAD.ga=inp.g>0;inp.n=n;if(ev.t=='picada'&&(ar||RB||Y))cambio();else if(Y)camSig();if(ar&&ev.t!='picada')reubicar();if(ab&&mode=='free'&&cerc)$('ir').click()}
 const audioPad=p=>{if(p)audio()};

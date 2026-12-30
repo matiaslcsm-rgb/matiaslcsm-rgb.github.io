@@ -41,6 +41,10 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 - **Joystick con vibración** (acelerar RT, frenar LT, nitro A, derrape B o RB, cámara Y, pausa Start)
 - **Lugares de San Miguel:** once pistas abiertas desde el principio, por el medio de la plaza, las vías, Perón y Balbín, el corredor aeróbico, la feria persa, el hospital Larcade, la estación Lemos, Terrazas de Mayo, Gaspar Campos y el cementerio
 - **Variantes y atajos:** caminos marcados en naranja para esquivar el tránsito, y plazas que se cruzan por adentro
+- **Belgrano cuadra por cuadra:** la plaza con los autos a 45 grados, las palmeras y los bares hasta Paunero, y el túnel de plátanos
+- **Rivales con personalidad** y jefes que se presentan antes del duelo
+- **Fantasma** de tu mejor tiempo, **repetición** con cámaras y fotos, **desafío del día** y 20 tuercas escondidas
+- **Dos jugadores** en la misma compu, a pantalla partida
 - **Carrera rápida:** ida o vuelta, clima, tránsito y un generador de circuitos
 - **Manejo libre** con tránsito, colectivos y semáforos
 - **Taller:** 17 categorías de piezas, con cinco niveles y tres variantes por nivel. El nitro se instala aparte
@@ -59,6 +63,8 @@ El progreso se guarda en el navegador (`localStorage`).
 | `index.html` | Pantallas y estilos |
 | `ciudad.js` | Calles, edificios, luces y reflejos |
 | `sensaciones.js` | Sponsors, tapas de revista, golpes de cámara, sonidos de contacto y joystick |
+| `noche.js` | Personalidad de los rivales, jefes, fantasma, repetición, desafío del día y tuercas |
+| `dos.js` | Dos jugadores a pantalla partida |
 | `sitios.js` | Feria Persa, Hospital Larcade, Terrazas de Mayo y estación Lemos |
 | `efectos.js` | Resplandor, barrido de velocidad y color |
 | `autos.js` | Autos, piezas, tránsito y colectivos |

@@ -150,3 +150,12 @@
 - **Carácter** (`tr`, `mt`, `alt`, `empujeMotor`): tracción, tipo de motor y altura de cada auto, y las diferencias dentro de cada nivel agrandadas sin cambiar el total. Son decisiones de juego, no fichas técnicas reales
 - **Más arranque** (`lar`): las piezas de esa variante no ganaban nada en una picada; ahora empujan de verdad en las primeras marchas
 - `herramientas/perfiles.py` y `caracter.py` prueban todo esto
+
+## Versión 2.5
+- **Belgrano, de Alem a D'Elía** (`BELGRANO` y `belgrano` en `ciudad.js`), según fotos de noche de Mapillary del 8 de abril de 2026. `w.bel` es la cuadra: 0 Alem a Sarmiento, 1 la plaza, 2 Perón a Paunero, 3 Paunero a D'Elía. Vereda ancha (`w.sw`), autos a 45 grados (`w.obl`, `prof`), adoquín, hormigón entre Perón y Paunero con palmeras (`pindo`), bolardos y bares con mesas, túnel de plátanos después de Paunero. Pasando D'Elía no se relevó. El largo de cada frente es estimado y los nombres son inventados
+- **Piezas de vereda:** semáforo de columna con brazo curvo y cajas amarillas (`semaforo`), refugio de colectivo de techo curvo, refugio de techo a cuatro aguas cerca de Sarmiento, farol cuello de cisne y puesto de diarios (`diarios`; el lugar de los dos puestos es inventado)
+- `NEOL`: letras de neón de tubo (`nl`, `nc` en la tabla de frentes); `led`: línea violeta en la cornisa; `sl`: frente sin local
+- **`noche.js`** (se carga antes que `carrera.js`): personalidad de los corredores (`PERS`), presentación de jefes (`JEF`), fantasma del récord (`FAN`, se guarda aparte en `smuf.*`), repetición (`REP`), desafío del día (`desafio`, sale de la fecha) y tuercas escondidas (`TUE`)
+- **`dos.js`** (también antes): dos jugadores a pantalla partida. El segundo ocupa `ai[0]` con `hum`; `comoDos` le presta `pl` y los comandos. Va sin tránsito, sin reflejos ni efectos y sin premios
+- **Zona 5:** rivales apenas más lentos, sobre todo en eliminación
+- Pintura dorada: la novena de `PAINT`, aparece con las 20 tuercas (`save.oro`)
