@@ -49,3 +49,8 @@
 - Paredes: `PARED` dibuja el frente y `MASC` dónde hay vidrio. `VIDRIO` (sombreador, en `ciudad.js`) pone el hueco, la habitación, las cortinas y el reflejo. Los espejados y las torres usan el mismo por `pared()`
 - Esquinas: `ochava` corta a 45° las paredes que dan a un cruce, también para los choques. Medianeras: `MEDIA`, con avisos pintados en algunas
 - Autos estacionados: a menos de 46 m el simple se esconde (`tapar`) y va el modelo del barrio (`parados`, hasta 16). Los modelos se preparan en el menú (`prepararParados`)
+- Versión: `VERSION` en `menu.js`. Al publicar hay que subir juntos `?v=` en `index.html` y `C='smu-N'` en `sw.js`; si no, quien lo instaló sigue con archivos viejos
+- Portada: `TOMAS` (calle, desde, hasta, autos, carril). Guía: `GUIA`. Práctica: `PASOS`
+- Menú: secciones 0 Carrera, 1 Rápida, 2 Autos, 3 Tuneo, 4 Ajustes, 5 Guía. `mover` busca el botón más cercano en la dirección apretada
+- Abierto como archivo (`file://`), la música suena sin los filtros del taller porque el navegador los bloquea
+- Peatones: `VECI` en `pista.js`, once mallas repetidas. Frentes de Sarmiento: `SARMIENTO` en `ciudad.js`, sólo lo que se ve en las fotos

@@ -278,8 +278,12 @@ const PAUNERO=[
    d:[[8,32,{f:1,t:0,c:B0,m:[[.62,.06,.06],2.2],p:1}],[32,50,{f:1,t:0,c:[1.1,.72,.7],m:[[.76,.74,.72],1.8]}],[50,68,{f:2,t:4,c:B0,m:[[.2,.21,.23],1.1]}],[68,80,{f:2,t:0,c:B0,m:[RJ,1.6],s:'banco'}],[80,97,{f:2,t:5,c:B0,m:[[.7,.72,.72],1.2]}],[97,115,{f:2,t:5,c:[1.1,1.12,1.15],m:[NG,1.9]}]]}],
  ['Balbín','Tribulato',{i:[[30,54,{f:4,t:3,c:[.6,.78,.95],m:[[.2,.26,.3],1.2],to:[.1,.12,.14]}],[54,70,{f:2,t:0,c:[.4,.62,.5],m:[[.05,.18,.12],1.2]}],[70,86,{f:1,t:0,c:[1.3,.6,.85],m:[[.7,.25,.42],1.3],s:'ropa'}],[86,106,{f:7,t:4,c:CR,m:[[.6,.58,.5],.9],bal:1}],[106,124,{f:8,t:4,c:[.7,.68,.66],m:[[.7,.76,.8],1.6],bal:1}],[124,146,{f:2,t:4,c:B0,m:[[.7,.74,.7],1.7],s:'farmacia'}]],
    d:[[30,50,{f:2,t:0,c:CR,m:[[.72,.58,.08],1.5]}],[50,70,{f:2,t:5,c:B0,m:[[.72,.74,.74],1]}],[92,114,{f:9,t:2,c:[.7,.64,.6],m:[NG,1.2],bal:1}],[114,134,{f:6,t:4,c:[.85,.8,.74],m:[[.05,.36,.2],1.3],bal:1}],[134,160,{f:4,t:2,c:B0,m:[[.6,.6,.58],1]}]]}]];
+/* Sarmiento, de Belgrano a Italia, según fotos de noche. Sólo lo que se alcanza a ver entre los árboles. */
+const SARMIENTO=[
+ ['Belgrano','Charlone',{i:[],d:[[58,80,{f:2,t:4,c:B0,m:[[.1,.26,.62],1.7],s:'clinica'}],[80,98,{f:1,t:0,c:CR,m:[[.4,.36,.3],.8]}],[98,126,{f:2,t:5,c:B0,m:[[.24,.24,.25],1]}]]}],
+ ['Charlone','Italia',{i:[[9,30,{f:3,t:2,c:GR,m:[[.4,.37,.33],1]}],[30,54,{f:1,t:0,c:GR,m:[AZU,1.8],s:'local'}],[54,78,{f:1,t:0,c:[.95,.8,1.05],m:[[.6,.55,.62],.8]}],[106,131,{f:2,t:0,c:CR,m:[[.6,.55,.45],.9]}]],d:[[34,58,{f:2,t:1,c:[.7,.8,.66],m:[[.08,.26,.2],1.4],s:'clinica'}]]}]];
 {let id=9e5;const sg=b=>{let a=0;b.forEach((p,k)=>{const q=b[(k+1)%b.length];a+=p.x*q.z-q.x*p.z});return Math.sign(a)},SGN=sg(BLD[0].p);
- for(const[av,TAB]of[['Balbín',BALBIN],['Domingo Perón',PERON],['Paunero',PAUNERO]])for(const[a,b,L]of TAB){const A=cruce(av,a),B=cruce(av,b);if(!A||!B)continue;const D=Math.hypot(B.x-A.x,B.z-A.z),fx=(B.x-A.x)/D,fz=(B.z-A.z)/D,hw=TAB==PAUNERO?4.6:TAB==PERON?7:7.6;
+ for(const[av,TAB]of[['Balbín',BALBIN],['Domingo Perón',PERON],['Paunero',PAUNERO],['Faustino Sarmiento',SARMIENTO]])for(const[a,b,L]of TAB){const A=cruce(av,a),B=cruce(av,b);if(!A||!B)continue;const D=Math.hypot(B.x-A.x,B.z-A.z),fx=(B.x-A.x)/D,fz=(B.z-A.z)/D,hw=TAB==PAUNERO?4.6:TAB==PERON||TAB==SARMIENTO?7:7.6;
   for(const[k,sd]of[['i',-1],['d',1]])for(let[u0,u1,o]of L[k]||[]){const v0=hw+2.75+(o.l||0),v1=v0+(o.f>5?13:9.5),P=(u,v)=>({x:A.x+fx*u-fz*v*sd,z:A.z+fz*u+fx*v*sd});const mal=u=>[v0,(v0+v1)/2,v1].some(v=>{const p=P(u,v);return dVia(p.x,p.z)<7||cerca(p.x,p.z,s=>!!s.w&&!s.w.paseo).d<2.5});
     // en las esquinas el frente se corre hasta la línea de la calle que cruza
     for(let t=0;t<14&&mal(u0);t++)u0+=.6;for(let t=0;t<14&&mal(u1);t++)u1-=.6;if(u1-u0<5||mal(u0)||mal(u1)){continue}

@@ -6,7 +6,9 @@
 <meta name="claude:search" content="Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires, con las calles, los edificios y las alturas reales de la ciudad. Tiene modo carrera con 25 eventos: circuito, sprint, picada con cambios, derrape, eliminación y duelos contra jefes. Autos estilo años 90 para tunear, tránsito con colectivos, lluvia, neblina y manejo libre. Arcade street racing game with car tuning.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0b1213">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
+<meta name="description" content="Carreras callejeras de noche por las calles reales de San Miguel, Buenos Aires. 36 autos para tunear, 25 eventos y cinco jefes.">
+<style>@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(bc-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(bc-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:700;font-display:swap;src:url(bc-700-italic.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-display:swap;src:url(bc-800-italic.woff2) format('woff2')}</style>
 <style>
 :root{color-scheme:dark;--ink:#f3f6ee;--acid:#c8f135;--sod:#ffa63d;--bg:#0b1213;--gris:#b4c2be;--tip:'Barlow Condensed','Arial Narrow',sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -22,7 +24,8 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 </style>
 </head>
 <body>
-<canvas id="c"></canvas><div id="fx"></div>
+<canvas id="c"></canvas><div id="fx"></div><div id="neg"></div>
+<div id="ini"><div id="iniL"><b>SMU</b><span>San Miguel Underground</span></div><div id="iniP"><p id="iniC"></p><div id="iniR"><i id="iniB"></i></div><p id="iniT">Cargando…</p></div></div>
 
 <style>
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;background:linear-gradient(#07090ae6,#07090a00 19%,#07090a00 42%,#07090aeb 62%)}
@@ -67,6 +70,7 @@ h1{margin:0;font:italic 800 clamp(52px,12vw,96px)/.8 var(--tip);letter-spacing:-
   <div id="top"><h1>SMU <small>San Miguel Underground</small></h1><div id="fic"><b id="cash"></b><div id="rep"><span id="rn1"></span><div><span id="rn2"></span><span class="bar"><i id="rn3"></i></span></div></div><span id="rn4"></span></div></div>
   <div id="pan">
     <div class="opts" id="tabs"></div>
+    <div id="sec"><b></b><span></span></div>
     <div id="pv"><canvas id="mm" width="236" height="236"></canvas><div><p id="tn"></p><p id="tl"></p></div></div>
     <div id="vc" class="view" hidden><div id="zo"><button id="c0" aria-label="Zona anterior">‹</button><div><span id="cn"></span><small id="cx"></small></div><button id="c1" aria-label="Zona siguiente">›</button></div><div id="sp"></div><div class="opts g2" id="ev"></div><p id="de"></p></div>
     <div id="vr" class="view" hidden><div class="opts g2" id="rl"></div><div class="opts" id="di"></div><div class="opts" id="cl"></div><div class="opts" id="tt"></div><button id="otra">Generar otra pista</button></div>
@@ -74,13 +78,16 @@ h1{margin:0;font:italic 800 clamp(52px,12vw,96px)/.8 var(--tip);letter-spacing:-
     <div id="vt" class="view" hidden><div class="opts" id="gr"></div><div class="opts fila" id="pa"></div><div class="opts fila" id="op"></div><div class="sw" id="vco" hidden><span>Color</span></div><button id="cmp" hidden></button></div>
     <div id="ba" hidden></div>
     <div id="vs" class="view" hidden><div id="aj"></div><button id="bor">Borrar mi progreso</button></div>
+    <div id="vg" class="view" hidden><div class="opts" id="gt"></div><div id="gc"></div><button id="pra" class="ot">Hacer la vuelta de práctica</button></div>
     <div class="opts" id="df"></div>
     <button id="ftp" hidden></button>
     <button id="go" disabled>Cargando la ciudad…</button>
     <div id="cred">Mapa © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> y Overture Maps. <details><summary>Más créditos</summary><ul id="cru"><li>Relieve: SRTM, NASA. Calles miradas en <a href="https://www.mapillary.com">Mapillary</a> (CC BY-SA). Los comercios son genéricos.</li></ul></details></div>
   </div>
+  <div id="ayu"><span><kbd>↑↓←→</kbd> Mover</span><span><kbd>Enter</kbd> Elegir</span><span><kbd>Q</kbd><kbd>E</kbd> Sección</span><span><kbd>Espacio</kbd> Correr</span><span><kbd>Esc</kbd> Portada</span><span id="ver"></span></div>
 </div>
-<div id="rad"></div>
+<div id="pri" class="capa" hidden><h2>¿Primera noche?</h2><p>En un minuto aprendés a manejar, y te llevás $500 para arrancar.</p><button id="pri1">Hacer la práctica</button><button id="pri2">Ya sé, al menú</button></div>
+<div id="rad"></div><div id="lec" hidden></div>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 6px #000c}
@@ -128,6 +135,26 @@ h1{margin:0;font:italic 800 clamp(52px,12vw,96px)/.8 var(--tip);letter-spacing:-
 @media(orientation:landscape) and (max-height:520px){
  #menu{background:linear-gradient(90deg,#0b1213e6 0 52%,#0b121300 80%);display:block;overflow:auto}#top{width:min(56vw,480px);padding:8px 14px 6px}h1{font-size:38px}#cash{font-size:24px}#pan{margin:0;width:min(56vw,480px);gap:6px}#mm{width:84px;height:84px}#rl{max-height:96px}
  .touch #dash{bottom:6px;right:50%;transform:translateX(50%);width:134px;height:134px;opacity:.9}#go{position:sticky;bottom:0}.touch #spd{font-size:34px}.touch #mar{top:-21px;font-size:18px}#rad{bottom:52%}#map{width:112px;height:112px}#msg{top:42%;font-size:70px}#sub{top:35%}#gir{top:34%;left:36%}#rpm{top:44%}#pre{top:34%}.capa h2{font-size:40px}.capa>button{min-height:44px}}
+#ini{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,6vh,64px) clamp(20px,6vw,96px);background:#07090a;cursor:pointer}#ini.ya{background:linear-gradient(#07090ab0,#07090a00 34%,#07090a00 60%,#07090ad9)}
+#iniL b{display:block;font:italic 800 clamp(110px,21vw,300px)/.76 var(--tip);letter-spacing:-.03em;text-shadow:0 6px 0 #0009,0 0 60px #000a;transform:translateX(-.03em)}#iniL span{display:block;margin-top:.5em;font:italic 800 clamp(24px,3.5vw,50px)/1 var(--tip);color:var(--acid);text-shadow:0 2px 14px #000}
+#iniP{max-width:620px}#iniP p{margin:0}#iniC{font-size:19px;color:#d5dfdb;margin-bottom:12px!important}#iniR{height:9px;background:#1b2427;transform:skewX(-20deg);overflow:hidden}#iniB{display:block;height:100%;background:var(--sod);transform:scaleX(0);transform-origin:0 0;transition:transform .25s}#iniT{margin-top:10px!important;font:italic 800 21px/1.1 var(--tip)}.ya #iniC,.ya #iniR,.mal #iniR{display:none}.ya #iniT{font-size:clamp(26px,3vw,40px);animation:lat 1.6s ease-in-out infinite;text-shadow:0 2px 12px #000}@keyframes lat{50%{opacity:.35}}
+#pau:not([hidden])~*{}body:has(#pau:not([hidden])) #lec{display:none}@media(min-width:900px){#pau{grid-template-columns:300px 420px;gap:10px 34px;align-content:center}#pau h2{grid-column:1/-1}#pau>button{grid-column:1}#pau #pa2{grid-column:2;grid-row:2/8;width:auto}#pau #pag{grid-column:2;grid-row:2/8;width:auto;max-height:60vh;z-index:1}}
+#neg{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
+kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;margin-right:4px;background:#2b373a;border-bottom:3px solid #11181a;border-radius:4px;font:700 15px/1 var(--tip);color:#fff}
+#sec{display:none}#ayu{display:none}
+#gc{max-height:46vh;overflow:auto;scrollbar-width:thin;background:#0b1213c4;padding:12px 14px;font-size:17px;line-height:1.35}#gc p{margin:0 0 8px}#gc h3,#pag h3{margin:12px 0 4px;font:italic 800 20px/1 var(--tip);color:var(--acid)}#gc dl{margin:0;display:grid;grid-template-columns:minmax(88px,max-content) 1fr;gap:8px 14px}#gc dt{font:italic 800 18px/1.25 var(--tip);color:var(--acid);max-width:130px}#gc dd{margin:0}#gc b{color:#ffd76a}
+.ctl p{display:flex;align-items:center;margin:0 0 6px!important}.ctl p span{margin-left:8px}.ctl kbd.an{min-width:72px}#pag{width:min(88vw,400px);max-height:34vh;overflow:auto;font-size:17px;background:#0b1213;padding:12px}
+#pri p{max-width:440px;font-size:21px;margin:0 0 8px}#pri{z-index:9}#pri1{background:var(--sod)!important;color:#1c0f00}
+#lec{position:fixed;left:50%;top:15%;transform:translateX(-50%);z-index:5;width:min(88vw,520px);padding:12px 20px 16px;background:#0b1213e8;text-align:center;pointer-events:none;overflow:hidden}#lec small{display:block;color:var(--gris);font-size:15px}#lec b{display:block;font:italic 800 28px/1.05 var(--tip);margin:3px 0}#lec span{font-size:19px;color:var(--acid)}#lec i{position:absolute;left:0;bottom:0;height:5px;background:var(--acid);transition:width .4s}#lec.ok{animation:okk .5s}@keyframes okk{30%{background:#3f7a1ee8}}
+@media(min-width:900px) and (min-height:521px){
+ #tabs{position:absolute;left:24px;top:168px;width:196px;grid-auto-flow:row;gap:4px;background:none;border:0}#tabs button{min-height:50px;padding:0 16px;text-align:left;font-size:29px;background:linear-gradient(90deg,#1a2326e0,#1a232600);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .16s,background .16s}#tabs button:nth-child(5){order:2}#tabs button:nth-child(6){order:1}#tabs button:hover,#tabs button:focus-visible{transform:translateX(7px)}#tabs button[aria-pressed=true]{transform:translateX(12px);background:var(--acid)}
+ #menu{background:linear-gradient(90deg,#07090af0 0 38%,#07090a00 66%),linear-gradient(#07090a99,#07090a00 22%,#07090a00 82%,#07090ae0);justify-content:flex-start}#top{padding-bottom:0}#menu h1{font-size:84px}
+ #pan{position:relative;position:static;margin:0;width:492px;margin-left:248px;padding:0 6px 6px 0;max-height:none;flex:0 1 auto;overflow-y:auto;margin-top:-34px;max-height:calc(100vh - 176px)}
+ #vt .opts button{font-size:17px!important;min-height:46px!important}#vt .opts small{font-size:14px!important}#sec{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid #ffffff24;padding-bottom:6px;margin-bottom:2px}#sec b{font:italic 800 40px/.9 var(--tip)}#sec span{color:var(--gris);font-size:18px}
+ #ayu{display:flex;gap:20px;align-items:center;position:absolute;left:24px;right:24px;bottom:14px;font-size:15px;color:#c3cfcb;pointer-events:none}#ayu kbd{min-width:22px;height:22px;font-size:13px}#ver{margin-left:auto;color:#8d9a96}.touch #ayu{display:none}
+ #menu button:focus-visible{outline:3px solid #fff;outline-offset:-3px}#cred{position:absolute;left:24px;bottom:50px;width:200px;font-size:13px;color:#9fada8}#gc{max-height:calc(100vh - 350px)}}
+@media(min-width:900px) and (min-height:521px) and (max-height:760px){#menu h1{font-size:64px}#tabs{top:138px}#tabs button{min-height:44px;font-size:26px}#pan{margin-top:-26px;max-height:calc(100vh - 142px)}#sec b{font-size:32px}#gc{max-height:calc(100vh - 300px);font-size:16px}}
+@media(max-width:899px){#tabs button{font-size:16px!important}}
 #sp p{margin:0 0 5px;font-size:15px}#sp{margin-bottom:7px}#sp button small{white-space:normal;line-height:1.15}#df{margin-top:7px}#ftp{width:100%;margin-top:7px;min-height:44px;background:#ffb52e;color:#1c0f00;font:italic 800 18px/1 var(--tip);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}#tapi{height:min(68vh,640px);aspect-ratio:3/4;box-shadow:0 18px 60px #000;transform:rotate(-2deg)}#taps{color:#fff;padding:12px;font-size:18px}
 @media(min-width:900px) and (min-height:521px) and (max-height:760px){h1{font-size:68px}#mm{width:72px;height:72px}#df button{padding-top:3px;padding-bottom:3px;min-height:40px}#ev button{padding-top:3px;padding-bottom:3px;min-height:0}#de{margin:3px 0}#zo button{min-height:36px}#sp{margin-bottom:4px}}
 @media(min-width:900px) and (min-height:521px) and (max-height:685px){#de{display:none}#tapi{height:60vh}}
@@ -147,15 +174,16 @@ h1{margin:0;font:italic 800 clamp(52px,12vw,96px)/.8 var(--tip);letter-spacing:-
     <div id="bn">Nitro</div><div id="bd"></div><div id="bb">Freno</div>
   </div>
 </div>
-<div id="pau" class="capa" hidden><h2>Pausa</h2><button id="p1">Seguir</button><button id="p2">Empezar de nuevo</button><button id="p3">Volver a la calle</button><button id="p4">Salir al menú</button><div id="pa2"></div></div>
+<div id="pau" class="capa" hidden><h2>Pausa</h2><button id="p1">Seguir</button><button id="p2">Empezar de nuevo</button><button id="p3">Volver a la calle</button><button id="p5">Ver controles</button><button id="p4">Salir al menú</button><div id="pag" hidden></div><div id="pa2"></div></div>
 <div id="tap" class="capa" hidden><img id="tapi" alt=""><button id="tapc">Cobrar</button><a id="taps" download="tapa-trasnoche.jpg">Guardar la foto</a></div>
 <div id="end" class="capa" hidden><h2 id="et"></h2><div id="es"></div><ol id="el"></ol><p id="pz"></p><div id="sub2"><div><b id="nl"></b><span id="nx"></span></div><span class="bar" id="nv"><i></i></span><p id="nu"></p></div><button id="ag">Otra vez</button><button id="ga">Volver al menú</button></div>
 
 <script>
 // Carga en orden y con avance visible. Si algo falla, lo dice en pantalla.
-{const L=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','mapa.js','relieve.js','lugares.js','ciudad.js','sitios.js','efectos.js','autos.js','modelos.js','carro.js','taller.js','musica.js','pista.js','sensaciones.js','carrera.js'],T=['el motor 3D','el mapa','el relieve','la catedral','las calles','la feria y el shopping','los efectos','los autos','los del barrio','la chapa','el taller','la radio','la pista','los sponsors','las carreras'],b=document.getElementById('go');
-const mal=t=>{b.textContent='No se pudo cargar '+t+'. Recargá la página.'};
-const sig=i=>{if(i==L.length)return;b.textContent='Cargando '+T[i]+'…';const s=document.createElement('script');s.src=L[i]+(i?'?v=17':'');s.onload=()=>setTimeout(()=>sig(i+1),20);s.onerror=()=>mal(T[i]);document.body.append(s)};
+{const L=['three.min.js','mapa.js','relieve.js','lugares.js','ciudad.js','sitios.js','efectos.js','autos.js','modelos.js','carro.js','taller.js','musica.js','pista.js','sensaciones.js','carrera.js','menu.js'],T=['el motor 3D','el mapa','el relieve','la catedral','las calles','la feria y el shopping','los efectos','los autos','los del barrio','la chapa','el taller','la radio','la pista','los sponsors','las carreras','el menú'],b=document.getElementById('go');if(window.__noloop)document.getElementById('ini').hidden=true;
+const it=document.getElementById('iniT'),ib=document.getElementById('iniB'),mal=t=>{it.textContent=b.textContent='No se pudo cargar '+t+'. Recargá la página.';document.getElementById('ini').classList.add('mal')};{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))it.textContent='Tu navegador tiene apagados los gráficos 3D. Activá la aceleración por hardware y recargá.'}
+const TIPS=['Pasá finito al tránsito: carga nitro.','La plaza se puede cruzar. A veces conviene.','Soltá el derrape apenas ves la salida.','Con más estilo, cada carrera paga más.','Pegate atrás de un rival y vas a volar.','En la picada, el verde es tu amigo.'];document.getElementById('iniC').textContent=TIPS[Date.now()%TIPS.length];
+const sig=i=>{if(i==L.length)return;it.textContent=b.textContent='Cargando '+T[i]+'…';ib.style.transform='scaleX('+(i+1)/L.length+')';const s=document.createElement('script');s.src=L[i]+(i?'?v=18':'');s.onload=()=>setTimeout(()=>sig(i+1),20);s.onerror=()=>mal(T[i]);document.body.append(s)};
 addEventListener('error',e=>{if(b.disabled&&e.message)mal('el juego en este navegador')});sig(0)}
 </script>
 </body>

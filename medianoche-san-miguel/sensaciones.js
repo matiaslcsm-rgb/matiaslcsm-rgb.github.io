@@ -60,8 +60,8 @@ function mando(){let L;try{L=navigator.getGamepads?navigator.getGamepads():[]}ca
   const v=i=>g.buttons[i]?g.buttons[i].value:0,ap=i=>{const n=v(i)>.5,a=PAD.b[i];PAD.b[i]=n;return n&&!a},x0=g.axes[0]||0,x=Math.abs(x0)<.12?0:Math.sign(x0)*((Math.abs(x0)-.12)/.88)**1.35,uso=x||v(6)>.05||v(7)>.05||g.buttons.some(b=>b.pressed);if(uso&&!PAD.on){PAD.on=true;if(touch){touch=false;document.body.classList.remove('touch')}}if(!PAD.on)return;
   const A=ap(0),B=ap(1),X=ap(2),Y=ap(3),LB=ap(4),RB=ap(5),ST=ap(9),iz=ap(14),de=ap(15),ar=ap(12),ab=ap(13);
   if(!$('tap').hidden){if(A)$('tapc').click();return}
-  if(mode=='menu'){audioPad(A||LB||RB);if(LB||RB){save.tab=(save.tab+(RB?1:4))%5;menu()}if(save.tab==0&&(iz||de||ar||ab)){save.sel=(save.sel+(de?1:iz?4:ab?2:3))%5;menu()}if(save.tab==1&&(iz||de||ar||ab)){save.rq=(save.rq+(de?1:iz?RAP.length-1:ab?2:RAP.length-2))%RAP.length;menu()}if(A&&!$('go').disabled)$('go').click();return}
+  if(mode=='menu'){audioPad(A||LB||RB);if(typeof TIT!='undefined'&&TIT.on){if(A||B||ST)cerrarPortada();return}if(LB||RB)seccion(RB?1:-1);if(iz||de||ar||ab)mover(de?1:iz?-1:0,ab?1:ar?-1:0);if(A){const b=document.activeElement;if(b&&b!==document.body&&visibles().includes(b)){NAVE.sel=clave(b);b.click()}else foco()}if(ST&&!$('go').disabled&&!$('go').hidden)$('go').click();if(B&&!$('pri').hidden)$('pri2').click();return}
   if(!$('end').hidden){if(A)$('ag').click();else if(B)$('ga').click();return}
-  if(ST){pausar(!pausa);return}if(pausa){if(A)pausar(false);return}
+  if(ST){pausar(!pausa);return}if(pausa){if(ar||ab)mover(0,ab?1:-1);if(iz||de)mover(de?1:-1,0);if(A){const b=document.activeElement;b&&visibles().includes(b)?b.click():pausar(false)}if(B)pausar(false);return}
   inp.s=x||(v(15)?1:v(14)?-1:0);inp.g=v(7)>.06?v(7):0;inp.b=v(6)>.06?v(6):0;inp.h=v(1)>.5||v(5)>.5?1:0;const n=v(0)>.5||v(2)>.5?1:0;if((n&&!inp.n)||(inp.g&&!PAD.ga))largadaJusta();PAD.ga=inp.g>0;inp.n=n;if(ev.t=='picada'&&(ar||RB||Y))cambio();else if(Y)camSig();if(ar&&ev.t!='picada')reubicar();if(ab&&mode=='free'&&cerc)$('ir').click()}
 const audioPad=p=>{if(p)audio()};

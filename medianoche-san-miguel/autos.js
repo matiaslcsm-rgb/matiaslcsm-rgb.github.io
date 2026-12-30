@@ -11,7 +11,7 @@ const env=(()=>{const lado=(l,seed)=>cv(128,128,(g,w,h)=>{const q=g.createLinear
 const LUZ_CH={value:1},LACAS=new Set,laca=(o,fr=.92,perla=0,met=0,esc=0)=>{const m=new T.MeshPhongMaterial({envMap:typeof REV_!='undefined'&&REV_.act||env,combine:T.MixOperation,side:T.DoubleSide,...o});m.onBeforeCompile=s=>{s.uniforms.LZ_=LUZ_CH;s.fragmentShader='uniform float LZ_;\n'+s.fragmentShader.replace('#include <envmap_fragment>',`
 #ifdef USE_ENVMAP
 {vec3 V_=normalize(vViewPosition);float nv=min(1.,abs(dot(normal,V_)));vec3 wn=inverseTransformDirection(normal,viewMatrix),rv=reflect(normalize(vWorldPosition-cameraPosition),wn);vec3 q=vec3(flipEnvMap*rv.x,rv.yz);
- float F=mix(reflectivity,${fr.toFixed(2)},pow(1.-nv,4.2));vec3 e=textureCube(envMap,q).rgb;{float l_=max(e.r,max(e.g,e.b));e*=.45+2.9*l_*l_;}vec3 eb=textureCube(envMap,q,4.).rgb;
+ float F=mix(reflectivity,${fr.toFixed(2)},pow(1.-nv,4.2));vec3 e=textureCube(envMap,q).rgb;{float l_=max(e.r,max(e.g,e.b));e*=.45+2.9*l_*l_;}e=min(e,vec3(1.15));/* las caras que miran al cielo no se queman con los faroles */F*=1.-.62*smoothstep(.3,.8,wn.y)*step(LZ_,.9);vec3 eb=textureCube(envMap,q,4.).rgb;
  outgoingLight*=LZ_*(.42+.58*nv)*(1.-.5*F);outgoingLight+=diffuseColor.rgb*eb*${(met*1.5).toFixed(2)}*(.5+.5*nv);
  ${esc?'{vec2 g_=vUv*1500.;float k_=fract(sin(dot(floor(g_),vec2(12.99,78.23)))*43758.55);float w_=1.-smoothstep(.35,1.1,fwidth(g_.x)+fwidth(g_.y));outgoingLight+=(diffuseColor.rgb*.7+.3)*step(.94,k_)*w_*(.06+eb*1.6);}':''}
  outgoingLight+=e*F;diffuseColor.a=min(1.,diffuseColor.a+F*max(e.r,max(e.g,e.b)));}
