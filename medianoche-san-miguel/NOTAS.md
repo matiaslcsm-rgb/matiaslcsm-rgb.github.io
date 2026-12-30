@@ -134,3 +134,10 @@
 
 ## Versión 2.2
 - **Nombres de los autos:** los eligió Matías, por modelo y sin marca. Los nombres de modelo suelen estar registrados: si el juego se vende o se difunde fuerte, conviene volver a apodos. Los anteriores están en el historial de `modelos.js`
+
+## Versión 2.3
+- **Tres variantes por nivel** en las 17 piezas (`tres`, `TRI`, `niv5`, `var5` en `autos.js`). El número guardado es 1 a 5, 6 a 10 y 11 a 15: una partida anterior queda en la primera variante sin tocar nada
+- **Rendimiento** (`SUMA`): las tres variantes suman casi lo mismo y cambia dónde: motor y caja parejos, de arranque o de final; nitro de empuje (`nf`) o de duración; gomas para agarre, lluvia (`llu`) o derrape; frenos livianos o fuertes; suspensión que dobla más, o alta y firme
+- **Estética:** tablas por variante en `carro.js` (trompa, cola, `PF`, `AL`, `CA`, `ESC`), color de faros por variante, lentes claras y de panal atrás, `PIN` para acabados y ocho vinilos nuevos; `Calles` dibuja el centro de San Miguel con el mapa del juego
+- **Taller:** fila de niveles (`#niv`) y abajo las tres variantes del nivel elegido
+- `herramientas/variantes.py` arma cada opción sobre distintos autos y las compra todas desde el menú

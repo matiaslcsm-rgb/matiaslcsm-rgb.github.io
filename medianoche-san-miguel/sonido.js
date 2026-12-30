@@ -103,9 +103,9 @@ function sonar(){if(!AC||!SON.listo)return;const t=AC.currentTime,fin=mode=='end
  // vueltas: en la largada el motor sube y baja con el pie
  if(mode=='count'&&!drag)SON.rv=lerp(SON.rv||.06,gas?.93+.05*Math.sin(t*34):.06,gas?.14:.06);const rev=mode=='count'?(drag?pl.rpm:SON.rv):pl.rev;let car=clamp(gas*(pl.corteM>0||pl.corte>0?.05:1)+(pl.nitOn?.3:0),0,1);SON.ca=lerp(SON.ca||0,car,.35);
  // corte: al tope de vueltas el encendido salta
- const tope=rev>.985&&gas&&(drag||pl.mar==6||mode=='count')&&Math.sin(t*TAU*13)>0?.25:1;girar(V,rev,SON.ca,t);V.g.gain.setTargetAtTime(1,t,.05);S(au.mot.gain,(.5+.34*SON.ca+.12*rev)*tope*(tu.es?1+.06*tu.es:1),.022);au.lp.frequency.setTargetAtTime((modoCam==2?2600:9500)+rev*2500,t,.08);
+ const tope=rev>.985&&gas&&(drag||pl.mar==6||mode=='count')&&Math.sin(t*TAU*13)>0?.25:1;girar(V,rev,SON.ca,t);V.g.gain.setTargetAtTime(1,t,.05);S(au.mot.gain,(.5+.34*SON.ca+.12*rev)*tope*(tu.es?1+.06*niv5(tu.es):1),.022);au.lp.frequency.setTargetAtTime((modoCam==2?2600:9500)+rev*2500,t,.08);
  // levantar el pie arriba de vueltas: petardea
- if(on&&SON.ga&&!gas&&rev>.62)SON.pe=.5+.2*Math.min(3,tu.es||0);SON.ga=gas;if((SON.pe=(SON.pe||0)-.016)>0&&Math.random()<.1&&on){suena('explo',rz(.08,.26),rz(.9,1.4),0,.5);if(Math.random()<.5)pl.fuego=.07}
+ if(on&&SON.ga&&!gas&&rev>.62)SON.pe=.5+.2*Math.min(3,niv5(tu.es));SON.ga=gas;if((SON.pe=(SON.pe||0)-.016)>0&&Math.random()<.1&&on){suena('explo',rz(.08,.26),rz(.9,1.4),0,.5);if(Math.random()<.5)pl.fuego=.07}
  // gomas
  const sl=pl.aire?0:Math.abs(pl.sl||0),pat=pl.pat&&v<12?1:0,fk=pl.frf||0,fr=fk,seco=clima==1?.35:1,q=clamp((sl-2.6)/7,0,1)*clamp(v/10,0,1);S(L.ch.g,(q*.34+pat*.2+fk*fk*.3)*seco,.06);S(L.ch2.g,(clamp((sl-6)/8,0,1)*.26+pat*.16+Math.max(0,fk-.6)*.4)*seco,.07);L.ch.r.setTargetAtTime(.84+q*.14+v*.0022,t,.1);L.ch2.r.setTargetAtTime(.7+q*.1+v*.002,t,.1);S(L.ra.g,clamp(q*.3+fr*.3+pat*.2,0,.42),.05);L.ra.r.setTargetAtTime(.75+v*.008,t,.1);
  S(L.vi.g,clamp((v-12)/62,0,1)**1.5*.62,.12);L.vi.r.setTargetAtTime(.7+v*.011,t,.2);const as=(pl.agr??1)<.95;S(L.ru.g,pl.aire?0:clamp(v/40,0,1)*(as?.62:.26),.07);L.ru.r.setTargetAtTime(.55+v*.016,t,.12);S(L.ni.g,pl.nitOn?.42:0,.05);L.ni.r.setTargetAtTime(.9+rev*.35,t,.1);S(L.pu.g,SEN.pu>0?.3:0,.03);
@@ -113,7 +113,7 @@ function sonar(){if(!AC||!SON.listo)return;const t=AC.currentTime,fin=mode=='end
  pl.roT=Math.max(0,(pl.roT||0)-.016);S(L.pa.g,pl.roT>0?clamp(v/26,.1,1)*.5:0,.03);L.pa.r.setTargetAtTime(.62+v*.012,t,.06);
  L.ag.g.setTargetAtTime(clima==1&&mode!='menu'&&!pausa?.2:0,t,.3);L.ci.g.setTargetAtTime(on?.11:0,t,.5);au.e2g.gain.setTargetAtTime(pl.tun?1.6:0,t,.1);au.ec.gain.setTargetAtTime(pl.tun?.5:.24,t,.1);
  // turbo
- const mo=(tu.mo||0)*.6;S(au.tu.gain,mo>1?Math.max(0,SEN.car*rev-.35)*.045*(mo-.6):0,.07);au.tuo.frequency.setTargetAtTime(2600+rev*5200*SEN.car,t,.1);
+ const mo=niv5(tu.mo)*.6;S(au.tu.gain,mo>1?Math.max(0,SEN.car*rev-.35)*.045*(mo-.6):0,.07);au.tuo.frequency.setTargetAtTime(2600+rev*5200*SEN.car,t,.1);
  rivalesSuenan(t,on);
  if(RADIO.lp){const z=pausa||fin;RADIO.lp.frequency.setTargetAtTime(z?650:19000,t,.12);RADIO.ga.gain.setTargetAtTime(mode=='menu'?.5:z?.42:.6,t,.15)}}
 // los dos autos más cercanos también rugen, cada uno de su lado y con el tono corrido al pasar

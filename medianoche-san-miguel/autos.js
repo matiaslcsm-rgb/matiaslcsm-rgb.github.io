@@ -15,7 +15,7 @@ const LUZ_CH={value:1},LACAS=new Set,laca=(o,fr=.92,perla=0,met=0,esc=0)=>{const
  outgoingLight*=LZ_*(.42+.58*nv)*(1.-.5*F);outgoingLight+=diffuseColor.rgb*eb*${(met*1.5).toFixed(2)}*(.5+.5*nv);
  ${esc?'{vec2 g_=vUv*1500.;float k_=fract(sin(dot(floor(g_),vec2(12.99,78.23)))*43758.55);float w_=1.-smoothstep(.35,1.1,fwidth(g_.x)+fwidth(g_.y));outgoingLight+=(diffuseColor.rgb*.7+.3)*step(.94,k_)*w_*(.06+eb*1.6);}':''}
  outgoingLight+=e*F;diffuseColor.a=min(1.,diffuseColor.a+F*max(e.r,max(e.g,e.b)));}
-#endif`).replace('#include <lights_phong_fragment>',(perla?'{float pf=1.-min(1.,abs(dot(normalize(normal),normalize(vViewPosition))));diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.brg*1.15+vec3(.05,.02,.12),smoothstep(.15,.85,pf)*.85);}':'')+'\n#include <lights_phong_fragment>')};m.customProgramCacheKey=()=>'laca'+fr+perla+met+esc;m.extensions={derivatives:true};LACAS.add(m);return m};
+#endif`).replace('#include <lights_phong_fragment>',(perla?'{float pf=1.-min(1.,abs(dot(normalize(normal),normalize(vViewPosition))));diffuseColor.rgb=mix(diffuseColor.rgb,'+(typeof perla=='string'?perla:'diffuseColor.brg*1.15+vec3(.05,.02,.12)')+',smoothstep(.12,.72,pf)*.9);}':'')+'\n#include <lights_phong_fragment>')};m.customProgramCacheKey=()=>'laca'+fr+perla+met+esc;m.extensions={derivatives:true};LACAS.add(m);return m};
 
 /* ---------- CARROCERÍAS ----------
    Inventadas, con proporciones de los noventas. S: [z, piso, techo del panel, medio ancho, medio ancho arriba].
@@ -34,24 +34,28 @@ const PRECIO=[0,0,5500,9000,7000,18000];
 /* Cinco niveles de piezas, los mismos que los de los autos. ti: nivel de cada opción. Un nivel se abre con su zona o con
    reputación (NREP), lo que llegue primero; es: estrellas que pide. REN5: las de rendimiento, que van de 0 a 5. */
 const NREP=[0,1,6,11,16,21],REN5={mo:1,cj:1,ni:1,go:1,fr:1,su:1},TN=[0,1,2,3,4,5];
+const TRI={pd:1,pt:1,ki:1,al:1,ca:1,es:1,fa:1,tl:1},niv5=v=>v>5?(v-1)%5+1:v||0,var5=v=>v>5?(v-1)/5|0:0;
+/* Cada nivel trae tres variantes. En las piezas de rendimiento y en las de TRI, el número guardado es: 1 a 5 la primera
+   variante, 6 a 10 la segunda y 11 a 15 la tercera, siempre en orden de nivel. En las demás (llantas, acabado, vinilo) manda ti. */
+const tres=(n,g,f,p,A,B,C,c)=>({n,g,f,c,o:['De serie',...A,...B,...C],p:[0,...[1,1.08,1.15].flatMap(k=>p.map(v=>Math.round(v*k/50)*50))],ti:[0,1,2,3,4,5,1,2,3,4,5,1,2,3,4,5]});
 const PARTS={
-mo:{n:'Motor',g:0,o:['De serie','Filtro y escape libre','Admisión y levas','Turbo','Turbo grande','Biturbo forjado'],p:[0,1200,2600,4400,6900,9800],ti:TN,f:[.5,1.5,5.4]},
-cj:{n:'Caja',g:0,o:['De serie','Relación corta','Embrague deportivo','Seis marchas','Secuencial','Secuencial de carrera'],p:[0,900,1900,3300,5100,7400],ti:TN,f:[1.5,1,5.8]},
-ni:{n:'Nitro',g:0,o:['Chico','Mediano','Grande','Doble tubo','Directo','Directo por cilindro'],p:[0,800,1700,2900,4600,6700],ti:TN,f:[2.6,1.2,5.4]},
-go:{n:'Gomas',g:0,o:['Comunes','Deportivas','Blandas','Semi slick','Slick','Slick de competición'],p:[0,900,1900,3200,5000,7200],ti:TN,f:[1.25,.45,4.2]},
-fr:{n:'Frenos',g:0,o:['De serie','Ventilados','Perforados','Cuatro pistones','Seis pistones','Cerámicos'],p:[0,700,1500,2700,4200,6000],ti:TN,f:[1.05,.45,3.9]},
-su:{n:'Suspensión',g:0,o:['De serie','Resortes cortos','Deportiva','Regulable','Al piso','De competición'],p:[0,500,1100,2000,3100,4500],ti:TN,f:[1.57,.5,5.6]},
-pd:{n:'Trompa',g:1,o:['De serie','Deportiva','Callejera','Extrema','De pista','Underground'],p:[0,600,1300,2400,3800,5600],ti:TN,f:[.35,.8,4.8]},
-pt:{n:'Cola',g:1,o:['De serie','Deportiva','Difusor','Difusor doble','Carbono','De competición'],p:[0,500,1200,2200,3500,5200],ti:TN,f:[2.8,.8,4.8]},
-ki:{n:'Costados',g:1,o:['Sin','Polleras','Ancho','Filo de carbono','Aletines remachados','Ancho de carbono'],p:[0,600,1600,2500,4200,6400],ti:TN,f:[1.3,.6,5.4]},
-al:{n:'Alerón',g:1,o:['Sin','Cola de pato','Alto','Doble','Competición','Cuello de cisne'],p:[0,400,900,1700,2900,4400],ti:TN,f:[2.5,1.9,5]},
-ca:{n:'Capó',g:1,o:['Liso','Toma','Carbono','Carbono y toma','Ventilado','Aire a presión'],p:[0,500,1200,1900,2900,4300],ti:TN,f:[.3,2.3,4.8]},
-ll:{n:'Llantas',g:1,o:['De serie','Cinco rayos','Multirrayo','Doradas','Estrella doble','Turbina','Cromo hondo','Malla dorada','Palas negras'],p:[0,600,1000,1600,2200,2900,4600,3300,5200],ti:[0,1,1,2,3,4,5,4,5],f:[1.35,.4,3.7]},
-es:{n:'Escape',g:1,o:['De serie','Ancho','Doble','Cuádruple titanio','Triple al medio','Cañones de titanio'],p:[0,350,800,1900,2900,4200],ti:TN,f:[2.85,.5,4]},
-fa:{n:'Faros',g:1,o:['De serie','Xenón','Aros','Ahumados','Led','Demonio'],p:[0,500,1100,1800,2700,3900],ti:TN,f:[.3,.7,4.2]},
-tl:{n:'Luces traseras',g:1,o:['De serie','Redondas','Barra led','Ahumadas','Línea fina','Neón'],p:[0,500,1200,1700,2600,3700],ti:TN,f:[2.9,.8,4.2]},
-pi:{n:'Acabado',g:1,o:['Brillante','Metalizado','Mate','Perlado','Cromado','Satinado','Camaleón'],p:[0,600,1100,2600,0,3300,5000],ti:[0,1,2,3,0,4,5],es:[0,0,0,0,45,0,0],f:[.8,1.4,6]},
-vi:{n:'Vinilo',g:1,o:['Sin','Rayas','Lateral','Dos tonos','Cuadros','Zarpazo','Llamas','Tribal','San Miguel'],p:[0,300,300,600,900,1300,1900,2800,0],ti:[0,1,1,1,2,3,4,5,0],es:[0,0,0,0,0,0,0,0,20],f:[1.35,1.2,6]}};
+mo:tres('Motor',0,[.5,1.5,5.4],[1200,2600,4400,6900,9800],['Filtro y escape libre','Admisión y levas','Turbo','Turbo grande','Biturbo forjado'],['Chip de calle','Levas bravas','Cuatro mariposas','Alto giro','Atmosférico de carrera'],['Turbito de desarme','Compresor','Turbo híbrido','Compresor doble','Turbo de picada'],['Parejo','Más arranque','Más final']),
+cj:tres('Caja',0,[1.5,1,5.8],[900,1900,3300,5100,7400],['Relación corta','Embrague deportivo','Seis marchas','Secuencial','Secuencial de carrera'],['Diferencial corto','Volante liviano','Cerrada de picada','Embrague de tres discos','Dientes rectos'],['Quinta larga','Diferencial largo','Seis de ruta','Autobloqueante','Siete de autopista'],['Parejo','Más arranque','Más final']),
+ni:tres('Nitro',0,[2.6,1.2,5.4],[800,1700,2900,4600,6700],['Mediano','Grande','Doble tubo','Directo','Directo por cilindro'],['Shot corto','Shot de 75','Shot de 100','Shot de 150','Shot de 200'],['Tubo de reserva','Tubo largo','Tres tubos','Tanque de baúl','Tanque de carrera'],['Parejo','Más empuje','Dura más']),
+go:tres('Gomas',0,[1.25,.45,4.2],[900,1900,3200,5000,7200],['Deportivas','Blandas','Semi slick','Slick','Slick de competición'],['Dibujo profundo','Mixtas','Canal central','Lluvia','Lluvia de competición'],['Duras','De costado','Cuerda de drift','Drift','Drift de competición'],['Más agarre','Para lluvia','Para derrapar']),
+fr:tres('Frenos',0,[1.05,.45,3.9],[700,1500,2700,4200,6000],['Ventilados','Perforados','Cuatro pistones','Seis pistones','Cerámicos'],['Livianos','Ranurados livianos','Aluminio','Aluminio forjado','Carbono liviano'],['Discos grandes','Pastilla dura','Cuatro pistones altos','Ocho pistones','Carbono de pista'],['Parejo','Livianos','Frenada fuerte']),
+su:tres('Suspensión',0,[1.57,.5,5.6],[500,1100,2000,3100,4500],['Resortes cortos','Deportiva','Regulable','Al piso','De competición'],['Cortada','Barra dura','Ángulo de giro','Neumática','De drift'],['Rally suave','Rally','Recorrido largo','Rally regulable','Rally de carrera'],['Parejo','Dobla más','Alta y firme']),
+pd:tres('Trompa',1,[.35,.8,4.8],[600,1300,2400,3800,5600],['Deportiva','Callejera','Extrema','De pista','Underground'],['Ranura','Boca ancha','Boca de turbo','Boca de carrera','Tiburón'],['Partida','Colmillos','Equis','Colmillos led','Demoledora']),
+pt:tres('Cola',1,[2.8,.8,4.8],[500,1200,2200,3500,5200],['Deportiva','Difusor','Difusor doble','Carbono','De competición'],['Labio','Rejilla','Rejilla ancha','Plancha de pista','Plancha de carrera'],['Doble boca','Branquias','Branquias y quilla','Branquias de carbono','Cola de tiburón']),
+ki:tres('Costados',1,[1.3,.6,5.4],[600,1600,2500,4200,6400],['Polleras','Ancho','Filo de carbono','Aletines remachados','Ancho de carbono'],['Redondas','Ancho suave','Aletines lisos','Cadera ancha','Cadera de carrera'],['Escalón','Escalón remachado','Escalón y aletín negro','Escalón de carbono','Pista total']),
+al:tres('Alerón',1,[2.5,1.9,5],[400,900,1700,2900,4400],['Cola de pato','Alto','Doble','Competición','Cuello de cisne'],['Labio chico','Arco','Triple','Arco de carbono','Contrarreloj'],['Cola levantada','Bajo','Alto de carbono','Biplano','Cisne biplano']),
+ca:tres('Capó',1,[.3,2.3,4.8],[500,1200,1900,2900,4300],['Toma','Carbono','Carbono y toma','Ventilado','Aire a presión'],['Dos tomas','Franja de carbono','Franja y dos tomas','Mate con toma','Doble turbo'],['Nervios','Negro mate','Mate con branquias','Toma trasera','Toma trasera de carbono']),
+es:tres('Escape',1,[2.85,.5,4],[350,800,1900,2900,4200],['Ancho','Doble','Cuádruple titanio','Triple al medio','Cañones de titanio'],['Doble chico','Cuatro chicos','Dos negros al medio','Dorados','Seis salidas'],['A la izquierda','Lata grande','Cañón al medio','Cuatro al medio','Bazuca']),
+fa:tres('Faros',1,[.3,.7,4.2],[500,1100,1800,2700,3900],['Xenón','Aros','Ahumados','Led','Demonio'],['Amarillos','Aros ámbar','Ahumados amarillos','Led ámbar','Ojos verdes'],['Celestes','Aros verdes','Ahumados azules','Led hielo','Ojos violeta']),
+tl:tres('Luces traseras',1,[2.9,.8,4.2],[500,1200,1700,2600,3700],['Redondas','Barra led','Ahumadas','Línea fina','Neón'],['Redondas claras','Barra clara','Tres líneas claras','Línea clara','Neón claro'],['Redondas de panal','Barra de panal','Tres líneas de panal','Línea de panal','Neón de panal']),
+ll:{n:'Llantas',g:1,o:['De serie','Cinco rayos','Multirrayo','Doradas','Estrella doble','Turbina','Cromo hondo','Malla dorada','Palas negras','Tres palas','Seis negras','Estrella','Doce finos','Blancas de rally','Cruzadas de bronce','Turbina cromada'],p:[0,600,1000,1600,2200,2900,4600,3300,5200,700,1500,1700,2300,2100,3200,5400],ti:[0,1,1,2,3,4,5,4,5,1,2,2,3,3,4,5],f:[1.35,.4,3.7]},
+pi:{n:'Acabado',g:1,o:['Brillante','Metalizado','Mate','Perlado','Cromado','Satinado','Camaleón','Metal grueso','Espejo','Mate metálico','Mate pizarra','Perlado dorado','Perlado azul','Satinado metálico','Cepillado','Camaleón verde','Caramelo'],p:[0,600,1100,2600,0,3300,5000,700,900,1300,1200,2700,2800,3400,3600,5200,5400],ti:[0,1,2,3,0,4,5,1,1,2,2,3,3,4,4,5,5],es:[0,0,0,0,45,0,0,0,0,0,0,0,0,0,0,0,0],f:[.8,1.4,6]},
+vi:{n:'Vinilo',g:1,o:['Sin','Rayas','Lateral','Dos tonos','Cuadros','Zarpazo','Llamas','Tribal','San Miguel','Franja ancha','Rombos','Rayo','Puntos','Olas','Camuflado','Calles','Interferencia'],p:[0,300,300,600,900,1300,1900,2800,0,800,900,1300,1400,2000,2100,3000,3200],ti:[0,1,1,1,2,3,4,5,0,2,2,3,3,4,4,5,5],es:[0,0,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0],f:[1.35,1.2,6]}};
 /* Partidas de antes de la 2.1: las piezas de rendimiento iban de 0 a 3 (la suspensión, de 0 a 2). Se pasan al nivel que les toca, para arriba. */
 const V21=(k,v)=>k=='su'?[0,2,4][v]??v:REN5[k]?[0,2,3,5][v]??v:v,tu21=t=>{const o={};for(const k in t)o[k]=V21(k,t[k]);return o};
 function migrar(o){if(!o||o.tv)return o;for(const k in o.own||{})if(Array.isArray(o.own[k]))o.own[k]=o.own[k].map(q=>{const k2=q.slice(0,2),v=+q.slice(2);return k2+V21(k2,v)});for(const k in o.put||{})if(o.put[k])o.put[k]=tu21(o.put[k]);o.tv=2;return o}
@@ -74,6 +78,14 @@ function pintura(C,col,tu,chica){const N=chica==2?512:chica?1024:2048,K=N/1024,L
     if(v==5)for(let i=0;i<4;i++){const z=.2-i*.34;pol([[z+.62,.92],[z+.5,.93],[z+.02,.5],[z-.42,.24],[z-.02,.4]])}
     if(v==6)for(const[c,k]of[[vc,1],['#ffd24a',.6]]){g.fillStyle=c;g.beginPath();g.moveTo(X(2.15),Y(.2));g.lineTo(X(2.15),Y(.2+.5*k));for(let i=0;i<7;i++){const z=1.75-i*.42*(k<1?.86:1),t=.36+.1*k+(i%2)*.1*k;g.bezierCurveTo(X(z+.1),Y(t+.26*k),X(z-.25),Y(t+.22*k),X(z-.62*k),Y(t+.16*k));g.bezierCurveTo(X(z-.3),Y(t+.1),X(z-.16),Y(t),X(z-.12),Y(t-.05))}g.lineTo(X(-.8),Y(.2));g.closePath();g.fill()}
     if(v==7){for(const[a,b]of[[1.3,1],[.3,1.15],[-.8,1.25]]){const E=(z,y)=>[X(a-z*b),Y(.58+y*b)];const cu=(...P)=>{g.beginPath();g.moveTo(...E(...P[0]));for(let i=1;i<P.length;i+=2)g.quadraticCurveTo(...E(...P[i]),...E(...P[i+1]));g.closePath();g.fill()};cu([0,0],[.5,.34],[1.2,.2],[.6,.22],[.34,.02],[.2,-.04],[0,0]);cu([.1,-.03],[.6,-.3],[1.05,-.22],[.6,-.18],[.36,-.02],[.25,.02],[.1,-.03]);cu([.3,.03],[.7,.12],[1.3,.02],[.8,-.02],[.3,.03],[.3,.03],[.3,.03])}}
+    if(v==9){pol([[2.2,.62],[-2.2,.8],[-2.2,.5],[2.2,.4]]);g.globalAlpha=.6;pol([[2.2,.36],[-2.2,.45],[-2.2,.4],[2.2,.32]]);g.globalAlpha=1}
+    if(v==10)for(let i=0;i<9;i++)for(let j=0;j<3;j++){const z=1.2-i*.36-(j%2)*.18,y=.36+j*.17,k=1-i/11;pol([[z,y],[z-.16*k,y+.085*k],[z-.32*k,y],[z-.16*k,y-.085*k]])}
+    if(v==11){pol([[1.7,.8],[.3,.62],[.5,.54],[-.9,.5],[-.6,.42],[-2.1,.24],[-.3,.36],[-.5,.44],[.8,.5],[.6,.58]]);g.globalAlpha=.55;pol([[1.5,.66],[.5,.5],[.7,.46],[-.6,.36],[.2,.44],[.0,.49]]);g.globalAlpha=1}
+    if(v==12)for(let i=0;i<30;i++)for(let j=0;j<8;j++){const q=1-i/32;g.beginPath();g.arc(X(-2+i*.135+(j%2)*.067),Y(.26+j*.075),Math.max(.5,q*7.5),0,TAU);g.fill()}
+    if(v==13)for(let k=0;k<4;k++){g.beginPath();g.lineWidth=11-k*2;for(let i=0;i<=60;i++){const z=2.2-i*.074,y=.36+k*.1+.05*Math.sin(i*.33+k*.9)*(.4+i/60);g[i?'lineTo':'moveTo'](X(z),Y(y))}g.stroke()}
+    if(v==14){let q=11;const R=()=>(q=(q*16807)%2147483647)/2147483647;for(const c of[vc,'#0009','#fff5']){g.fillStyle=c;for(let i=0;i<15;i++){const z=2-R()*4.1,y=.2+R()*.75;g.beginPath();for(let k=0;k<9;k++){const a=k/9*TAU,w=.12+R()*.2;g[k?'lineTo':'moveTo'](X(z+Math.cos(a)*w),Y(y+Math.sin(a)*w*.55))}g.closePath();g.fill()}}}
+    if(v==15){/* las calles del centro, del mapa de verdad */g.lineCap='round';W.forEach(w=>{if(w.paseo)return;const p=w.p;if(Math.hypot(p[0].x,p[0].z)>900)return;g.lineWidth=w.av?8:4;g.globalAlpha=w.av?1:.8;g.beginPath();p.forEach((q,i)=>g[i?'lineTo':'moveTo'](X(-q.x*.0032*D*-1),Y(.55+q.z*.0032*.62)));g.stroke()});g.globalAlpha=1}
+    if(v==16){let q=23;const R=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<46;i++){const z=2.1-R()*4.2,y=.2+R()*.75,w=.08+R()*.7*(1-Math.abs(z)/3),h=.012+R()*.04;g.fillStyle=[vc,vc,'#fff9','#0009'][R()*4|0];g.fillRect(Math.min(X(z),X(z-w)),Y(y+h),w*L*PXM,h*PXM)}}
     if(v==8){let q=7;const R=()=>(q=(q*16807)%2147483647)/2147483647;g.globalAlpha=.92;let z=-.4;while(z>-2.1){const w=.1+R()*.14,h=.12+R()*.24;pol([[z,.3],[z,.3+h],[z-w,.3+h],[z-w,.3]]);z-=w+.015}pol([[-.62,.3],[-.62,.76],[-.69,.97],[-.76,.76],[-.76,.3]]);g.globalAlpha=1;g.font='italic 800 '+.235*PXM+'px '+TIP;g.textAlign='center';g.textBaseline='middle';g.lineWidth=5;g.strokeStyle=col;const x=X(.26);g.strokeText('SAN MIGUEL',x,Y(.4));g.fillText('SAN MIGUEL',x,Y(.4))}
     g.restore();
     // sombra de abajo, juntas de puertas y tapa de nafta
@@ -85,6 +97,13 @@ function pintura(C,col,tu,chica){const N=chica==2?512:chica?1024:2048,K=N/1024,L
   if(v==5)for(let i=0;i<4;i++)pt([[2.1,-.45+i*.26],[2.1,-.38+i*.26],[1.1,-.2+i*.26],[.7,-.22+i*.26]]);
   if(v==6)for(const[c,k]of[[vc,1],['#ffd24a',.6]]){g.fillStyle=c;g.beginPath();g.moveTo(...T1(2.2,-.85));for(let i=0;i<8;i++){const x=-.85+i*.2125,l=(1.3-(i%2)*.35)*k;g.quadraticCurveTo(...T1(2.1-l*.5,x+.02),...T1(2.1-l,x+.1));g.quadraticCurveTo(...T1(2.1-l*.5,x+.12),...T1(2-.2*k,x+.2125))}g.lineTo(...T1(2.2,.85));g.closePath();g.fill()}
   if(v==7)for(const s of[-1,1]){pt([[2,s*.1],[1.5,s*.42],[.9,s*.3],[1.4,s*.3]]);pt([[1.8,s*.05],[1.2,s*.2],[.7,s*.1],[1.2,s*.1]])}
+  if(v==9){pt([[2.2,-.3],[2.2,.3],[-2.2,.3],[-2.2,-.3]])}
+  if(v==10)for(let i=0;i<7;i++)for(let j=0;j<5;j++){const z=2.1-i*.2-(j%2)*.1,x=-.6+j*.3;pt([[z,x],[z-.09,x+.1],[z-.18,x],[z-.09,x-.1]])}
+  if(v==11)pt([[2.1,.3],[1.3,-.1],[1.5,-.14],[.6,-.5],[1.2,-.02],[1.0,.02]]);
+  if(v==12)for(let i=0;i<16;i++)for(let j=0;j<16;j++){g.beginPath();g.arc(...T1(2.1-i*.07,-.75+j*.1+(i%2)*.05),Math.max(.5,(1-i/17)*8),0,TAU);g.fill()}
+  if(v==13)for(let k=0;k<4;k++){g.strokeStyle=vc;g.lineWidth=9;g.beginPath();for(let i=0;i<=20;i++)g[i?'lineTo':'moveTo'](...T1(2.2-i*.07,-.45+k*.3+.06*Math.sin(i*.6+k)));g.stroke()}
+  if(v==14||v==16){let q=31;const R=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<34;i++){g.fillStyle=[vc,'#0009','#fff5'][i%3];const z=2.2-R()*4.3,x=-.85+R()*1.7,w=v==16?.03+R()*.05:.12+R()*.16,l=v==16?.2+R()*.6:w;pt([[z,x],[z-l*.3,x+w],[z-l,x+w*.7],[z-l*.9,x-w*.4],[z-l*.3,x-w*.6]])}g.fillStyle=vc}
+  if(v==15){g.strokeStyle=vc;W.forEach(w=>{if(w.paseo)return;const p=w.p;if(Math.hypot(p[0].x,p[0].z)>700)return;g.lineWidth=w.av?8:4;g.beginPath();p.forEach((q,i)=>g[i?'lineTo':'moveTo'](...T1(q.x*.0032,q.z*.0032*.5)));g.stroke()})}
   if(v==3)pt([[2.2,-.9],[2.2,.9],[1.72,.9],[1.5,0],[1.72,-.9]]);
   g.strokeStyle='#000b';g.lineWidth=1.8;const h0=C.cab[3]+.03,tr0=C.cab[0]-.04;g.beginPath();g.moveTo(...T1(h0,-.7));g.lineTo(...T1(1.98,-.6));g.lineTo(...T1(2.03,0));g.lineTo(...T1(1.98,.6));g.lineTo(...T1(h0,.7));if(!C.caja&&tr0>-1.9){g.moveTo(...T1(tr0,-.62));g.lineTo(...T1(-2.03,-.62));g.moveTo(...T1(tr0,.62));g.lineTo(...T1(-2.03,.62))}g.stroke();g.restore();
   g.fillStyle=col;g.fillRect(0,1008,16,16)})}
@@ -107,8 +126,11 @@ function llanta(q,s,M){const g=new T.Group,met=M.met[q]||M.met[0],put=(geo,m,x=0
   put(new T.CylinderGeometry(.034,.042,.02,10).rotateZ(-Math.PI/2),q==0?M.neg:M.cromo,[.09,.085,.08,.055,.09,.09,.045][q]);if(s<0)g.rotation.y=Math.PI;return g}
 
 // lo que cambian las piezas de rendimiento
-function afinado(C,tu={}){const Q=i=>i=='su'?(tu[i]||0)*.4:(tu[i]||0)*.6;return{...C,top:C.top+Q('mo')*.75+Q('cj')*.2,acc:C.acc+Q('mo')*.34+Q('cj')*.16,turn:C.turn+Q('go')*.008+Q('su')*.012,grip:(C.gb||1)+Q('go')*.02,cap:1+Q('ni')*.2,fre:(C.fre||1)+Q('fr')*.022}}
-const potencia=(k,tu)=>{const c=afinado(CARS[k],tu);return Math.round((c.top-54)*13+(c.acc-14)*28+(c.turn-.9)*330+(c.grip-1)*420+(c.cap-1)*40+(c.fre-1)*260+100)};
+/* Qué suma cada pieza por punto (cinco niveles son tres puntos; en la suspensión, dos), según la variante. Las tres valen casi
+   lo mismo en potencia total: cambia dónde. nf empuje del nitro, llu cuánto de la lluvia anulan las gomas. */
+const SUMA={mo:[{top:.75,acc:.34},{top:.45,acc:.48},{top:1.1,acc:.18}],cj:[{top:.2,acc:.16},{top:.05,acc:.23},{top:.42,acc:.06}],ni:[{cap:.2},{cap:.08,nf:.12},{cap:.34,nf:-.1}],go:[{turn:.008,grip:.02},{turn:.008,grip:.014,llu:.25},{turn:.022,grip:.009}],fr:[{fre:.022},{fre:.012,acc:.09},{fre:.03,turn:-.006}],su:[{turn:.012},{turn:.02,grip:-.006},{turn:.004,grip:.007}]};
+function afinado(C,tu={}){const o={...C,grip:C.gb||1,cap:1,fre:C.fre||1,nf:1,llu:0};for(const k in SUMA){const n=niv5(tu[k])*(k=='su'?.4:.6),S=SUMA[k][var5(tu[k])]||{};for(const q in S)o[q]+=S[q]*n}return o}
+const potencia=(k,tu)=>{const c=afinado(CARS[k],tu);return Math.round((c.top-54)*13+(c.acc-14)*28+(c.turn-.9)*330+(c.grip-1)*420+(c.cap-1)*40+(c.fre-1)*260+(c.nf-1)*40+c.llu*10+100)};
 const estilo=tu=>Object.keys(PARTS).filter(k=>PARTS[k].g).reduce((s,k)=>s+(tu[k]?.35+.65*(PARTS[k].ti[tu[k]]||(PARTS[k].es?3:1))/5:0),0)/11*10;
 const beamT=tex(cv(128,256,(g,w,h)=>{const im=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const d=(h-y)/h,s=.1+d*.36,u=Math.abs(x/w-.5)/s,a=Math.max(0,1-u*u)*Math.pow(1-d,1.3)*Math.min(1,d*8),i=(y*w+x)*4;im.data[i]=im.data[i+1]=im.data[i+2]=255;im.data[i+3]=a*255}g.putImageData(im,0,0)}));
 function quitar(c){c.g.traverse(o=>{if(o.isMesh)LACAS.delete(o.material)});c.g.parent&&c.g.parent.remove(c.g);c.g.traverse(o=>{if(o.isMesh&&!o.geometry.userData.fija)o.geometry.dispose()});c.hoja.dispose()}
