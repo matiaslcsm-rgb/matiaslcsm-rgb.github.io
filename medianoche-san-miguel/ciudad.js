@@ -36,14 +36,14 @@ const OBST=[{x:-8,z:-6,r:4.6}];let arbZ=null;
 const RESERVA=[],ABIERTO=[];
 
 /* ---------- RELIEVE ----------
-   Alturas reales (relieve.js) en metros respecto de la plaza. La ciudad es suave: EXA la acentúa un poco para que se note
-   manejando. Las vías van sobre un terraplén bajo y España pasa por abajo de ellas (TUN). */
-const EXA=1.5,RIEL=MAPA.rail.map(r=>({n:r[0],p:dec(r[1])}));
+   Alturas reales (relieve.js) en metros respecto de la plaza. La ciudad es suave: EXA la acentúa bastante para que se note
+   manejando; las subidas están donde están de verdad, pero más empinadas. Las vías van sobre un terraplén bajo y España pasa por abajo de ellas (TUN). */
+const EXA=4.2,RIEL=MAPA.rail.map(r=>({n:r[0],p:dec(r[1])}));
 const {AL,AX,AZ,AP,AN,AM}=(()=>{const q=window.RELIEVE,AP=8,AX=-3440,AZ=-2240,AN=726,AM=553,AL=new Float32Array(AN*AM),b=t=>[(1-t)**3/6,(3*t*t*t-6*t*t+4)/6,(-3*t*t*t+3*t*t+3*t+1)/6,t*t*t/6],g=(i,j)=>q.h[clamp(j,0,q.nz-1)*q.nx+clamp(i,0,q.nx-1)];
   for(let j=0;j<AM;j++){const w=(AZ+j*AP-q.z)/q.p,J=Math.floor(w),B=b(w-J);for(let i=0;i<AN;i++){const u=(AX+i*AP-q.x)/q.p,I=Math.floor(u),A=b(u-I);let h=0;for(let y=0;y<4;y++)for(let x=0;x<4;x++)h+=A[x]*B[y]*g(I+x-1,J+y-1);AL[j*AN+i]=h/100*EXA}}
   const o=AL[Math.round(-AZ/AP)*AN+Math.round(-AX/AP)];for(let i=0;i<AL.length;i++)AL[i]-=o;return{AL,AX,AZ,AP,AN,AM}})();
 const terreno=(x,z)=>{const u=clamp((x-AX)/AP,0,AN-1.001),w=clamp((z-AZ)/AP,0,AM-1.001),i=u|0,j=w|0,a=u-i,b=w-j,k=j*AN+i;return(AL[k]*(1-a)+AL[k+1]*a)*(1-b)+(AL[k+AN]*(1-a)+AL[k+AN+1]*a)*b};
-const TERR=.34,TERW=9,RG=new Map();RIEL.forEach(r=>{for(let i=1;i<r.p.length;i++){const p=r.p[i-1],q=r.p[i],l=Math.hypot(q.x-p.x,q.z-p.z);if(l<.5)continue;const s={x:p.x,z:p.z,dx:(q.x-p.x)/l,dz:(q.z-p.z)/l,l};for(let x=Math.floor((Math.min(p.x,q.x)-12)/GS);x<=Math.floor((Math.max(p.x,q.x)+12)/GS);x++)for(let z=Math.floor((Math.min(p.z,q.z)-12)/GS);z<=Math.floor((Math.max(p.z,q.z)+12)/GS);z++){const k=x*4096+z;let c=RG.get(k);c||RG.set(k,c=[]);c.push(s)}}});
+const TERR=.62,TERW=9,RG=new Map();RIEL.forEach(r=>{for(let i=1;i<r.p.length;i++){const p=r.p[i-1],q=r.p[i],l=Math.hypot(q.x-p.x,q.z-p.z);if(l<.5)continue;const s={x:p.x,z:p.z,dx:(q.x-p.x)/l,dz:(q.z-p.z)/l,l};for(let x=Math.floor((Math.min(p.x,q.x)-12)/GS);x<=Math.floor((Math.max(p.x,q.x)+12)/GS);x++)for(let z=Math.floor((Math.min(p.z,q.z)-12)/GS);z<=Math.floor((Math.max(p.z,q.z)+12)/GS);z++){const k=x*4096+z;let c=RG.get(k);c||RG.set(k,c=[]);c.push(s)}}});
 const dVia=(x,z)=>{const c=RG.get(Math.floor(x/GS)*4096+Math.floor(z/GS));let d=1e9;if(c)for(const s of c){const u=clamp((x-s.x)*s.dx+(z-s.z)*s.dz,0,s.l);d=Math.min(d,Math.hypot(x-s.x-s.dx*u,z-s.z-s.dz*u))}return d};
 const altura=(x,z)=>{const h=terreno(x,z),d=dVia(x,z);return d<TERW?h+TERR*.5*(1+Math.cos(Math.PI*Math.max(0,d-1.6)/(TERW-1.6))):h};
 // el bajonivel de España: distancia a lo largo y profundidad
@@ -51,7 +51,11 @@ const TUN=(()=>{const w=W.find(w=>w.name=='España'&&w.p.some((p,i)=>i&&w.len>12
 const hondo=u=>{const t=TUN.tun,d=Math.abs(u-t.m)-t.a;if(d>=t.r)return 0;if(d<=0)return t.prof;const q=1-d/t.r;return t.prof*q*q*(3-2*q)};
 const enTun=(x,z)=>{if(!TUN)return null;let u=0,b=null,bd=1e9;for(let k=1;k<TUN.p.length;k++){const p=TUN.p[k-1],q=TUN.p[k],l=Math.hypot(q.x-p.x,q.z-p.z)||.01,dx=(q.x-p.x)/l,dz=(q.z-p.z)/l,v=clamp((x-p.x)*dx+(z-p.z)*dz,0,l),d=Math.hypot(x-p.x-dx*v,z-p.z-dz*v);if(d<bd){bd=d;b=u+v}u+=l}return bd<9.5?b:null};
 // altura del piso donde se maneja; t dice si se va por el bajonivel
-const suelo=(x,z,t)=>{if(t){const u=enTun(x,z);if(u!=null){const h=hondo(u);if(h>0)return terreno(x,z)-h}}return altura(x,z)};
+/* El tren parado en el paso a nivel de Balbín: se corta para dejar pasar por un lado y del otro queda una chata con rampas.
+   RMP guarda el lugar; u va a lo largo de la calle y v a lo ancho. */
+const RMP={on:false};
+const alzada=(x,z)=>{if(!RMP.on||Math.abs(x-RMP.x)>32||Math.abs(z-RMP.z)>32)return 0;const a=x-RMP.x,b=z-RMP.z,u=Math.abs(a*RMP.dx+b*RMP.dz-RMP.uc),v=-a*RMP.dz+b*RMP.dx;if(v<RMP.v0||v>RMP.v1||u>RMP.md+RMP.l)return 0;return u<=RMP.md?RMP.h:RMP.h*Math.pow(1-(u-RMP.md)/RMP.l,1.18)};
+const suelo=(x,z,t)=>{if(t){const u=enTun(x,z);if(u!=null){const h=hondo(u);if(h>0)return terreno(x,z)-h}}return altura(x,z)+alzada(x,z)};
 // por cuál de los dos niveles va algo que se mueve: sólo se elige en las bocas, donde están a la par
 const nivel=(o,x,z)=>{if(!TUN||Math.abs(x+460)>190||Math.abs(z+110)>190){o.tun=false;return}const u=enTun(x,z);if(u==null){o.tun=false;return}if(hondo(u)<.45){const c=cerca(x,z,soloVias);o.tun=!!c.s&&c.s.w===TUN}};
 const arriba=s=>s.on&&s.w!==TUN,abajo=s=>s.on&&(s.w===TUN||!!s.n);
@@ -445,7 +449,7 @@ function armar(Z){let sd=seed;seed=Math.abs(Z.k*7919+13)%2147483646||1;const G={
     // y en las de Balbín
     {const q=colectivoEn(w);if(q){Z.bon=Z.bon||[];Z.bon.push(q);Z.est.push({x:q.x,z:q.z,h:q.h,m:{l:11.5,w:2.5},v:0,bon:1})}}
     // autos estacionados
-    for(const s of est)for(let u=B0+3;u<B1-2.6;u+=rr(5.3,6.6)){if(Z.bon&&Z.bon.some(o=>{const p=sobre(w,u);return Math.hypot(o.x-p.x,o.z-p.z)<14.5})||RESERVA.some(o=>{const p=sobre(w,u);return Math.hypot(o.x-p.x,o.z-p.z)<13}))continue;const q=hash(w.i*31+(u*3|0),s+2);if(q<(w.cen?.2:.4))continue;const p=sobre(w,u),v=(h+.28)*s,ce=cerca(p.x-p.dz*(h+.6)*s,p.z+p.dx*(h+.6)*s,o=>!!o.w&&o.w!==w);if(ce.s&&ce.d<2.2||Math.hypot(p.x+60,p.z+39)<17)continue;const k=q<.62?0:q<.86?1:q<.94?2:3,c=AUTOCOL[(q*977|0)%AUTOCOL.length],x=p.x-p.dz*v,z=p.z+p.dx*v,sen=w.mano||s;const i0=G.auc.i.length;autoBajo(G.auc,x,z,0,Math.atan2(p.dx*sen,p.dz*sen),k,c,k>1?1.78:1.68,1);const i1=G.auc.i.length;autoBajo(G.aul,x,z,0,Math.atan2(p.dx*sen,p.dz*sen),k,c,k>1?1.78:1.68,1,1);Z.est.push({x,z,h:Math.atan2(p.dx,p.dz),m:{l:k==1?3.8:k?4.5:4.2,w:1.7},v:0,i0,i1,k,hc:Math.atan2(p.dx*sen,p.dz*sen),ci:(q*977|0)%AUTOCOL.length,q})}
+    for(const s of est)for(let u=B0+3;u<B1-2.6;u+=rr(5.3,6.6)){if(RMP.on&&(()=>{const p=sobre(w,u);return Math.hypot(p.x-RMP.x,p.z-RMP.z)<21})())continue;if(Z.bon&&Z.bon.some(o=>{const p=sobre(w,u);return Math.hypot(o.x-p.x,o.z-p.z)<14.5})||RESERVA.some(o=>{const p=sobre(w,u);return Math.hypot(o.x-p.x,o.z-p.z)<13}))continue;const q=hash(w.i*31+(u*3|0),s+2);if(q<(w.cen?.2:.4))continue;const p=sobre(w,u),v=(h+.28)*s,ce=cerca(p.x-p.dz*(h+.6)*s,p.z+p.dx*(h+.6)*s,o=>!!o.w&&o.w!==w);if(ce.s&&ce.d<2.2||Math.hypot(p.x+60,p.z+39)<17)continue;const k=q<.62?0:q<.86?1:q<.94?2:3,c=AUTOCOL[(q*977|0)%AUTOCOL.length],x=p.x-p.dz*v,z=p.z+p.dx*v,sen=w.mano||s;const i0=G.auc.i.length;autoBajo(G.auc,x,z,0,Math.atan2(p.dx*sen,p.dz*sen),k,c,k>1?1.78:1.68,1);const i1=G.auc.i.length;autoBajo(G.aul,x,z,0,Math.atan2(p.dx*sen,p.dz*sen),k,c,k>1?1.78:1.68,1,1);Z.est.push({x,z,h:Math.atan2(p.dx,p.dz),m:{l:k==1?3.8:k?4.5:4.2,w:1.7},v:0,i0,i1,k,hc:Math.atan2(p.dx*sen,p.dz*sen),ci:(q*977|0)%AUTOCOL.length,q})}
     // lo que hay en las veredas del centro: bolsas, tachos, caballetes y motos
     if(w.cen&&L>40&&w!==TUN)for(const s of[-1,1])for(let u=a+7;u<b-7;u+=6.5){const g=hash(w.i*13+(u|0),s+60);if(g>.62)continue;const p=sobre(w,u),q=(v,d=0)=>[p.x-p.dz*v*s+p.dx*d,p.z+p.dx*v*s+p.dz*d],an=Math.atan2(p.dx,p.dz),c=q(h+.55);if(arbZ&&arbZ.some(o=>Math.hypot(o.x-c[0],o.z-c[1])<1.3))continue;
       if(g<.2)for(let k=0;k<2+(g*50|0)%3;k++){const e=q(h+.5+(k%2)*.35,k*.36-.4),t=.3+((g*97*(k+2))%1)*.16;G.prop.box(e[0],e[1],.13,t*1.25,t,t*1.1,k*1.3+g*9,[.035,.036,.045]);G.prop.box(e[0],e[1],.13+t,t*.6,t*.3,t*.55,k+g*5,[.045,.046,.055])}
@@ -524,9 +528,19 @@ function copasPlaza(L,p){let o=0,v0=0,v1=0,oo=0;for(const[n,t]of L.m){if(n=='ver
     if(n=='fronda'||n=='seca'){p.fill(0,o*9,(o+t)*9);o+=t;continue}if(n!='verde'){o+=t;continue}const par=new Map,raiz=q=>{while(par.get(q)!=q)q=par.get(q);return q},cl=i=>Math.round(p[i*3]*50)+','+Math.round(p[i*3+1]*50)+','+Math.round(p[i*3+2]*50);for(let f=o;f<o+t;f++){const a=[0,1,2].map(j=>cl(f*3+j));a.forEach(q=>par.has(q)||par.set(q,q));par.set(raiz(a[1]),raiz(a[0]));par.set(raiz(a[2]),raiz(a[0]))}const M=new Map;for(let i=o*3;i<(o+t)*3;i++){const r=raiz(cl(i));M.has(r)?M.get(r).push(i):M.set(r,[i])}
     const G=new Geo;M.forEach(V=>{const b=[1e9,-1e9,1e9,-1e9,1e9,-1e9];V.forEach(i=>{for(let e=0;e<3;e++){b[e*2]=Math.min(b[e*2],p[i*3+e]);b[e*2+1]=Math.max(b[e*2+1],p[i*3+e])}});const cx=(b[0]+b[1])/2,cy=(b[2]+b[3])/2,cz=(b[4]+b[5])/2,rx=(b[1]-b[0])/2,ry=(b[3]-b[2])/2,rz=(b[5]-b[4])/2;if(cy<2.2||rx<.8)return;V.forEach(i=>{p[i*3]=cx+(p[i*3]-cx)*.6;p[i*3+1]=cy+(p[i*3+1]-cy)*.55;p[i*3+2]=cz+(p[i*3+2]-cz)*.6});ramitos(G,L.x+cx,cy,L.z+cz,rx,ry,rz,Math.min(150,Math.round(7*(rx*rz+ry*(rx+rz)))),1.1)});
     if(G.i.length){const m=G.mesh(MAT.hoja);sc.add(m)}o+=t}}
+// divide los triángulos largos para que sigan las lomas y no se entierren
+function partir(p,c,m){const P=[],C=[],f=(a,b,d,k,n)=>{const L=[[a,b,d],[b,d,a],[d,a,b]].map(e=>[Math.hypot(e[0][0]-e[1][0],e[0][2]-e[1][2]),e]).sort((x,y)=>y[0]-x[0])[0];if(L[0]>m&&n<9){const[u,v,w]=L[1],h=[(u[0]+v[0])/2,(u[1]+v[1])/2,(u[2]+v[2])/2];f(u,h,w,k,n+1);f(h,v,w,k,n+1)}else{P.push(...a,...b,...d);C.push(...k,...k,...k)}};for(let i=0;i<p.length;i+=9)f([p[i],p[i+1],p[i+2]],[p[i+3],p[i+4],p[i+5]],[p[i+6],p[i+7],p[i+8]],[c[i],c[i+1],c[i+2]],0);return[new Float32Array(P),new Float32Array(C)]}
+// corta el tren sobre la calle: recorta cada triángulo contra los dos bordes y tapa las puntas de los vagones
+function cortarTren(L,p,c){const q=PASO.find(q=>Math.hypot(q.x+178,q.z-92)<12);if(!q)return[p,c];const G=q.hw+.9,X=q.x-L.x,Z=q.z-L.z,V=(x,z)=>-(x-X)*q.dz+(z-Z)*q.dx,U=(x,z)=>(x-X)*q.dx+(z-Z)*q.dz,P=[],C=[];let u0=1e9,u1=-1e9,y1=0,cr=null;
+  const poli=(T,s)=>{const o=[];for(let i=0;i<T.length;i++){const a=T[i],b=T[(i+1)%T.length],da=a[3]*s-G,db=b[3]*s-G;if(da>=0)o.push(a);if(da>=0!=db>=0){const t=da/(da-db);o.push([lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t),G*s])}}return o};
+  for(let i=0;i<p.length;i+=9){const T=[0,3,6].map(k=>[p[i+k],p[i+k+1],p[i+k+2],V(p[i+k],p[i+k+2])]),co=[c[i],c[i+1],c[i+2]],lo=Math.min(...T.map(t=>t[3])),hi=Math.max(...T.map(t=>t[3]));
+    if(hi<=-G||lo>=G||T.every(t=>Math.abs(U(t[0],t[2]))>14)){for(let k=0;k<9;k++){P.push(p[i+k]);C.push(c[i+k])}continue}
+    for(const s of[1,-1]){const o=poli(T,s);for(let k=1;k<o.length-1;k++)for(const t of[o[0],o[k],o[k+1]]){P.push(t[0],t[1],t[2]);C.push(...co)}for(const t of o)if(Math.abs(Math.abs(t[3])-G)<.01&&t[1]>.3){const u=U(t[0],t[2]);u0=Math.min(u0,u);u1=Math.max(u1,u);y1=Math.max(y1,t[1]);cr=cr||co}}}
+  if(u1<u0)return[p,c];const at=(u,v,y)=>[X+q.dx*u-q.dz*v,y,Z+q.dz*u+q.dx*v];for(const s of[1,-1]){const cara=(a,b,y0,yy,k,e)=>{const Q=[at(a,(G-e)*s,y0),at(b,(G-e)*s,y0),at(b,(G-e)*s,yy),at(a,(G-e)*s,yy)];for(const i of[0,1,2,0,2,3]){P.push(...Q[i]);C.push(...k)}},m=(u0+u1)/2,W=(u1-u0)/2;cara(u0,u1,.45,y1,[.62,.63,.62],0);cara(u0+.05,u1-.05,.5,1.25,[.75,.6,.12],.03);cara(m-W*.72,m-W*.16,2.1,3.05,[.95,.88,.62],.04);cara(m+W*.16,m+W*.72,2.1,3.05,[.95,.88,.62],.04);cara(m-W*.13,m+W*.13,1,y1-.35,[.16,.17,.19],.04)}
+  Object.assign(RMP,{on:true,x:q.x,z:q.z,dx:q.dx,dz:q.dz,uc:(u0+u1)/2,md:(u1-u0)/2+.25,l:9.5,h:1.55,v0:-q.hw+.35,v1:-1.7,G,hw:q.hw});return[new Float32Array(P),new Float32Array(C)]}
 {const b64=(s,C)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new C(u.buffer)},gl=[];
- for(const k in LUGARES){const L=LUGARES[k],P=b64(L.p,Int16Array),I=b64(L.i,Uint16Array),p=new Float32Array(I.length*3),c=new Float32Array(I.length*3);let o=0;for(const[n,t,r,g,b]of L.m){const e=n=='vidrio'?1.25:n=='globo'?2.2:k=='plaza'?.6:1,w=n=='vidrio'?[1,.88,.66]:n=='globo'?[1,1,.9]:[r/255,g/255,b/255];for(let i=0;i<t*3;i++,o++){const q=I[o]*3;p[o*3]=P[q]/50;p[o*3+1]=P[q+1]/50;p[o*3+2]=P[q+2]/50;c[o*3]=w[0]*e;c[o*3+1]=w[1]*e;c[o*3+2]=w[2]*e}}
-  if(k=='plaza')copasPlaza(L,p);
+ for(const k in LUGARES){const L=LUGARES[k],P=b64(L.p,Int16Array),I=b64(L.i,Uint16Array);let p,c;p=new Float32Array(I.length*3);c=new Float32Array(I.length*3);let o=0;for(const[n,t,r,g,b]of L.m){const e=n=='vidrio'?1.25:n=='globo'?2.2:k=='plaza'?.6:1,w=n=='vidrio'?[1,.88,.66]:n=='globo'?[1,1,.9]:[r/255,g/255,b/255];for(let i=0;i<t*3;i++,o++){const q=I[o]*3;p[o*3]=P[q]/50;p[o*3+1]=P[q+1]/50;p[o*3+2]=P[q+2]/50;c[o*3]=w[0]*e;c[o*3+1]=w[1]*e;c[o*3+2]=w[2]*e}}
+  if(k=='plaza')copasPlaza(L,p);if(k=='estacion'){[p,c]=cortarTren(L,p,c);[p,c]=partir(p,c,9)}
   const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('color',new T.BufferAttribute(c,3));g.computeVertexNormals();conAltura(g,L.x,L.z);
   // la municipalidad: las franjas de vidrio se reparten en ventanas, unas prendidas y otras no
   const muni=k=='municipalidad';if(muni){const v=new Float32Array(p.length/3);let o=0;for(const[n,t]of L.m)for(let i=0;i<t*3;i++)v[o++]=n=='vidrio'?1:0;g.setAttribute('vi',new T.BufferAttribute(v,1))}
@@ -539,5 +553,15 @@ function copasPlaza(L,p){let o=0,v0=0,v1=0,oo=0;for(const[n,t]of L.m){if(n=='ver
    for(let k=0;k<9;k++)G.box(x-p.dx*s*.5+p.dz*s*k*.07,z-p.dz*s*.5-p.dx*s*k*.07,1.1+k*.62,.13,.63,.13,0,k%2?[.86,.84,.8]:[.75,.07,.05]);
  }});const m=G.mesh(MAT.prop);m.geometry.computeVertexNormals();sc.add(m);
  const a=puntos(gl,GL);a.renderOrder=6;a.frustumCulled=false;sc.add(a);const r=puntos(PASO.flatMap(p=>[-1,1].map(s=>({x:p.x+p.dx*6*s-p.dz*(p.hw+.8)*s,y:3,z:p.z+p.dz*6*s+p.dx*(p.hw+.8)*s,c:'#ff2a1a',s:6}))),mk(1));r.renderOrder=6;r.frustumCulled=false;sc.add(r);sc.userData.rojas=r}
+// la chata y sus dos rampas
+if(RMP.on){const G=new Geo,R=RMP,at=(u,v,y)=>[R.x+R.dx*(R.uc+u)-R.dz*v,y,R.z+R.dz*(R.uc+u)+R.dx*v],gl=[],N=8,a=R.v0,b=R.v1,H=t=>R.h*Math.pow(t,1.18);
+ G.flat(at(-R.md,a,R.h),at(-R.md,b,R.h),at(R.md,b,R.h),at(R.md,a,R.h),null,[.3,.24,.17]);for(let i=1;i<9;i++){const u=lerp(-R.md,R.md,i/9);G.flat(at(u-.03,a,R.h+.01),at(u-.03,b,R.h+.01),at(u+.03,b,R.h+.01),at(u+.03,a,R.h+.01),null,[.1,.08,.06])}
+ for(const v of[a,b]){G.quad(at(-R.md,v,.95),at(R.md,v,.95),at(R.md,v,R.h),at(-R.md,v,R.h),null,[.42,.1,.07],[.55,.14,.09]);for(const u of[-R.md*.55,R.md*.55]){const q=at(u,v,0);G.box(q[0],q[2],.08,.85,.85,.16,Math.atan2(R.dx,R.dz)+Math.PI/2,[.12,.12,.13])}}
+ for(const s of[1,-1]){for(let k=0;k<N;k++){const t0=k/N,t1=(k+1)/N,u0=s*(R.md+R.l*(1-t0)),u1=s*(R.md+R.l*(1-t1)),h0=H(t0)+.02,h1=H(t1)+.02,c=k%2?[.5,.52,.5]:[.44,.46,.45];G.flat(at(u0,a,h0),at(u0,b,h0),at(u1,b,h1),at(u1,a,h1),null,c);
+   for(const v of[a,b])G.quad(at(u0,v,0),at(u1,v,0),at(u1,v,h1),at(u0,v,h0),null,k%2?[.85,.6,.05]:[.05,.05,.05]);
+   // flechas pintadas que apuntan al salto
+   if(k%2==1){const m=(a+b)/2,w=(b-a)*.3,um=(u0+u1)/2,d=(u1-u0)*.5,hm=(h0+h1)/2;for(const z of[-1,1])G.flat(at(um+d,m,h1+.02),at(um,m+w*z,hm+.02),at(um-d,m+w*z,h0+.02),at(um,m,hm+.02),null,[1.2,.72,.08])}}
+  for(const v of[a+.15,b-.15])for(const t of[.25,.6,1]){const q=at(s*(R.md+R.l*(1-t)),v,0);gl.push({x:q[0],y:H(t)+.14,z:q[2],c:'#ffb52e',s:1.6})}}
+ sc.add(G.mesh(MAT.liso));const p=puntos(gl,mk(1));p.renderOrder=6;sc.add(p)}
 let relojS=0;function semaforos(t){const f=t%24;const v=new T.Color('#3dffa0'),r=new T.Color('#ff2a1a'),y=new T.Color('#ffb52e');SA.uniforms.tin.value=f<10?v:f<12?y:r;SB.uniforms.tin.value=f<12?r:f<22?v:y;relojS=f}
 const verde=(dx,dz)=>Math.abs(dx*.76+dz*.65)>.7?relojS<10:(relojS>=12&&relojS<22);

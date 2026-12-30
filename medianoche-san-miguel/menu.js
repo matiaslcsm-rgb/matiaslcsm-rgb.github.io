@@ -1,7 +1,7 @@
 /* ---------- PORTADA, MENÚ, GUÍA Y PRÁCTICA ----------
    La portada recorre la ciudad de verdad, con dos autos del barrio adelante. El menú se maneja con mouse, dedo,
    teclado (flechas, Enter, Q y E, Esc) o joystick. */
-const VERSION='1.3',TIT={on:false,s:0,u:0,L:0,t:0,cars:[]};
+const VERSION='1.4',TIT={on:false,s:0,u:0,L:0,t:0,cars:[]};
 const TOMAS=[['Domingo Perón','Rodríguez Peña','Tribulato',[9,15],2.6],['Paunero','Rodríguez Peña','Tribulato',[6,24],1.3],['Faustino Sarmiento','Rodríguez Peña','Tribulato',[20,29],-2.2],['Balbín','José María Paz','Domingo Perón',[31,12],2.4]];
 function toma(i){const[c,a,b,ks,of]=TOMAS[i%TOMAS.length],A=cruce(c,a),B=cruce(c,b);TIT.cars.forEach(q=>quitar(q));TIT.cars=[];if(!A||!B)return;TIT.i=i;TIT.L=Math.hypot(B.x-A.x,B.z-A.z);TIT.a=A;TIT.fx=(B.x-A.x)/TIT.L;TIT.fz=(B.z-A.z)/TIT.L;TIT.u=18;TIT.of=of;TIT.t=0;for(const k of ks){const R=CARS[k].R,q=makeCar(k,PAINT[R.p],NEON[R.ne],R.t,save.cal==2||touch);q.b.position.y=-q.low;TIT.cars.push(q)}for(let n=0;n<(touch?3:8);n++)if(!zonas(A.x+TIT.fx*60,A.z+TIT.fz*60))break}
 function titulo(dt){const T0=TIT;T0.t+=dt;T0.u+=dt*15;if(T0.t>13||T0.u>T0.L-70)toma(T0.i+1);const v=clamp(Math.min(T0.t/.9,(13-T0.t)/.7),0,1);$('neg').style.opacity=1-v;
@@ -9,19 +9,24 @@ function titulo(dt){const T0=TIT;T0.t+=dt;T0.u+=dt*15;if(T0.t>13||T0.u>T0.L-70)t
   T0.cars.forEach((c,i)=>{const u=T0.u+8.5+i*8+Math.sin(t*.5+i*2)*2.4,o=T0.of+(i?-2.7:0)+Math.sin(t*.42+i*3)*.7,q=P(u,o),y=altura(q.x,q.z),e=P(u+1.4,o),d=P(u-1.4,o);c.g.position.set(q.x,y,q.z);c.g.rotation.set(-Math.atan((altura(e.x,e.z)-altura(d.x,d.z))/2.8),h+Math.cos(t*.42+i*3)*.02,0);c.wh.forEach(w=>w.userData.spin.rotation.x+=dt*15/.33);c.br.material.opacity=.45});
   const k=T0.i%2,cq=P(T0.u+(k?-1:1)*Math.sin(t*.2)*2,T0.of*-.35+Math.sin(t*.17)*2.2),y=altura(cq.x,cq.z),l=P(T0.u+13,T0.of*.6);cam.clearViewOffset();cam.fov=k?48:58;cam.position.set(cq.x,y+(k?.75:1.5)+Math.sin(t*.4)*.12,cq.z);cam.lookAt(l.x,altura(l.x,l.z)+1.25,l.z);cam.updateProjectionMatrix();sc.userData.sky.position.copy(cam.position);LUZ_CH.value=.74;ren.render(sc,cam);componer(.012,0,dt)}
 function abrirPortada(){if(window.__noloop&&!window.__portada)return;TIT.on=true;$('ini').hidden=false;$('menu').hidden=true;$('ini').classList.add('ya');$('iniT').textContent=touch?'Tocá para empezar':'Apretá una tecla';ponerClima(0);ponerReflejo(env);toma(TIT.i==null?0:TIT.i+1)}
-function cerrarPortada(){if(!TIT.on)return;TIT.on=false;TIT.cars.forEach(q=>quitar(q));TIT.cars=[];$('ini').hidden=true;$('neg').style.opacity=0;$('menu').hidden=false;audio();radioModo(true);tam();aMenu();menu();if(!save.tut)$('pri').hidden=false;foco()}
+function cerrarPortada(){if(!TIT.on)return;TIT.on=false;TIT.cars.forEach(q=>quitar(q));TIT.cars=[];$('ini').hidden=true;$('neg').style.opacity=0;$('menu').hidden=false;CASA=grande();audio();radioModo(true);tam();aMenu();menu();if(!save.tut)$('pri').hidden=false;foco()}
 $('ini').addEventListener('pointerdown',e=>{if(TIT.on){e.preventDefault();e.stopPropagation();cerrarPortada()}});
 
 /* ---------- MOVERSE POR EL MENÚ ---------- */
 const NAVE={sel:null};
 const visibles=()=>{const R=!$('pri').hidden?$('pri'):!$('tap').hidden?$('tap'):!$('end').hidden?$('end'):!$('pau').hidden?$('pau'):$('menu');return[...R.querySelectorAll('button,a[href],summary')].filter(b=>!b.disabled&&b.offsetParent&&b.getClientRects().length)};
 const clave=b=>{const L=[];while(b&&!b.id){if(!b.parentElement)return null;L.unshift([...b.parentElement.children].indexOf(b));b=b.parentElement}return b?['#'+b.id,...L].join('>'):null};
-function foco(b){if(touch)return;b=b||document.querySelector('#tabs [aria-pressed=true]');if(b){b.focus({preventScroll:false});NAVE.sel=clave(b)}}
+function foco(b){if(touch)return;b=b||(CASA||!grande()?document.querySelector('#tabs [aria-pressed=true]'):visibles().find(b=>b.getAttribute('aria-pressed')=='true'));if(b){b.focus({preventScroll:false});NAVE.sel=clave(b)}}
 function refoco(){if(!NAVE.sel||document.activeElement&&document.activeElement!==document.body)return;const m=NAVE.sel.split('>');let b=document.querySelector(m[0]);for(let i=1;b&&i<m.length;i++)b=b.children[m[i]];if(b&&b.focus)b.focus({preventScroll:true})}
 function mover(dx,dy){const L=visibles(),a=L.includes(document.activeElement)?document.activeElement:null;if(!a){foco(L.find(b=>b.getAttribute('aria-pressed')=='true')||L[0]);return}const r=a.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;let m=null,md=1e9;for(const b of L){if(b===a)continue;const q=b.getBoundingClientRect(),x=(q.left+q.right)/2,y=(q.top+q.bottom)/2;let d;if(dx){const ad=(x-cx)*dx;if(ad<6)continue;const ov=q.top<r.bottom-2&&q.bottom>r.top+2;d=ad+(ov?0:400+Math.abs(y-cy)*3)}else{const ad=dy>0?q.top-r.bottom:r.top-q.bottom;if(ad<-4)continue;const ox=Math.max(0,Math.max(q.left-r.right,r.left-q.right));d=ad*2+ox*1.5+Math.abs(x-cx)*.25}if(d<md){md=d;m=b}}if(m){foco(m);suena('tac',.3,1,0,0)}}
-function seccion(d){const o=[0,1,2,3,5,4],i=o.indexOf(save.tab);const b=document.querySelectorAll('#tabs button')[o[(i+d+6)%6]];b.click();foco(document.querySelector('#tabs [aria-pressed=true]'));suena('elige',.35,1,0,.2)}
-addEventListener('keydown',e=>{if(TIT.on){if(!e.repeat&&!/^(F\d+|Alt|Control|Meta|Shift)/.test(e.key)){e.preventDefault();e.stopImmediatePropagation();cerrarPortada()}return}const capa=mode=='menu'||!$('end').hidden||!$('pau').hidden;if(!capa)return;const D={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.code];if(D){e.preventDefault();mover(...D);return}
-  if(mode!='menu'||e.repeat)return;if(!$('pri').hidden)return;if(e.code=='KeyQ')seccion(-1);else if(e.code=='KeyE')seccion(1);else if(e.code=='Escape'){if(recV||mira!=null||prob){mira=null;recV=false;prob=null;ponerAuto(true);menu()}else abrirPortada()}else if(e.code=='Space'&&!$('go').disabled&&!$('go').hidden){e.preventDefault();$('go').click()}},true);
+const ORD=[0,1,2,3,5,4];
+function girarCasa(d){save.tab=ORD[(ORD.indexOf(save.tab)+d+6)%6];menu();foco();suena('tac',.35,1,0,0)}
+function entrar(){CASA=false;menu();suena('elige',.4,.9,0,.25);const L=visibles(),v=['ev','rl','ca','pa','aj','gt'][save.tab];foco(L.find(b=>b.closest('#'+v)&&b.getAttribute('aria-pressed')=='true')||L.find(b=>b.closest('#'+v))||L.find(b=>b.closest('#sp'))||L.find(b=>b.id!='vol'))}
+function salirCasa(){CASA=true;menu();foco();suena('elige',.3,1.2,0,.2)}
+$('vol').onclick=salirCasa;
+function seccion(d){if(CASA&&grande()){girarCasa(d);return}const o=[0,1,2,3,5,4],i=o.indexOf(save.tab);const b=document.querySelectorAll('#tabs button')[o[(i+d+6)%6]];b.click();entrar()}
+addEventListener('keydown',e=>{if(TIT.on){if(!e.repeat&&!/^(F\d+|Alt|Control|Meta|Shift)/.test(e.key)){e.preventDefault();e.stopImmediatePropagation();cerrarPortada()}return}const capa=mode=='menu'||!$('end').hidden||!$('pau').hidden;if(!capa)return;const D={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.code];if(D){e.preventDefault();if(mode=='menu'&&CASA&&grande()&&$('pri').hidden&&$('tap').hidden){if(D[0])girarCasa(D[0]);else if(D[1]<0)entrar();return}mover(...D);return}
+  if(mode!='menu'||e.repeat)return;if(!$('pri').hidden)return;if(CASA&&grande()&&e.code=='Enter'){e.preventDefault();entrar();return}if(e.code=='KeyQ')seccion(-1);else if(e.code=='KeyE')seccion(1);else if(e.code=='Escape'){if(recV||mira!=null||prob){mira=null;recV=false;prob=null;ponerAuto(true);menu()}else if(!CASA&&grande())salirCasa();else abrirPortada()}else if(e.code=='Space'&&!$('go').disabled&&!$('go').hidden){e.preventDefault();$('go').click()}},true);
 
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&(mode=='menu'||!$('pau').hidden||!$('end').hidden))suena('elige',.32,b.id=='go'?.8:1,0,.2)},true);
 
@@ -35,11 +40,11 @@ const GUIA=[
 let guiS=0;
 function guia(){botones('gt',GUIA,(v,i)=>guiS==i,(b,g)=>b.textContent=g[0],(v,i)=>{guiS=i;menu()});$('gc').innerHTML=GUIA[guiS][1]();$('gc').scrollTop=0}
 const SECC=[['Carrera','Ganá la noche, zona por zona'],['Carrera rápida','Elegí pista, clima y tránsito'],['Autos','36 para comprar y armar'],['Tuneo','Hacelo tuyo'],['Ajustes','A tu gusto'],['Guía','Todo lo que hay que saber']];
-function pintarMenu(){const[a,b]=SECC[save.tab];$('sec').firstChild.textContent=a;$('sec').lastChild.textContent=b;$('vg').hidden=save.tab!=5;if(save.tab==5)guia();$('go').hidden=save.tab>3;$('pra').onclick=practicar;setTimeout(refoco,0)}
+function pintarMenu(){const[a,b]=SECC[save.tab];for(const q of[$('sec').lastElementChild,$('casa')]){q.firstChild.textContent=a;q.lastChild.textContent=b}$('vg').hidden=save.tab!=5;if(save.tab==5)guia();$('go').hidden=save.tab>3;$('pra').onclick=practicar;setTimeout(refoco,0)}
 
 /* ---------- PRÁCTICA ---------- */
 const LEC={on:false,i:0,t:0,a:0},PASOS=[
- ['Acelerá',()=>touch?'El auto acelera solo.':PAD.on?'Gatillo derecho':'↑ o W',dt=>Math.abs(pl.v)>13],
+ ['Acelerá',()=>touch?'El auto acelera solo.':PAD.on?'Gatillo derecho':'↑ o W',dt=>Math.abs(pl.v)>10],
  ['Doblá para los dos lados',()=>touch?'Apretá las flechas de la izquierda.':PAD.on?'Palanca izquierda':'← y →, o A y D',dt=>{const s=(inp.s||0)+(inp.r?1:0)-(inp.l?1:0);if(s>.4)LEC.a|=1;if(s<-.4)LEC.a|=2;return LEC.a==3}],
  ['Frená',()=>touch?'Botón Freno':PAD.on?'Gatillo izquierdo':'↓ o S',dt=>{if(inp.b&&Math.abs(pl.v)>3)LEC.a+=dt;return LEC.a>.45}],
  ['Derrapá: tomá velocidad, doblá y tocá el derrape',()=>touch?'Botón Derrape':PAD.on?'B':'Espacio mientras doblás',dt=>{if(Math.abs(pl.sl||0)>4.5&&Math.abs(pl.v)>9)LEC.a+=dt;return LEC.a>.55}],

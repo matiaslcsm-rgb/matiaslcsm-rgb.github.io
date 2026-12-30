@@ -12,8 +12,18 @@ function armarMuros(o,pasos){o.mur=[];o.giros=[];const n=pasos.length,veces=new 
       // si la guía cae encima de otra parte del recorrido, no va
       if(o.S.some((r,j)=>{let d=Math.abs(j-u.i);if(!o.ab)d=Math.min(d,o.K-d);return d>R+8&&Math.hypot(r.x-u.x,r.z-u.z)<r.hw+2}))continue;
       o.mur.push({x:u.x,z:u.z,dx:dx/l,dz:dz/l,l,nx:dz/l*s,nz:-dx/l*s,i:u.i,s})}
-    o.giros.push({i:c,s:-s,R})})}
-function chocarMuro(o,r,cb){if(!trk||!trk.mur)return;const K=trk.K;for(const m of trk.mur){let d=Math.abs(m.i-pl.idx);if(!trk.ab)d=Math.min(d,K-d);if(d>9)continue;const ex=o.x-m.x,ez=o.z-m.z,u=ex*m.dx+ez*m.dz;if(u<-.15||u>m.l+.15)continue;const q=ex*m.nx+ez*m.nz;if(q<r&&q>-3.2){const k=r-q;o.x+=m.nx*k;o.z+=m.nz*k;cb&&cb(m.nx,m.nz)}}}
+    o.giros.push({i:c,s:-s,R})});
+  // nada de guías cruzadas en una calle que quedó abierta como atajo
+  if(o.alt&&o.alt.size)o.mur=o.mur.filter(m=>bordeDe(o.alt,m.x+m.dx*m.l/2,m.z+m.dz*m.l/2)>-.8)}
+// distancia al borde de un grupo de calles: negativa adentro
+function bordeDe(set,x,z){let b=99;for(const w of set)for(let k=1;k<w.p.length;k++){const p=w.p[k-1],q=w.p[k],l=Math.hypot(q.x-p.x,q.z-p.z)||1,dx=(q.x-p.x)/l,dz=(q.z-p.z)/l,u=clamp((x-p.x)*dx+(z-p.z)*dz,0,l);b=Math.min(b,Math.hypot(x-p.x-dx*u,z-p.z-dz*u)-w.hw)}return b}
+// las vallas se dibujan sólo donde de verdad cierran: se les saca lo que pisa una calle abierta
+function recortarVallas(o){const S=new Set([...o.ways,...(o.alt||[])]);o.val.forEach(v=>{v.tr=[];if(v.punta){v.tr.push([-v.w,v.w]);return}const n=Math.ceil(v.w*2/.6),C=[...S].filter(w=>w.p.some((p,i)=>i&&(()=>{const q=w.p[i-1],m=Math.hypot(p.x-q.x,p.z-q.z)/2;return Math.hypot((p.x+q.x)/2-v.x,(p.z+q.z)/2-v.z)<m+v.w+w.hw+3})()));let a=null;for(let i=0;i<=n;i++){const t=-v.w+i*v.w*2/n,ok=i<n&&bordeDe(C,v.x-v.dz*(t+.3),v.z+v.dx*(t+.3))>.35;if(ok&&a==null)a=t;if(!ok&&a!=null){if(t-a>1.6)v.tr.push([a,t]);a=null}}});o.val=o.val.filter(v=>v.tr.length)}
+// las defensas chocan siempre, se venga de donde se venga; el lado lo decide dónde está el auto, no la punta que toca
+function chocarMuro(o,r,cb){const yo=Math.abs(o.x-pl.x)<2.5&&Math.abs(o.z-pl.z)<2.5;const da=(m,dos)=>{const ex=o.x-m.x,ez=o.z-m.z,u=ex*m.dx+ez*m.dz;if(u<-.15||u>m.l+.15)return;const q=ex*m.nx+ez*m.nz;if(Math.abs(q)>3.2)return;const c=yo?(pl.x-m.x)*m.nx+(pl.z-m.z)*m.nz:q,s=c<(dos?0:-.9)?-1:1;if(q*s<r){const k=r-q*s;o.x+=m.nx*k*s;o.z+=m.nz*k*s;cb&&cb(m.nx*s,m.nz*s)}};
+  if(trk&&trk.mur)for(const m of trk.mur)if(Math.abs(m.x-o.x)<6&&Math.abs(m.z-o.z)<6)da(m);
+  // costado de la chata y de la parte alta de las rampas
+  if(RMP.on&&Math.abs(o.x-RMP.x)<24&&Math.abs(o.z-RMP.z)<24&&!(yo&&pl.y-altura(pl.x,pl.z)>.42)){if(!RMP.m){const R=RMP,L=R.md+R.l*.6;RMP.m={x:R.x+R.dx*(R.uc-L)-R.dz*R.v1,z:R.z+R.dz*(R.uc-L)+R.dx*R.v1,dx:R.dx,dz:R.dz,l:L*2,nx:-R.dz,nz:R.dx}}da(RMP.m,1)}}
 function dibujarMuros(o,g){const a=new Geo,b=new Geo;let u=0,ant=-9;for(const m of o.mur){if(m.i!=ant+1)u=0;ant=m.i;const B=(y,k)=>[k?m.x+m.dx*m.l:m.x,y,k?m.z+m.dz*m.l:m.z],v=u+m.l/2.4,G=m.s<0;
     // la flecha apunta para donde sigue la calle
     b.quad(B(.04,0),B(.04,1),B(.78,1),B(.78,0),[u,0,v,1],[.8,.77,.72]);const f=[G?-u:u,0,G?-v:v,1];a.quad(B(.86,0),B(.86,1),B(1.62,1),B(1.62,0),f,[1.5,1.5,1.5]);u=v}

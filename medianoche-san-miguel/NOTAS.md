@@ -67,3 +67,11 @@
 - `charco`: la luz de los faroles aclara sin quemar aunque se junten varias en una esquina
 - Trabado contra algo con el pie a fondo: a los 3,4 segundos vuelve solo a la calle (`destrabar`)
 - 1.3: los cables de la calle tienen cuerpo (antes eran líneas de un píxel que no se veían) y los ligustros quedan sólo lejos del centro
+
+## Versión 1.4
+- Menú: en compu hay menú principal con carrusel (`CASA`) y secciones a dos columnas (`#izq`, `#der`). Los estilos están al final de `index.html`. El color de la interfaz (`--neo`) es el neón del auto. Tipografías Michroma y Saira Condensed (OFL)
+- Estrellas: `objetivos` dice qué pide cada una y `cumple` si se está cumpliendo; las usan el menú, la largada, el tablero, el final y la cuenta. En los duelos la segunda pide 5 choques o menos y la tercera 2
+- Relieve: `EXA` pasó de 1,5 a 4,2. Las subidas están donde están de verdad, pero casi tres veces más empinadas de lo que marcaba antes. Es exageración a propósito
+- Tren de Balbín: `cortarTren` abre el hueco y `RMP` guarda la chata con rampas (`alzada` le da la altura). Es inventado, no está así en la ciudad
+- Vallas: `recortarVallas` saca lo que pisa una calle abierta; las defensas (`chocarMuro`) chocan siempre, de los dos lados
+- Aceleración: `EMPUJE` (jugador), `RIVAC` (rivales) y `FMAR` (fuerza de cada marcha). De 0 a 100 con un auto de serie: unos 6 segundos, antes unos 2
