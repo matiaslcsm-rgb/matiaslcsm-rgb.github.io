@@ -44,14 +44,18 @@ M_('Malón','Salto y barro',15800,[60,18,.98,.96,1.55,.86,-.01,.03,.2],{esc:1.13
 M_('Mochila','Pionera',5400,[56.4,15.4,1.03,.99,1.12,1,-.006,.07,.05],{esc:1.07,len:.9,rf:1.56,an:.84,pi:.28,ci:1.03,tr:1.05,cp:.98,na:.86,f:'cuad',fs:[.42,.8,.62,.86,.02,.02],co:3,cs:[.68,.88,.56,.94],pr:'ranuras',p5:1,pl:1,ba:1,aux:1,cab:SUV,FO:{n:3.8,cu:.1,mol:1}},'La primera chica y alta. Con la rueda atrás, siempre.',{n:'Finde Largo',d:'Verde, dorada y con la auxilio al tono. Playa y asfalto.',p:5,ne:1,t:{su:1,pd:2,ki:1,al:1,ca:1,ll:3,es:1,fa:1,tl:1,vi:2,vc:0,mo:1}});
 M_('Ripio','Tierra',6800,[57,15.8,1.04,1,1.18,1,0,.04,.1],{esc:1.08,len:.96,rf:1.54,an:.9,pi:.3,ci:1.03,tr:1.04,cp:.97,na:.86,f:'gota',fs:[.42,.84,.62,.86,.02,.03],co:3,cs:[.66,.88,.6,.92],pr:'barra',p5:1,pl:1,ba:1,cab:[-1.98,-1.62,.3,1.08],FO:{n:3.6,cu:.12,mol:1}},'Rústica y noble. Cuanto peor el piso, mejor va.',{n:'Polvareda',d:'Kit ancho, faros ahumados y zarpazos. Lista para el tierral.',p:7,ne:3,t:{su:0,pd:2,pt:1,ki:2,al:2,ca:1,ll:1,es:1,fa:3,vi:5,vc:1,mo:2,go:1}});
 M_('Cubo','Fuerza bruta',8400,[57.8,16.2,1.03,1.02,1.22,.98,-.004,.04,.1],{esc:1.08,len:.93,rf:1.56,an:.9,pi:.29,ci:1.06,tr:1.07,cp:1.03,na:.93,f:'redondo',fs:[.5,.8,.6,.86,0,0],co:3,cs:[.62,.86,.62,.9],pr:'tablero',p5:1,pl:1,ba:1,cab:[-2.04,-1.86,.4,1.02],FO:{n:6,cu:.05,mol:1}},'Una caja con ruedas y mucha actitud.',{n:'Bloque',d:'Negro y ácido, mate, bien plantado. Tuneo de fuerza.',p:4,ne:1,t:{su:2,pd:3,ki:2,al:1,ca:2,ll:6,es:2,fa:2,tl:1,pi:2,vi:3,vc:2,mo:2}});
+// furgoneta chica: trompa corta, techo alto y cola derecha. La del reparto, el flete y las vacaciones
+M_('Changuito','Carga',3000,[55.6,15.3,1,.98,1.12,1,-.01,.05,.06],{fu:1,tz:1,len:.97,rf:1.74,wr:.7,an:.87,pi:.23,ci:1.02,tr:1.03,cp:.99,na:.79,f:'gota',fs:[.44,.84,.6,.88,.04,.02],co:3,cs:[.72,.9,.56,.97],pr:'ranuras',p5:1,pl:1,cab:[-2.05,-1.97,.42,1.3],FO:{n:3.4,cu:.15,bo:.055,mol:1}},'Lleva la heladera, la familia y todavía te corre una picada.',{n:'Flete Express',d:'Al piso, dos tonos y parlantes atrás. Reparte y gana.',p:3,ne:0,t:{su:2,pd:2,pt:1,ki:1,al:1,ca:1,ll:2,es:2,fa:1,vi:3,vc:0,mo:2}});
+// tres puertas de los noventa: faros anchos y bajos, luneta tendida que muere en una colita y alerón de serie
+M_('Escolta','Clásico picante',6900,[58.2,15.5,1.11,1.02,.94,1.15,.002,.08,.05],{col:1,tz:4,len:.96,rf:1.37,an:.885,pi:.18,ci:.93,tr:.985,cp:.86,na:.715,f:'ancho',fs:[.4,.86,.65,.84,.01,.01],co:0,cs:[.44,.86,.66,.88],pr:'lisa',bo:1,cab:[-1.86,-1.12,.2,1.12],FO:{n:3.5,cu:.12,bo:.055,mol:1}},'El tres puertas que todos quisieron tener en los noventa.',{n:'Sábado a la Noche',d:'Blanco, llanta negra, pollera y alerón alto. Ventanilla baja y música fuerte.',p:3,ne:0,t:{su:2,pd:2,pt:1,ki:1,al:3,ll:4,es:2,fa:2,vi:1,vc:0,mo:2,go:1}});
 
 /* ---------- CINCO NIVELES ----------
    [auto, potencia de fábrica, precio]. Cada zona que se abre habilita su nivel. La potencia se reparte entre
    velocidad, arranque, agarre y frenos sin tocar el carácter de cada auto (tracción, peso, equilibrio).
    Las mejoras suman unos 160: un auto a fondo le gana a uno de fábrica del nivel siguiente, pero no a uno de dos niveles más arriba. */
 const NIVELES=[
- {n:'Barrio',a:[[11,195,2000],[18,200,2200],[1,215,2400],[33,215,2800],[12,225,2700],[7,226,2900],[6,230,3100],[8,235,3300],[0,240,3500]]},
- {n:'Calle',a:[[16,290,5000],[34,292,5400],[17,300,5700],[35,302,6200],[10,306,6000],[19,310,6400],[25,315,6800],[9,320,7200],[2,325,7500]]},
+ {n:'Barrio',a:[[11,195,2000],[18,200,2200],[1,215,2400],[33,215,2800],[36,220,3000],[12,225,2700],[7,226,2900],[6,230,3100],[8,235,3300],[0,240,3500]]},
+ {n:'Calle',a:[[16,290,5000],[34,292,5400],[17,300,5700],[35,302,6200],[10,306,6000],[19,310,6400],[37,312,6700],[25,315,6800],[9,320,7200],[2,325,7500]]},
  {n:'Picante',a:[[30,385,10000],[4,395,11000],[13,400,11200],[28,405,11800],[21,410,12300],[14,415,13000],[22,420,13800]]},
  {n:'Pesado',a:[[32,480,18000],[23,490,19000],[31,495,20000],[27,505,21500],[24,510,22500],[15,520,24000],[3,525,25000]]},
  {n:'Leyenda',a:[[26,600,32000],[20,610,34000],[29,650,40000],[5,690,45000]]}];

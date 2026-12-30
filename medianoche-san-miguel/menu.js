@@ -1,7 +1,7 @@
 /* ---------- PORTADA, MENÚ, GUÍA Y PRÁCTICA ----------
    La portada recorre la ciudad de verdad, con dos autos del barrio adelante. El menú se maneja con mouse, dedo,
    teclado (flechas, Enter, Q y E, Esc) o joystick. */
-const VERSION='1.9',TIT={on:false,s:0,u:0,L:0,t:0,cars:[]};
+const VERSION='2.0',TIT={on:false,s:0,u:0,L:0,t:0,cars:[]};
 const TOMAS=[['Domingo Perón','Rodríguez Peña','Tribulato',[9,15],2.6],['Paunero','Rodríguez Peña','Tribulato',[6,24],1.3],['Faustino Sarmiento','Rodríguez Peña','Tribulato',[20,29],-2.2],['Balbín','José María Paz','Domingo Perón',[31,12],2.4]];
 function toma(i){const[c,a,b,ks,of]=TOMAS[i%TOMAS.length],A=cruce(c,a),B=cruce(c,b);TIT.cars.forEach(q=>quitar(q));TIT.cars=[];if(!A||!B)return;TIT.i=i;TIT.L=Math.hypot(B.x-A.x,B.z-A.z);TIT.a=A;TIT.fx=(B.x-A.x)/TIT.L;TIT.fz=(B.z-A.z)/TIT.L;TIT.u=18;TIT.of=of;TIT.t=0;for(const k of ks){const R=CARS[k].R,q=makeCar(k,PAINT[R.p],NEON[R.ne],R.t,save.cal==2||touch);q.b.position.y=-q.low;TIT.cars.push(q)}for(let n=0;n<(touch?3:8);n++)if(!zonas(A.x+TIT.fx*60,A.z+TIT.fz*60))break}
 function titulo(dt){const T0=TIT;T0.t+=dt;T0.u+=dt*15;if(T0.t>13||T0.u>T0.L-70)toma(T0.i+1);const v=clamp(Math.min(T0.t/.9,(13-T0.t)/.7),0,1);$('neg').style.opacity=1-v;
@@ -66,7 +66,7 @@ const GUIA=[
 ['Progreso',()=>'<dl><dt>Zonas</dt><dd>Son cinco. Completá cuatro eventos y ganale al jefe para abrir la que sigue.</dd><dt>Autos</dt><dd>Hay cinco niveles. Cada zona que abrís habilita el suyo en la concesionaria, y al ganarle al jefe te quedás con su auto. Con todas las mejoras, un auto le gana a uno de fábrica del nivel que sigue.</dd><dt>Reputación</dt><dd>Cada carrera suma reputación. Al subir de nivel se habilitan piezas mejores.</dd><dt>Estrellas</dt><dd>Hay tres por evento: podio, victoria y desafío. Algunas piezas se ganan sólo con estrellas.</dd><dt>Sponsors</dt><dd>Al empezar una zona elegís uno. Te paga un extra si cumplís lo que pide.</dd><dt>Tapas</dt><dd>Con buen estilo, la revista te saca la foto y te paga.</dd></dl><p>¿Te falta plata? Repetí eventos o corré en <b>Rápida</b>.</p>']];
 let guiS=0;
 function guia(){botones('gt',GUIA,(v,i)=>guiS==i,(b,g)=>b.textContent=g[0],(v,i)=>{guiS=i;menu()});$('gc').innerHTML=GUIA[guiS][1]();$('gc').scrollTop=0}
-const SECC=[['Carrera','Ganá la noche, zona por zona'],['Carrera rápida','Elegí pista, clima y tránsito'],['Autos','Balbín Automotores: 36 en cinco niveles'],['Tuneo','Hacelo tuyo'],['Ajustes','A tu gusto'],['Guía','Todo lo que hay que saber']];
+const SECC=[['Carrera','Ganá la noche, zona por zona'],['Carrera rápida','Elegí pista, clima y tránsito'],['Autos','Balbín Automotores: 38 en cinco niveles'],['Tuneo','Hacelo tuyo'],['Ajustes','A tu gusto'],['Guía','Todo lo que hay que saber']];
 function pintarMenu(){const[a,b]=SECC[save.tab];for(const q of[$('sec').lastElementChild,$('casa')]){q.firstChild.textContent=a;q.lastChild.textContent=b}$('vg').hidden=save.tab!=5;if(save.tab==5)guia();$('go').hidden=save.tab>3;$('pra').onclick=practicar;setTimeout(refoco,0)}
 
 /* ---------- PRÁCTICA ---------- */

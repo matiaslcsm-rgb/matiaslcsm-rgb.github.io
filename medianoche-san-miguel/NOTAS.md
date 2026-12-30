@@ -117,3 +117,10 @@
 - El pasto con textura (`cesp`) vale para todos los parques
 - **Rejas:** ya no tapan comercios (`localEn`, `esq`)
 - **Autos** (`carro.js`): espejos con carcasa, brazo y vidrio, lentes abombadas en faros y luces, butacas de cantos redondos (`ALMO`), luz de giro, canaletas, rejilla del parabrisas, silenciador y gancho. Los de la calle llevan una versión más liviana
+
+## Versión 2.0
+- **Motos** (`moto` en `ciudad.js`): dos tipos, la 110 de reparto (algunas con caja) y la 150. Donde hay lugar para estacionar van en la dársena y se chocan; si no, sobre la vereda. `tubo` y `forro` son las dos herramientas para modelar piezas chicas
+- **Vereda:** bolsas de consorcio (`bolsa`), tacho redondo y carteles con aviso
+- **Autos estacionados:** el modelo detallado aparece desde 58 m y hasta 24 a la vez (`PMAX`, `parados` en `autos.js`)
+- **Siluetas** (`carro.js`): el techo y los parantes se curvan según el auto (`cv`, sale de `FO.n`: cuanto más redonda la trompa, más curvo). Seis tazas de serie (`TAZA`), hilo cromado y techo corredizo en algunos
+- **Dos autos nuevos** (`modelos.js`): Changuito (36, furgoneta de techo alto, nivel 1) y Escolta (37, tres puertas de los noventa, nivel 2). Diseños propios, sin marca. La furgoneta también circula y estaciona en la calle. `herramientas/lista.py` arma la lámina con todos los autos

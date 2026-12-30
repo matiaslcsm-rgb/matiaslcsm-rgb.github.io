@@ -12,7 +12,7 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 
 ## Modelos
 - [ ] **Autos:** seguir modelando (hecho en la 1.5: llantas, discos, pinzas, zócalos y pasarruedas; en la 1.9: espejos, ópticas, butacas, luces de giro, canaletas y escape). Era: frenos que no sean bloques, sin puntas ni cortes bruscos en la carrocería
-- [ ] **Ciudad:** pasar lo que se ve de cerca a piezas modeladas (hecho en la 1.9: plaza Sarmiento). Falta: motos, bolsas de basura y autos estacionados
+- [ ] **Ciudad:** pasar lo que se ve de cerca a piezas modeladas (hecho en la 1.9: plaza Sarmiento; en la 2.0: motos, bolsas, tachos y carteles de vereda). Falta: refugios de colectivo, semáforos y puestos de diarios
 - [x] Guardar lo modelado en su propia carpeta (`modelado/`)
 
 ## Progresión (a definir entre los dos)
