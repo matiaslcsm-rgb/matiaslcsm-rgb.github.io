@@ -76,8 +76,9 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] 208: carrocería nueva comparada con fotos, piezas separadas, motor e interior (`modelado/autos/`)
 - [x] Prueba de daño: chapa que se pliega donde pega, raspones, capó, puerta y espejo sueltos
 - [x] 208 nuevo en el juego, con pintura, vinilos y piezas de tuning, y versión liviana para rivales (3.0)
-- [x] **Daño en carrera** (3.0): abolladuras según dónde y qué tan fuerte, pintura raspada, vidrios y faros que se rajan y se rompen, capó, puertas, portón y paragolpes que cuelgan o se caen, arreglo pago en el menú
+- [x] **Daño en carrera** (3.0): abolladuras según dónde y qué tan fuerte, pintura raspada, vidrios y faros que se rajan y se rompen, capó, puertas, portón y paragolpes que cuelgan o se caen, arreglo desde el menú
 - [x] El daño NO afecta el manejo (lo pidió Matías)
+- [x] Auto chocado resta reputación y arreglarlo es gratis; la reputación da puntaje en la revista y mejores sponsors, con descuentos y vinilos exclusivos (3.1)
 - [ ] Rehacer el resto de los autos igual, de a tandas
 
 ## Lo que falta, en orden

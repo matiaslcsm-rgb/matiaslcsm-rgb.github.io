@@ -107,11 +107,12 @@ function danoNivel(D){return D?clamp(D.z[0]*.4+(D.z[1]+D.z[2])*.2+D.z[3]*.2,0,1)
 function danoSuma(c,G,f){const k=c.car.k,s=save.dan||(save.dan={}),D=s[k]||(s[k]={z:[0,0,0,0],g:[]}),[px,,pz_,,,,H]=G,v=Math.max(0,f-6)*.0088;if(Math.abs(pz_)>1.25||Math.abs(px)<.6)D.z[pz_>0?0:3]=Math.min(1,D.z[pz_>0?0:3]+v);if(Math.abs(px)>.45)D.z[px>0?1:2]=Math.min(1,D.z[px>0?1:2]+v*.8);
  // muchos golpes chicos en el mismo lugar cuentan como uno
  const i=D.g.findIndex(q=>Math.hypot(q[0]-px,q[2]-pz_)<.22&&q[6]<=H+.01);if(i>=0&&D.g.length>12)D.g.splice(i,1);D.g.push(G);if(D.g.length>DAN_MAX){let m=0;D.g.forEach((q,j)=>{if(q[6]<D.g[m][6])m=j});D.g.splice(m,1)}}
-function danoPrecio(k){const D=danoDe(k);if(!D||!D.g.length)return 0;const n=danoNivel(D);return Math.max(20,Math.round((30+PRECIO[k]*.09*n+n*350)/10)*10)}
+/* arreglar es gratis; correr con el auto chocado resta reputación, sin bajar nunca de nivel */
+const danoHay=k=>{const D=danoOn()&&danoDe(k);return!!(D&&D.g.length)},danoPct=k=>danoHay(k)?Math.round(danoNivel(danoDe(k))*100):0,autoSano=k=>danoPct(k)<6;
+const danoResta=k=>danoHay(k)?Math.max(danoPct(k)<1?0:10,Math.round(danoNivel(danoDe(k))*90)*5):0;
+function restaRep(v){const N=nivelDe(save.xp),t=Math.min(v,N.n>=NMAX?v:Math.floor(N.r*pide(N.n)+.5));save.xp-=t;return t}
 function danoAplicar(car,k){car.k=k;const D=danoDe(k);if(!D||!danoOn())return;for(const G of D.g)if(car.pz)hundir(car,G,null);else abollaVieja(car,G);if(car.pz&&car.md){const c={car,v:0,w:0,ax:0,x:0,z:0,h:0};for(let i=0;i<40;i++)piezasFlojas(c,.03)}}
-function arreglar(k){const p=danoPrecio(k);if(!p)return 0;const D=save.dan[k];if(save.cash>=p){save.cash-=p;delete save.dan[k];return 1}
- // no alcanza: se arregla lo que se puede, y con los bolsillos vacíos se endereza a mano lo más grave
- const q=save.cash/p;save.cash=0;D.z=D.z.map(v=>Math.max(0,Math.min(v*(1-q),.5)));D.g=D.g.slice(0,Math.floor(D.g.length*(1-q)));if(danoNivel(D)<.02&&!D.g.length)delete save.dan[k];return 2}
+function arreglar(k){if(save.dan)delete save.dan[k]}
 /* la entrada desde los choques. nx,nz: hacia afuera de lo golpeado; f: velocidad del golpe */
 function abollar(c,nx,nz,f,e=0){if(f<4||!danoOn()&&c===pl||(c.abT||0)>reloj)return;c.abT=reloj+.16;const s=Math.sin(c.h),k=Math.cos(c.h),x=-(nx*k-nz*s),z=-(nx*s+nz*k);if(c===pl&&z<-.5)f*=.6;/* que te choquen de atrás no es culpa tuya */if(f<4)return;const E=c.car.C.esc||1,t=Math.min(.86/Math.max(.001,Math.abs(x)),2.0/Math.max(.001,Math.abs(z)));
  let px=clamp(x*t,-.86,.86),pz_=clamp(z*t+(Math.abs(x)>.6?e*1.25:0),-2.0,2.0);if(Math.abs(z)>.75)px=clamp(px+rz(-.45,.45),-.8,.8);const r2=v=>Math.round(v*1e3)/1e3,G=[r2(px),r2(f>9?rz(.42,.62):rz(.4,.7)),r2(pz_),r2(-x),r2(-z),r2(.42+Math.min(.62,f*.02)),r2(clamp(.006+(f-4)*.0062,.006,.19))];

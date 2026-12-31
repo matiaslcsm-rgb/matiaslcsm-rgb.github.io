@@ -198,3 +198,9 @@
 - El daño es sólo a la vista: no toca velocidad, dirección ni frenos. No agregar efectos en el manejo
 - Los autos viejos también se abollan y guardan el daño, pero no pierden piezas
 
+## 3.1 · reputación, revista y sponsors
+- Terminar una carrera chocado resta reputación (`danoResta`, `restaRep`), nunca por debajo del piso del nivel. Arreglar no cuesta plata
+- Revista: `puntaje()` = estilo x 0,7 + nivel de reputación x 0,14 - daño. Cada tapa trae regalo (`TAPR`)
+- Sponsors en `SPO`: `r` reputación que pide, `sa` exige auto sano (1 podio, 2 ganar), `c` descuento, `ex` vinilo exclusivo. Al cumplir uno se puede firmar con otro en la misma zona
+- Descuentos en `save.cup`; el precio siempre se pide con `precioP(pieza, variante)`
+- Vinilos exclusivos: 17 Auspiciado, 18 Grafiti Trasnoche, 19 Dorado de tapa (`PARTS.vi.ex`)
