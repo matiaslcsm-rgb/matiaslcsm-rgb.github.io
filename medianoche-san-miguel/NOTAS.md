@@ -243,3 +243,7 @@
 - **Colisiones** (`chocarFrente`, `tocaAlgo` en `carrera.js`): hasta 1,7 m del cordón no se prueba nada (el corredor de siempre); de ahí en más se choca contra los polígonos de los edificios (`EG`), los paredones y rejas dibujados (`Z.sol`, los anota `solido`), los cierres de chapa (`trk.cim`) y las vallas del público (`PUB.sol`). Primero se corre el auto hacia la calle, para que los frentes desparejos no lo claven. Si no hay nada, el límite es `AFUERA` (13 m). `bordeFijo`: dónde sigue el límite viejo (bajo nivel, pasajes, bolardos y vías). Las defensas de las curvas (`MURO`) fueron contra la línea de edificación
 - Medido con 440 tiros contra veredas y esquinas: los choques sin nada visible cerca bajaron de 89 % a 2 % en cuadras y de 67 % a 1 % en esquinas
 - **Tu música** (`PROPIA` en `musica.js`): emisora con archivos del jugador, guardados en IndexedDB (`smu-musica`). No subir temas comerciales al repositorio
+
+## 4.0 · cada tema en su momento
+
+- `radioMomento` en `musica.js`: 1 tranquilo (menú y manejo libre), 2 carrera, 3 pesado (duelos, picadas y persecuciones). La libre se reparte por emisora (`momDe`); la propia, por la marca `m` de cada tema. Hay una cola por momento, así no se repite hasta que pasaron todos. `save.mom` 0 = al azar
