@@ -3,27 +3,35 @@
    de su superficie, para que las piezas de tuning de carro.js se apoyen en la chapa nueva. Los autos que todavía no tienen
    archivo siguen con la carrocería de carro.js, y también se abollan. */
 let RIV_=0;function autoRival(...a){RIV_=1;try{return makeCar(...a)}finally{RIV_=0}}
-const CHQ=1.0338,CHDY=.009,CHDZ=-.129,CHESC=2.3/32767*CHQ;
+// medidas de cada auto: q escala, dy y dz dónde queda, r hasta dónde llegan las guías, pv altura de las patentes, pi goznes
+const M208={q:1.0338,dy:.009,dz:-.129,r:[-1.9,2.02,.18,1,.78,.6,2.02],zt:-1.835,pv:[.5,.27],fq:[.60,.79,.55,.93,.99,.985,.93,.83],cq:[.60,.80,.60,.965,.90,.965,.88,.80]};
+/* Cada auto son dos archivos: el liviano con las guías carga con el juego; el completo se pide cuando hace falta ver las piezas. */
+const CHPED=new Set,archChapa=n=>'autos/'+n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'')+'-c.js';
+function pedirChapa(n){const o=window.CHAPAS&&CHAPAS[n];if(!o||o.c||CHPED.has(n))return;CHPED.add(n);const s=document.createElement('script'),v=(document.querySelector('script[src*="chapa.js?v="]')||{src:''}).src.split('?')[1];s.src=archChapa(n)+(v?'?'+v:'');
+ s.onload=()=>{try{if(!pl||!pl.car||CARS[pl.car.k==null?0:pl.car.k].n!=n||pl.car.md)return;if(mode=='menu')ponerAuto(true);else if((mode=='free'||mode=='race'&&cd>0)&&!ev.dos){const o={...pl};ponerAuto();for(const k of['x','y','z','h','vx','vz','v','w','yaw','st','sl','nit','mar','rev','name'])if(o[k]!==undefined)pl[k]=o[k];apoyar(pl)}}catch(e){console.warn(e)}};
+ s.onerror=()=>{setTimeout(()=>CHPED.delete(n),4000)};document.body.append(s)}
 const CHD=new Map;
-function chapaDatos(n){let d=CHD.get(n);if(d!==undefined)return d;const o=window.CHAPAS&&CHAPAS[n];if(!o){CHD.set(n,null);return null}
+function chapaDatos(n){let d=CHD.get(n);if(d!==undefined)return d;const o=window.CHAPAS&&CHAPAS[n];if(!o){CHD.set(n,null);return null}const M=o.m?{dy:0,...o.m}:M208,{q:CHQ,dy:CHDY,dz:CHDZ}=M,CHESC=2.3/32767*CHQ;
  const bin=(s,C)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new C(u.buffer)},
   geo=([p,mat,P,N,I])=>{const a=bin(P,Int16Array),n=bin(N,Int16Array),m=a.length/3,V=new Float32Array(m*3),U=new Float32Array(m*2),fr=2.4,vid=mat=='vidrio'||mat=='vidriofaro',top=p=='capo'||p=='techo';
    for(let i=0;i<m;i++){const x=V[i*3]=a[i*3]*CHESC,y=V[i*3+1]=a[i*3+1]*CHESC+CHDY*CHQ,z=V[i*3+2]=a[i*3+2]*CHESC+CHDZ*CHQ;
     if(vid){U[i*2]=z*.9+x*.75;U[i*2+1]=y*.9}
     else if(top||p=='todo'&&n[i*3+1]>19000&&y>.72){U[i*2]=(z+fr)*PXM/1024;U[i*2+1]=1-(768+x*PXM)/1024}
-    else{U[i*2]=(x>0?fr-z:z+fr)*PXM/1024;U[i*2+1]=1-((x>0?256:512)-y*PXM)/1024}}
+    else{U[i*2]=(x>0?fr-z:z+fr)*PXM/1024;U[i*2+1]=1-((x>0?256:512)-Math.min(y,1.19)*PXM)/1024}}
    const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(V,3));g.setAttribute('normal',new T.BufferAttribute(n,3,true));g.setAttribute('uv',new T.BufferAttribute(U,2));g.setIndex(new T.BufferAttribute(bin(I,Uint16Array),1));return{p,mat,g:fija(g)}};
  const m2=(q)=>q.map(r=>r.map(([x,y,z])=>[x*CHQ,(y+CHDY)*CHQ,(z+CHDZ)*CHQ]));
- d={o,FR:m2(o.FR),TR:m2(o.TR),_c:null,_l:null,get c(){return this._c||(this._c=o.c.map(geo))},get l(){return this._l||(this._l=o.l.map(geo))}};
+ d={o,M,FR:m2(o.FR),TR:m2(o.TR),_c:null,_l:null,get c(){return this._c||(o.c?this._c=o.c.map(geo):null)},get l(){return this._l||(this._l=o.l.map(geo))}};
  CHD.set(n,d);return d}
 /* guías de la superficie, en la medida que usa carro.js. L: largo del auto (z va dividida por L) */
-function chapaDe(C,ch){const d=chapaDatos(C.n);if(!d)return null;const L=C.len,o=d.o,red2=(G,a,b)=>{const m=G.length-1,n=G[0].length-1,i=clamp(a,0,1)*m,j=clamp(b,0,1)*n,I=Math.min(m-1,i|0),J=Math.min(n-1,j|0),u=i-I,v=j-J;return[I,J,u,v]},
+function chapaDe(C,ch){const d=chapaDatos(C.n);if(!d)return null;const L=C.len,o=d.o,{q:CHQ,dy:CHDY,dz:CHDZ,r:RG}=d.M,z0=RG[0],dz_=RG[1]-RG[0],lz=dz_-(o.m?0:.02),red2=(G,a,b)=>{const m=G.length-1,n=G[0].length-1,i=clamp(a,0,1)*m,j=clamp(b,0,1)*n,I=Math.min(m-1,i|0),J=Math.min(n-1,j|0),u=i-I,v=j-J;return[I,J,u,v]},
   esc=(G,a,b)=>{const[I,J,u,v]=red2(G,a,b);return(G[I][J]*(1-u)+G[I+1][J]*u)*(1-v)+(G[I][J+1]*(1-u)+G[I+1][J+1]*u)*v},
   sup=(G,e)=>{const P=(s,v)=>{const[I,J,a,b]=red2(G,Math.abs(s),v),q=k=>(G[I][J][k]*(1-a)+G[I+1][J][k]*a)*(1-b)+(G[I][J+1][k]*(1-a)+G[I+1][J+1][k]*a)*b;return[q(0)*(s<0?-1:1),q(1),q(2)]};
    return(s,v,o=0)=>{const p=P(s,v);if(!o)return p;const h=.03,A=P(Math.min(1,Math.abs(s)+h),v),B=P(Math.max(0,Math.abs(s)-h),v),E=P(Math.abs(s),Math.min(1,v+h)),F=P(Math.abs(s),Math.max(0,v-h)),ux=A[0]-B[0],uy=A[1]-B[1],uz=A[2]-B[2],wx=E[0]-F[0],wy=E[1]-F[1],wz=E[2]-F[2];let nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;const l=Math.hypot(nx,ny,nz)||1,m=nz*e+nx*.5<0?-1:1;return[p[0]+nx/l*o*m*(s<0?-1:1),p[1]+ny/l*o*m,p[2]+nz/l*o*m]}},
-  rz=z=>z*L/CHQ-CHDZ,f=i=>z=>{const q=clamp((rz(z)+1.9)/3.92,0,1)*59,I=Math.min(58,q|0);return lerp(o.F[i][I],o.F[i][I+1],q-I)*CHQ+(i<2?CHDY*CHQ:0)};
- return{d,Fr:sup(d.FR,1),Tr:sup(d.TR,-1),F:[0,f(0),f(1),f(2),f(3)],lado:(z,y)=>esc(o.LA,(rz(z)+1.9)/3.9,(y/CHQ-CHDY-.18)/.82)*CHQ,
-  tapa:(x,z)=>(esc(o.CP,Math.abs(x)/CHQ/.78,(rz(z)-.6)/1.42)+CHDY)*CHQ,G:ch||RIV_?d.l:d.c,pz:!ch&&!RIV_,zt:-2.03}}
+  rz=z=>z*L/CHQ-CHDZ,f=i=>z=>{const q=clamp((rz(z)-z0)/dz_,0,1)*59,I=Math.min(58,q|0);return lerp(o.F[i][I],o.F[i][I+1],q-I)*CHQ+(i<2?CHDY*CHQ:0)};
+ const en=!ch&&!RIV_&&!!o.c;if(!ch&&!RIV_&&!o.c)pedirChapa(C.n);
+ return{d,Fr:sup(d.FR,1),Tr:sup(d.TR,-1),F:[0,f(0),f(1),f(2),f(3)],lado:(z,y)=>esc(o.LA,(rz(z)-z0)/lz,(y/CHQ-CHDY-RG[2])/(RG[3]-RG[2]))*CHQ,
+  tapa:(x,z)=>(esc(o.CP,Math.abs(x)/CHQ/RG[4],(rz(z)-RG[5])/(RG[6]-RG[5]))+CHDY)*CHQ,G:en?d.c:d.l,pz:en,zt:(d.M.zt+CHDZ)*CHQ,pv:d.M.pv,po:d.M.po||0,fq:d.M.fq,cq:d.M.cq,yp:o.m?Math.min(.3,(d.TR[0][0][1])+.0):.27,M:d.M}}
+const goz=(n,M)=>{const D=PZD[n]||{},p=M.pi&&D.g&&M.pi[n.replace(/_[id]$/,m=>n=='paragolpe_d'?m:'')];let R=D;if(p){const e=n.startsWith('puerta')||n.startsWith('espejo')?(n.endsWith('_d')&&!/^puerta_d$/.test(n)?-1:1):1;R={...D,g:[p[0]*e*M.q,(p[1]+(M.dy||0))*M.q,(p[2]+M.dz)*M.q]}}if(M.se&&n=='vidrio_porton')R={...D,de:null,ca:.3};return R};
 
 /* ---------- PIEZAS ----------
    gozne: punto y eje por donde cuelga; afloja y cae: cuánto golpe aguanta. */
@@ -31,7 +39,7 @@ const PZD={capo:{g:[0,.985,.755],af:.11,ca:.30},paragolpe_d:{g:[-.78,.52,1.45],a
  puerta_d_i:{g:[.86,.6,.47],af:.17,ca:.40},puerta_d_d:{g:[-.86,.6,.47],af:.17,ca:.40},puerta_t_i:{g:[.86,.6,-.47],af:.17,ca:.40},puerta_t_d:{g:[-.86,.6,-.47],af:.17,ca:.40},
  porton:{g:[0,1.37,-1.62],af:.17,ca:.46},espejo_i:{g:[.8,.97,.36],af:.05,ca:.09},espejo_d:{g:[-.8,.97,.36],af:.05,ca:.09},aleron:{g:[0,1.38,-1.6],af:.2,ca:.26},
  optica_i:{luz:1,af:.05,ca:.12},optica_d:{luz:1,af:.05,ca:.12},faro_t_i:{luz:1,af:.05,ca:.12},faro_t_d:{luz:1,af:.05,ca:.12},
- vidrio_puerta_d_i:{v:1,de:'puerta_d_i',af:.05,ca:.11},vidrio_puerta_d_d:{v:1,de:'puerta_d_d',af:.05,ca:.11},vidrio_puerta_t_i:{v:1,de:'puerta_t_i',af:.05,ca:.11},vidrio_puerta_t_d:{v:1,de:'puerta_t_d',af:.05,ca:.11},vidrio_porton:{v:1,de:'porton',af:.06,ca:.13},vidrio_parabrisas:{v:1,af:.06,ca:.3}};
+ vidrio_puerta_d_i:{v:1,de:'puerta_d_i',af:.05,ca:.11},vidrio_puerta_d_d:{v:1,de:'puerta_d_d',af:.05,ca:.11},vidrio_puerta_t_i:{v:1,de:'puerta_t_i',af:.05,ca:.11},vidrio_puerta_t_d:{v:1,de:'puerta_t_d',af:.05,ca:.11},vidrio_porton:{v:1,de:'porton',af:.06,ca:.13},vidrio_cuarto_i:{v:1,af:.05,ca:.11},vidrio_cuarto_d:{v:1,af:.05,ca:.11},vidrio_parabrisas:{v:1,af:.06,ca:.3}};
 // vidrio astillado: telaraña con centro y anillos
 const RAJA=(()=>{let t;return()=>t||(t=tex(cv(512,512,g=>{let r=17;const R=()=>(r=(r*16807)%2147483647)/2147483647;g.clearRect(0,0,512,512);g.fillStyle='#ffffff10';g.fillRect(0,0,512,512);g.lineCap='round';for(let k=0;k<5;k++){const cx=[130,390,250,70,440][k],cy=[150,110,330,420,400][k],n=15,A=[];for(let i=0;i<n;i++)A.push(i/n*TAU+R()*.25);g.strokeStyle='#eaf6ffcc';for(const a of A){g.lineWidth=.8+R()*1.6;g.beginPath();g.moveTo(cx,cy);let x=cx,y=cy;const l=70+R()*110;for(let q=1;q<6;q++){x=cx+Math.cos(a+(R()-.5)*.18)*l*q/5;y=cy+Math.sin(a+(R()-.5)*.18)*l*q/5;g.lineTo(x,y)}g.stroke()}for(let q=1;q<5;q++){g.lineWidth=.9;g.beginPath();A.forEach((a,i)=>{const l=q*q*5+R()*7;g[i?'lineTo':'moveTo'](cx+Math.cos(a)*l,cy+Math.sin(a)*l)});g.closePath();g.stroke()}g.fillStyle='#f4fbffaa';g.beginPath();g.arc(cx,cy,5,0,TAU);g.fill()}})),t.wrapS=t.wrapT=T.RepeatWrapping,t)})();
 // pintura que se raspa: deja ver el metal en rayas a lo largo
@@ -43,10 +51,10 @@ function raspable(m){const v=m.onBeforeCompile,k0=v.toString();m.onBeforeCompile
 function ponerChapa(b,MD,X,EX,ch,tu){const cap=ch==2,al=niv5(tu.al)>0,fa=niv5(tu.fa),fv=var5(tu.fa),tl=niv5(tu.tl),tv=var5(tu.tl),
   M={pintura:X.paint,negro:X.negro||(X.negro=laca({color:0x0c0d0f,reflectivity:.08,shininess:200,specular:0x999999},.9)),plastico:X.plas,vidrio:X.vidr,vidriofaro:fa>2?laca({color:0x20262a,reflectivity:.2,shininess:320,specular:0xffffff,transparent:true,opacity:.42,depthWrite:false},1):X.lente,oscuro:X.osc||(X.osc=new T.MeshLambertMaterial({color:0x040506,side:T.DoubleSide})),cromo:X.cromo,cristal:laca({color:fa>1?0x8fb4d8:0xbfd4de,reflectivity:.5,shininess:300,specular:0xffffff},1),
    luz:cap?laca({color:0x9aa4a8,reflectivity:.3,shininess:200},.9):new T.MeshBasicMaterial({color:fa?[[0xffffff,0xdff0ff,0xcfe6ff,0xb8dcff,0xff5a3c],[0xffe2a0,0xffcf6a,0xffb52e,0xffa21a,0x3cff70],[0xcfe0ff,0x9cc4ff,0x7ab0ff,0x5a9aff,0xa858ff]][fv][fa-1]:0xf2f8ff}),
-   rojo:cap?laca({color:0x5a0a08,reflectivity:.12,shininess:200},.9):new T.MeshBasicMaterial({color:tl?[[0xff2a1c,0xff4a2c,0xff1408,0xff2a1c,0xff0a2a],[0xff6a4c,0xff8a6c,0xffb0a0,0xff3020,0xff5a10],[0xb0140c,0x900c08,0xd01208,0xff1408,0xff2050]][tv][tl-1]:0xff2a1c}),rojov:laca({color:tl>2?0x1c0506:0x6a0a0a,reflectivity:.12,shininess:220,specular:0xffffff},.9),gris:X.gris,tapiz:X.tapiz,plata:laca({color:0x4d5458,reflectivity:.3,shininess:120,specular:0xffffff},.8)};
- const pz={},gr=n=>{let q=pz[n];if(!q){const D=PZD[n]||{},g=new T.Group;g.name=n;b.add(g);q=pz[n]={n,g,L:[],d:0,e:0,D,a:0,va:0,b:0,vb:0};if(D.g){g.position.set(...D.g);g.userData.piv=D.g}}return q},
+   rojo:cap||tl?laca({color:cap?0x5a0a08:tl>3?0x2a0606:0x6e0c08,reflectivity:.12,shininess:200},.9):new T.MeshBasicMaterial({color:tl?[[0xff2a1c,0xff4a2c,0xff1408,0xff2a1c,0xff0a2a],[0xff6a4c,0xff8a6c,0xffb0a0,0xff3020,0xff5a10],[0xb0140c,0x900c08,0xd01208,0xff1408,0xff2050]][tv][tl-1]:0xff2a1c}),rojov:laca({color:tl>2?0x1c0506:0x6a0a0a,reflectivity:.12,shininess:220,specular:0xffffff},.9),gris:X.gris,tapiz:X.tapiz,naranja:laca({color:0xc4600c,reflectivity:.12,shininess:180,specular:0xffffff},.8),plata:laca({color:0x4d5458,reflectivity:.3,shininess:120,specular:0xffffff},.8)};
+ const pz={},gr=n=>{let q=pz[n];if(!q){const D=goz(n,MD.M),g=new T.Group;g.name=n;b.add(g);q=pz[n]={n,g,L:[],d:0,e:0,D,a:0,va:0,b:0,vb:0};if(D.g){g.position.set(...D.g);g.userData.piv=D.g}}return q},
   va=(q,m)=>{if(q.D.g)m.position.set(-q.D.g[0],-q.D.g[1],-q.D.g[2]);q.g.add(m);q.L.push(m)};
- for(const{p,mat,g}of MD.G){if(p.startsWith('aleron')&&al)continue;const m=new T.Mesh(g,M[mat]);m.userData.mt=mat;if(mat.startsWith('vidrio'))m.renderOrder=1;const q=gr(p);va(q,m)}
+ for(const{p,mat,g}of MD.G){if(p.startsWith('aleron')&&al||MD.M.cb&&(p=='paragolpe_d'&&niv5(tu.pd)||p=='paragolpe_t'&&niv5(tu.pt)))continue;const m=new T.Mesh(g,mat=='plastico'&&(p=='paragolpe_d'&&niv5(tu.pd)||p=='paragolpe_t'&&niv5(tu.pt))?M.pintura:M[mat]);m.userData.mt=m.material===M.pintura?'pintura':mat;if(mat.startsWith('vidrio'))m.renderOrder=1;const q=gr(p);va(q,m)}
  for(const n in EX){const e=EX[n];fundir(e);const q=gr(MD.pz?n:'todo');for(const m of[...e.children]){m.userData.mt='tuning';m.userData.liso=0;if(m.material===X.vidr||m.material===X.lente)m.renderOrder=1;va(q,m)}}
  // el vidrio de cada puerta va con su puerta
  for(const n in pz){const q=pz[n],de=q.D.de&&pz[q.D.de];if(de){b.remove(q.g);for(const m of q.L)m.position.copy(de.L[0].position);de.g.add(q.g)}}
@@ -76,7 +84,7 @@ function hundir(car,G,vivo){const[px,py,pz_,dx,dz,R,H]=G,CE=car.C.esc||1,RR=R*R;
   if(mx>0&&q.D.af){const v=mx*H;q.d+=v*(vivo&&v<.012?.3:1);estadoPieza(car,q,vivo,px,pz_)}}}
 function estadoPieza(car,q,vivo,px,pz_){const D=q.D,e=q.d>D.ca?2:q.d>D.af?1:0;if(e<=q.e)return;q.e=e;const c=vivo;
  if(D.v){for(const m of q.L){if(e==1){const n=m.material.clone();n.map=RAJA();n.color.set(0xffffff);n.opacity=.75;n.onBeforeCompile=m.material.onBeforeCompile;LACAS.add(n);n.color.setHex(0xaeb8bd);m.material=n}else m.visible=false}if(c){suena('vid',e==2?.5:.25,e==2?.9:1.3);if(e==2)vidriada(c,q)}return}
- if(D.luz){for(const m of q.L){const t=m.userData.mt;if(e==1&&t=='vidriofaro'){const n=m.material.clone();n.map=RAJA();n.opacity=.6;n.onBeforeCompile=m.material.onBeforeCompile;LACAS.add(n);m.material=n}if(e==2){if(t=='vidriofaro')m.visible=false;if(t=='luz'||t=='rojo')m.material=LUZROTA}}
+ if(D.luz){for(const m of q.L){const t=m.userData.mt;if(e==1&&t=='vidriofaro'){const n=m.material.clone();n.map=RAJA();n.opacity=.6;n.onBeforeCompile=m.material.onBeforeCompile;LACAS.add(n);m.material=n}if(e==2){if(t=='vidriofaro'||t=='tuning')m.visible=false;if(t=='luz'||t=='rojo')m.material=LUZROTA}}
   if(e==2&&q.n.startsWith('optica')){const h=car.hal[q.n.endsWith('_i')?1:0];if(h)h.visible=false;if(car.hal.every(x=>!x.visible))car.bm.material.opacity*=.35}if(c){suena('vid',e==2?.35:.18,1.1);if(e==2)vidriada(c,q)}return}
  if(e==1){q.a=q.n=='capo'?.1:q.n.startsWith('puerta')?.12:q.n=='porton'?.1:.05;if(c&&c===pl)avisoPieza(q.n,1)}
  if(e==2){if(c&&mode!='menu')soltarPieza(c,q);else q.g.visible=false;if(c&&c===pl)avisoPieza(q.n,2)}}
@@ -114,7 +122,7 @@ function restaRep(v){const N=nivelDe(save.xp),t=Math.min(v,N.n>=NMAX?v:Math.floo
 function danoAplicar(car,k){car.k=k;const D=danoDe(k);if(!D||!danoOn())return;for(const G of D.g)if(car.pz)hundir(car,G,null);else abollaVieja(car,G);if(car.pz&&car.md){const c={car,v:0,w:0,ax:0,x:0,z:0,h:0};for(let i=0;i<40;i++)piezasFlojas(c,.03)}}
 function arreglar(k){if(save.dan)delete save.dan[k]}
 /* la entrada desde los choques. nx,nz: hacia afuera de lo golpeado; f: velocidad del golpe */
-function abollar(c,nx,nz,f,e=0){if(f<4||!danoOn()&&c===pl||(c.abT||0)>reloj)return;c.abT=reloj+.16;const s=Math.sin(c.h),k=Math.cos(c.h),x=-(nx*k-nz*s),z=-(nx*s+nz*k);if(c===pl&&z<-.5)f*=.6;/* que te choquen de atrás no es culpa tuya */if(f<4)return;const E=c.car.C.esc||1,t=Math.min(.86/Math.max(.001,Math.abs(x)),2.0/Math.max(.001,Math.abs(z)));
- let px=clamp(x*t,-.86,.86),pz_=clamp(z*t+(Math.abs(x)>.6?e*1.25:0),-2.0,2.0);if(Math.abs(z)>.75)px=clamp(px+rz(-.45,.45),-.8,.8);const r2=v=>Math.round(v*1e3)/1e3,G=[r2(px),r2(f>9?rz(.42,.62):rz(.4,.7)),r2(pz_),r2(-x),r2(-z),r2(.42+Math.min(.62,f*.02)),r2(clamp(.006+(f-4)*.0062,.006,.19))];
+function abollar(c,nx,nz,f,e=0){if(f<4||!danoOn()&&c===pl||(c.abT||0)>reloj)return;c.abT=reloj+.16;const s=Math.sin(c.h),k=Math.cos(c.h),x=-(nx*k-nz*s),z=-(nx*s+nz*k);if(c===pl&&z<-.5)f*=.6;/* que te choquen de atrás no es culpa tuya */if(f<4)return;const E=c.car.C.esc||1,LZ=Math.max(1.6,c.car.C.len*2.1-.03),t=Math.min(.86/Math.max(.001,Math.abs(x)),LZ/Math.max(.001,Math.abs(z)));
+ let px=clamp(x*t,-.86,.86),pz_=clamp(z*t+(Math.abs(x)>.6?e*1.25:0),-LZ,LZ);if(Math.abs(z)>.75)px=clamp(px+rz(-.45,.45),-.8,.8);const r2=v=>Math.round(v*1e3)/1e3,G=[r2(px),r2(f>9?rz(.42,.62):rz(.4,.7)),r2(pz_),r2(-x),r2(-z),r2(.42+Math.min(.62,f*.02)),r2(clamp(.006+(f-4)*.0062,.006,.19))];
  if(c.car.pz)hundir(c.car,G,c);else abollaVieja(c.car,G);
  if(c===pl&&(mode=='race'||mode=='free')&&!ev.dos&&!PREST)danoSuma(c,G,f)}

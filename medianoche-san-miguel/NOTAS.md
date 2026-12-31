@@ -204,3 +204,11 @@
 - Sponsors en `SPO`: `r` reputación que pide, `sa` exige auto sano (1 podio, 2 ganar), `c` descuento, `ex` vinilo exclusivo. Al cumplir uno se puede firmar con otro en la misma zona
 - Descuentos en `save.cup`; el precio siempre se pide con `precioP(pieza, variante)`
 - Vinilos exclusivos: 17 Auspiciado, 18 Grafiti Trasnoche, 19 Dorado de tapa (`PARTS.vi.ex`)
+
+## 3.2 · los diez autos del nivel Barrio, por piezas
+- `modelado/autos/fichas.py`: medidas y dibujo de cada auto. `forma.py` arma la chapa desde la ficha, `piezas.py` la corta. `python3 armar.py "Uno"` escribe los dos archivos del auto
+- Cada auto son dos archivos en `autos/`: `uno.js` (liviano, con las guías; carga siempre) y `uno-c.js` (completo; lo pide `pedirChapa` cuando lo manejás)
+- Medidas y goznes propios en `m` (`q`, `dz`, `r`, `pv`, `pi`…); el 208 usa `M208`
+- Para sumar otro: ficha nueva, `armar.py`, y su nombre en `L` y `T` de index.html
+- Faros y luces de tuneo con dibujo propio (`dibujo` en carro.js): tira, ojos de ángel o ceja
+- Detalle: las piezas nuevas abren y caen igual que las del 208; los rivales usan la versión liviana

@@ -79,7 +79,9 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] **Daño en carrera** (3.0): abolladuras según dónde y qué tan fuerte, pintura raspada, vidrios y faros que se rajan y se rompen, capó, puertas, portón y paragolpes que cuelgan o se caen, arreglo desde el menú
 - [x] El daño NO afecta el manejo (lo pidió Matías)
 - [x] Auto chocado resta reputación y arreglarlo es gratis; la reputación da puntaje en la revista y mejores sponsors, con descuentos y vinilos exclusivos (3.1)
-- [ ] Rehacer el resto de los autos igual, de a tandas
+- [x] Los diez del nivel Barrio por piezas: Hatch '92, Uno, Corsa, Ka, Gol, Palio, Logan, Cuadrado '88, EcoSport y Partner (3.2)
+- [x] Faros y luces de tuneo con dibujo propio, y alerón del 208 pegado al techo (3.2)
+- [ ] Rehacer los otros 27 autos igual: después de Barrio van Argo, Cronos, Yaris y Fiesta
 
 ## Lo que falta, en orden
 - [ ] **Autos:** las trompas de Argo, Cronos, Yaris, Fiesta y 208 siguen más redondas que en el original; comparar uno por uno con su foto
