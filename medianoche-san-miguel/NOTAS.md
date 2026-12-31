@@ -217,3 +217,7 @@
 - `fichas.py`: `mk` arma una ficha desde la silueta de modelos.js; `c` le pone contornos con punta (`fP` faro, `cP` cola, `pP` parrilla, `tP` boca) y `luz='led'` da lupas con tira
 - Cada auto guarda su escala (`m.e`): los de más de 4,6 m se pasaban del límite
 - Los livianos se bajan todos a la vez (`AU` en index.html). Para sumar un auto: su nombre en `AU`
+
+## 3.4 · once autos más por piezas
+- `fichas.py`: `baul` pone labio de baúl, `ala` lo vuelve alerón con patas, `tachos` son luces redondas, `vmin` limita hasta dónde llega la puerta de atrás
+- Faltan sólo las pick-ups: siguen con la carrocería de carro.js

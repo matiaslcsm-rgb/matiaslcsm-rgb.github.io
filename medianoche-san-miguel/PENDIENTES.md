@@ -82,7 +82,8 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] Los diez del nivel Barrio por piezas: Hatch '92, Uno, Corsa, Ka, Gol, Palio, Logan, Cuadrado '88, EcoSport y Partner (3.2)
 - [x] Faros y luces de tuneo con dibujo propio, y alerón del 208 pegado al techo (3.2)
 - [x] El nivel Calle completo, más Argo y Fiesta, por piezas: Clio, 206, Escort, Sedán '95, Prisma, Cronos, Corolla, Yaris, Argo, Fiesta, Duster y Renegade (3.3)
-- [ ] Rehacer los otros 15: Bora, Civic, Focus, Cruze y Sandero (Picante); Hilux, Vento, 308, Polo, Ranger, Scirocco, Amarok, y los tres que quedan de los primeros (Cupé '98, Pick-up '94, Deportivo '99)
+- [x] Once más por piezas: Bora, Civic, Focus, Cruze, Sandero, Vento, 308, Polo, Scirocco, Cupé '98 y Deportivo '99 (3.4)
+- [ ] Las cuatro pick-ups por piezas, con caja y portón: Hilux, Amarok, Ranger y Pick-up '94
 
 ## Lo que falta, en orden
 - [x] **Autos:** las trompas de Argo, Cronos, Yaris, Fiesta y 208 siguen más redondas que en el original; comparar uno por uno con su foto (rehechas en la 3.3)
