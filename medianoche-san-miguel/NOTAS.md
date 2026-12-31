@@ -180,6 +180,12 @@
 - Ópticas nuevas: `claro` (parábola grande de los noventa largos), `lupa` (fondo oscuro, sin naranja) y `aro` (un faro redondo).
 
 ## 2.9 · radio nueva
-- Se sacaron los 26 temas viejos y la carpeta `musica/`. Los 22 nuevos están en `radio/`; emisoras: Electro, Nocturna, Pesada y Calle
+- Se sacaron los 24 temas viejos y la carpeta `musica/`. Los 22 nuevos están en `radio/`; emisoras: Electro, Nocturna, Pesada y Calle
 - La radio arranca siempre con un tema fuerte (`h:1` en `PISTAS`)
 - Antes de sumar un tema, mirar la licencia de ESE tema: de Creo, por ejemplo, Dimension y Sphere son CC BY pero Red Haze, Crazy y Aura no. NCS y TheFatRat no sirven (libres para videos, no para juegos)
+
+## Autos por piezas (`modelado/autos/`)
+- `filoso.py` tiene la grilla de puntos del 208 (18 estaciones x 10 alturas, en metros); `piezas208.py` la corta en piezas; `motor.py` agrega el motor y exporta; `blend.py salida.blend` arma el archivo de Blender
+- Necesita `pip install bpy scipy shapely`. `DET=4` deja la chapa más densa, para deformarla
+- Vista previa en el taller del juego: `ch.py` (`ROTO=1` choca el auto, `CAPO=1` abre el capó)
+- Los cortes se hacen por distancia a un contorno: para cambiar una puerta o un faro se tocan los puntos de `pta_d`, `faro`, etc.

@@ -72,6 +72,13 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] Que los autos no se parezcan entre sí: silueta, ventanas y faros propios (2.8)
 - [x] Sacar todos los temas y poner otros más conocidos: 22 temas, cuatro emisoras (2.9)
 
+## Autos nuevos, modelados por piezas (en curso)
+- [x] 208: carrocería nueva comparada con fotos, piezas separadas, motor e interior (`modelado/autos/`)
+- [x] Prueba de daño: chapa que se pliega donde pega, raspones, capó, puerta y espejo sueltos
+- [ ] Meter el 208 nuevo en el juego, con pintura, vinilos y piezas de tuning, y una versión liviana para rivales y tránsito
+- [ ] **Daño en carrera** (idea de Matías): abolladuras según la fuerza, pintura raspada, vidrios y faros que se rajan y se rompen, capó que se levanta, puertas y paragolpes que cuelgan o se caen, arreglo en el taller
+- [ ] Rehacer el resto de los autos igual, de a tandas
+
 ## Lo que falta, en orden
 - [ ] **Autos:** las trompas de Argo, Cronos, Yaris, Fiesta y 208 siguen más redondas que en el original; comparar uno por uno con su foto
 - [ ] **Autos:** corregir los que marque Matías en la lámina
