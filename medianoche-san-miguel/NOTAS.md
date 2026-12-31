@@ -273,3 +273,9 @@
 - **Récords:** el id lleva `rv`, que sube al cambiar el trazado o los objetos. Con rampas la pista es sólo de ida
 - **Código para compartir:** `SMU1.` y el JSON en base64. Lo que entra pasa siempre por `edSana`
 - Medido: 16 pistas al azar con 14 objetos cada una, todas se terminan; un rival atraviesa algo en 7 de cada 10.000 cuadros
+
+## 4.4 · el editor se gana corriendo
+
+- **Zonas:** `edZonas` le pone a cada esquina la primera zona cuyas pistas pasan a menos de 150 m; hasta 380 m, la más cercana; el resto es de la última. `edDeZona(o)` da la zona más alta que pisa un recorrido. El ajuste "Pistas: todas abiertas" también abre las zonas en el editor, pero no los objetos
+- **Objetos:** `EDZ` tiene [zona, precio]; la rampa grande va aparte en `EDZG`. Lo comprado queda en `save.obj`. Una pista de un amigo con objetos que no tenés se puede correr igual
+- **Pista por zona cerrada:** se guarda con `z` y aparece como "Se abre en la zona N"; no es borrador (`edMal` contra `edGrave`)

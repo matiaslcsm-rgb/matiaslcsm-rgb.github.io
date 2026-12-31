@@ -108,6 +108,8 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] **Mejoras de motor por modelo:** nombres, cambio de motor, CV y rendimiento propios; caja, frenos y suspensión se ajustan al auto (4.2)
 - [ ] **Kits, llantas y alerones por modelo:** hoy son los mismos para todos; que cada auto tenga los que se usan en la calle
 - [x] **Editor adentro del juego:** cámara libre, trazado marcando esquinas, siete objetos, prueba al momento, Mis pistas y código para compartir (4.3)
+- [x] **Editor atado a la carrera:** sólo se arma por zonas abiertas, y los objetos se habilitan con su zona y se compran una vez (4.4)
+- [ ] **Plata de las pistas propias:** pagan como carrera libre, con un piso cercano a $900 aunque sean cortas. Matías todavía no decidió si se baja
 - [ ] **Editor, segunda vuelta:** clima y hora por pista, rivales elegidos, pasar por adentro del shopping y la feria, más objetos según lo que pida Matías
 - [ ] **Rivales con más personalidad:** el que te cierra, el que arriesga en la curva, el que guarda el nitro
 
