@@ -1,6 +1,6 @@
 """SMU · carrocerías por piezas. Superficies suaves a partir de una grilla de puntos, cortadas en paneles reales
 (capó, puertas, guardabarros, paragolpes…) con su luz entre chapas. x costado, y alto, z adelante; metros."""
-import numpy as np, shapely
+import numpy as np, shapely, os
 from shapely.geometry import Polygon, LineString, Point
 from scipy.interpolate import BSpline, make_interp_spline
 def bs(P,n):
@@ -75,6 +75,7 @@ def borde(M):
     _,iv=np.unique(np.round(M.p*20000),axis=0,return_inverse=True); iv=iv.ravel(); F=np.sort(iv[E],axis=1); _,ix,ct=np.unique(F,axis=0,return_index=True,return_counts=True); return E[ix[ct==1]]
 def pared(M,h,hacia=None,filtro=None,fuera=0.):
     """canto de la chapa: dobla hacia adentro h metros, con un filo apenas redondeado"""
+    if os.environ.get("LIV")=="1": return None
     E=borde(M)
     if filtro is not None and len(E): E=E[filtro(M.p[E].mean(1))]
     if not len(E): return None
@@ -96,7 +97,7 @@ def barra(C,sec,arriba=(0,1,0),tapas=True):
 def oval(a,b,n=16,k=2.): t=np.linspace(0,2*np.pi,n+1); c,s=np.cos(t),np.sin(t); return np.c_[a*np.sign(c)*np.abs(c)**(2/k),b*np.sign(s)*np.abs(s)**(2/k)]
 def caja(c,h,r=.0,seg=1):
     """caja de cantos redondeados"""
-    c=np.asarray(c,float);h=np.asarray(h,float);n=10;L=[]
+    c=np.asarray(c,float);h=np.asarray(h,float);n=5 if os.environ.get('LIV')=='1' else 8;L=[]
     a=np.linspace(-np.pi/2,np.pi/2,n);b=np.linspace(0,2*np.pi,2*n+5)
     A,B=np.meshgrid(a,b,indexing='ij'); e=.22 if r else .05; g=lambda v:np.sign(v)*np.abs(v)**e
     X=np.stack([g(np.cos(A))*g(np.cos(B))*h[0],g(np.sin(A))*h[1],g(np.cos(A))*g(np.sin(B))*h[2]],-1)+c; return grilla(X,inv=False)
@@ -126,5 +127,5 @@ def area(M): return np.linalg.norm(np.cross(M.p[M.t[:,1]]-M.p[M.t[:,0]],M.p[M.t[
 import os
 DET=[float(os.environ.get("DET","1"))]
 def con_pared(M,h,n=None,**k):
-    if n is None: E=borde(M); L=np.linalg.norm(M.p[E[:,0]]-M.p[E[:,1]],axis=1).sum(); n=int((900*area(M)+110*L+20))
+    if n is None: E=borde(M); L=np.linalg.norm(M.p[E[:,0]]-M.p[E[:,1]],axis=1).sum(); n=int((1000*area(M)+(70 if area(M)>.05 else 38)*L+12))
     m=aliviar(M,int(n*DET[0])); return unir([m,pared(m,h,**k)])

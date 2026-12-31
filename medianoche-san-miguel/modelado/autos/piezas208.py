@@ -1,10 +1,12 @@
+import os
 from filoso import *
 import exportar
+LIV=os.environ.get('LIV')=='1'   # versión liviana: rivales de lejos y tránsito
 LUZ=.0028   # media luz entre chapas
 O=[]        # (material, malla, pieza, simetría) simetría: 2 = una de cada lado, 1 = cruza el centro, 0 = tal cual
 def pon(mat,m,pieza,sim):
     if sim==1 and m is not None and m.entero: sim=0
-    if m is not None and len(m.t)>900 and m.a: m=aliviar(m,int(DET[0]*(700 if mat=='oscuro' else 1000)*max(area(m),.25)+150)) if mat in('oscuro','vidrio','vidriofaro') else m
+    if m is not None and len(m.t)>900 and m.a: m=aliviar(m,int(DET[0]*(350 if mat=='oscuro' else 900)*max(area(m),.25)+150)) if mat in('oscuro','vidrio','vidriofaro') else m
     if m is not None and m.entero and sim==1: sim=0
     if m is not None and len(m.t): O.append((mat,m,pieza,sim)); 
     return m
@@ -63,18 +65,19 @@ fo=cortar(fren,D('parr',sy,m=-.004)); pon('oscuro',correr(fo,-.045),'paragolpe_d
 mk=cortar(cortar(fren,D('parr',sy,m=-.001)),A('parr',sy,m=-.017)); mk=correr(mk,.002); pon('negro',con_pared(mk,.02,filtro=nocentro),'paragolpe_d',1)
 def malla(k,sep,g,prof,mat,cor=0,m=.0):
     """rejilla: barras horizontales onduladas y nervios cortos trabados"""
+    if LIV: sep,g,cor=sep*(2 if k=='parr' else 1.6),g*1.6,0
     b=cortar(fren,D(k,sy,m=m)); L=[]; y0=.2
     def f(M):
         s,y=M.a['s'],M.p[:,1]; yy=(y-y0)/sep; fi=np.floor(yy); h=np.abs(yy-fi-.5)*sep; a=(.5*sep-h)-g/2
         if cor: c=np.abs(((s/cor+.5*(fi%2))%1)-.5)*cor; a=np.minimum(a,.5*cor-c-g/2)
         return a
-    q=cortar(b,f,cerca=.02,veces=1); q=correr(q,-prof); return con_pared(q,.012,n=4500 if k=='parr' else 1500)
+    q=cortar(b,f,cerca=.02,veces=1); q=correr(q,-prof); return (aliviar(q,500) if LIV else con_pared(q,.010,n=2600 if k=='parr' else 700))
 pon('plata',malla('parr',.0285,.0075,.012,'plata',.062),'paragolpe_d',1)
 pon('oscuro',correr(cortar(fren,D('toma',sy,m=-.004)),-.05),'paragolpe_d',1); pon('negro',malla('toma',.021,.008,.018,'negro'),'paragolpe_d',1)
 # luz de día
 q=correr(cortar(fren,D('dia',sy,m=.004)),-.004); pon('luz',q,'optica',2); q=cortar(cortar(fren,D('dia',sy,m=.0)),A('dia',sy,m=-.0035)); pon('negro',con_pared(q,.02),'optica',2)
 # ---------- ópticas ----------
-fz=cortar(fren,D('faro',sy)); pon('vidriofaro',fz,'optica',2); pon('negro',pared(fz,.05),'optica',2); fd=correr(cortar(fren,D('faro',sy,m=-.002)),-.05); pon('negro',fd,'optica',2)
+fz=cortar(fren,D('faro',sy)); pon('vidriofaro',aliviar(fz,300),'optica',2); pon('negro',pared(fz,.05),'optica',2); fd=correr(cortar(fren,D('faro',sy,m=-.002)),-.05); pon('negro',fd,'optica',2)
 def lente(s0,y0,r,prof,mat='cromo'):
     i=np.argmin((COST.a['s']-s0)**2+(COST.p[:,1]-y0)**2); c=COST.p[i]-COST.n[i]*prof; n=np.array([.25,0,1.]); n/=np.linalg.norm(n); u=np.cross([0,1,0],n);u/=np.linalg.norm(u);w=np.cross(n,u); a=np.linspace(0,2*np.pi,25)
     def disco(P): return grilla(np.array([[c+(u*np.cos(t)+w*np.sin(t))*rr+n*d for t in a] for rr,d in P]))
@@ -88,7 +91,7 @@ for k in range(3):
 tras=cortar(C0,at); rr=lambda k,m=LUZ:D(k,ry,m); ra=lambda k,m=LUZ:A(k,ry,m)
 po=cortar(tras,rr('porton')); vx=lambda M:dist(Pr['vent'],*xy(M))
 esp=lambda M:np.maximum(M.p[:,1]-1.318,-9)
-p1=cortar(cortar(cortar(po,ra('banda',0)),lambda M:-vx(M)),esp); pon('pintura',chapa(p1,.02),'porton',1)
+p1=cortar(cortar(cortar(po,ra('banda',0)),lambda M:-vx(M)),esp); pon('pintura',chapa(cortar(p1,lambda M:M.p[:,1]-1.262),.02),'porton',1); pon('negro',chapa(cortar(p1,lambda M:1.262-M.p[:,1]),.02),'porton',1)
 g=cortar(po,lambda M:vx(M)-.004); pon('vidrio',correr(g,-.006),'vidrio_porton',1); b=cortar(cortar(po,lambda M:vx(M)-.012),lambda M:-vx(M)-.012); b=correr(b,.0012); pon('negro',con_pared(b,.01,filtro=nocentro),'porton',1)
 ba=cortar(tras,rr('banda')); ba=correr(ba,.002)
 b1=cortar(ba,lambda M:LARGO-M.a['s']-.565); pon('negro',chapa(b1,.02),'porton',1)
@@ -112,7 +115,7 @@ P=[(-.2,0),(.13,0),(.13,.014),(-.2,.014)]
 cb=lambda M:gv[6]*0+0
 def orilla(M): # distancia al borde del paño de arriba
     return None
-pon('pintura',con_pared(CAPO,.02,filtro=nocentro,n=5200),'capo',1)
+pon('pintura',con_pared(CAPO,.02,filtro=nocentro,n=2600),'capo',1)
 # parabrisas: vidrio con serigrafía negra en el borde
 LP=Polygon([(-.9,.0)]+[(0,0)]) if 0 else None
 def uvp(M): return M
@@ -161,9 +164,7 @@ for n,z in(('puerta_d',-.20),('puerta_t',-.83)): a_,b_=manija(z,.815); pon('pint
 # ---------- patente, caños, antena ----------
 def placa(z,y,inc,pieza,e):
     m=caja((0,y,z),(.262/1.05,.066,.006),.1); pon('patente',m,pieza,0)
-placa(2.128,.475,0,'paragolpe_d',1); placa(-1.944,.445,0,'paragolpe_t',-1)
 an=barra(np.array([(0,1.445,-1.10),(0,1.47,-1.13),(0,1.60,-1.27)]),oval(.004,.004,8)); pon('oscuro',orientar(an,(0,1.5,-1.17)),'techo',0); pon('negro',orientar(caja((0,1.448,-1.09),(.018,.018,.04),.1),(0,1.44,-1.09)),'techo',0)
-ca_=barra(np.array([(.40,.25,-1.55),(.40,.25,-1.75),(.40,.25,-1.888)]),oval(.034,.028,20)); pon('cromo',orientar(ca_,(.40,.25,-1.7)),'paragolpe_t',0); ci=barra(np.array([(.40,.25,-1.80),(.40,.25,-1.887)]),oval(.029,.023,20)); ci=orientar(ci,(.40,.25,-1.85)); ci.n*=-1; ci.t=ci.t[:,::-1]; pon('oscuro',ci,'paragolpe_t',0)
 # ---------- interior ----------
 def but(x,z,an=.24):
     pon('tapiz',caja((x,.50,z),(an,.085,.25),.1),'interior',0); m=caja((0,.31,0),(an*.96,.33,.075),.1); r=.32; p=m.p.copy(); m.p=np.c_[p[:,0]+x,.52+p[:,1]*np.cos(r)+p[:,2]*np.sin(r),z-.24+p[:,2]*np.cos(r)-p[:,1]*np.sin(r)]; pon('tapiz',m,'interior',0)
@@ -175,5 +176,4 @@ pon('gris',grilla(np.array([[(x,.32,z) for x in(-.76,.76)] for z in(.9,-1.7)])),
 vo=[]; 
 for i in range(33): t=i/32*2*np.pi; d=np.array([np.cos(t),np.sin(t)*.9,-np.sin(t)*.42]); vo.append(np.array([.36,.93,.50])+d*.18)
 pon('oscuro',orientar(barra(np.array(vo),oval(.014,.014,8)),(.36,.93,.5)),'interior',0)
-if __name__=='__main__':
-    exportar.guardar2(O,'f208.js')
+
