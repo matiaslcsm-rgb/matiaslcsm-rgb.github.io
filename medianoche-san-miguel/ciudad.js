@@ -26,7 +26,7 @@ const PASAJES=[
  {n:'Hospital Larcade',hw:4,p:[[-840.1,-808.0],[-846.2,-801.4],[-848.2,-798.3],[-848.7,-794.8],[-847.2,-791.4],[-831.0,-776.5],[-811.9,-758.9],[-801.6,-749.4]]}];
 /* Rampas altas: suben, siguen planas y se cortan de golpe. t va a lo largo desde (x,z). */
 const RAMPAS=[{x:937,z:-1262.35,dx:-.9985,dz:.0561,w:7.4,l:17,m:34,b:5,h:3.7,lab:.75}];
-const rampa=(x,z)=>{for(const r of RAMPAS){const a=x-r.x,b=z-r.z,t=a*r.dx+b*r.dz;if(t<0||t>r.m||Math.abs(-a*r.dz+b*r.dx)>r.w)continue;return r.h*smo(0,1,t/r.l)+(t>r.m-r.b?r.lab*((t-r.m+r.b)/r.b)**1.6:0)}return 0};
+const rampa=(x,z)=>{for(const r of RAMPAS){const a=x-r.x,b=z-r.z,t=a*r.dx+b*r.dz;if(t<0||t>r.m||Math.abs(-a*r.dz+b*r.dx)>r.w)continue;if(r.k)return r.h*(t/r.m)**r.k;return r.h*smo(0,1,t/r.l)+(t>r.m-r.b?r.lab*((t-r.m+r.b)/r.b)**1.6:0)}return 0};
 const enBoca=(x,z)=>PASAJES.some(q=>[q.p[0],q.p[1],q.p[q.p.length-1],q.p[q.p.length-2]].some((e,i)=>(i%2==0||!q.via)&&Math.hypot(e[0]-x,e[1]-z)<q.hw+(q.via?3:3.6)));// la boca queda despejada: ni postes, ni faroles, ni árboles
 const largoDe=p=>{let l=0;for(let k=1;k<p.length;k++)l+=Math.hypot(p[k].x-p[k-1].x,p[k].z-p[k-1].z);return l};
 function partirCalle(x,z,nu){{const i=N.findIndex(n=>Math.hypot(n.x-x,n.z-z)<1.5);if(i>=0)return i}if(nu&&!W.some(w=>!w.paseo&&w.p.some((p,k)=>k&&(()=>{const o=w.p[k-1],dx=p.x-o.x,dz=p.z-o.z,l=dx*dx+dz*dz||1,t=clamp(((x-o.x)*dx+(z-o.z)*dz)/l,0,1);return Math.hypot(x-o.x-dx*t,z-o.z-dz*t)<9})()))){N.push({x,z,w:[]});return N.length-1}let b=null,bd=1e9,bk=0,bt=0;for(const w of W){if(w.paseo)continue;for(let k=1;k<w.p.length;k++){const p=w.p[k-1],q=w.p[k],dx=q.x-p.x,dz=q.z-p.z,l=dx*dx+dz*dz||1,t=clamp(((x-p.x)*dx+(z-p.z)*dz)/l,0,1),d=Math.hypot(x-p.x-dx*t,z-p.z-dz*t);if(d<bd){bd=d;b=w;bk=k;bt=t}}}

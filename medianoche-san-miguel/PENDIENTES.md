@@ -89,10 +89,10 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 ## Lo que falta, en orden
 - [x] **Autos:** las trompas de Argo, Cronos, Yaris, Fiesta y 208 siguen más redondas que en el original; comparar uno por uno con su foto (rehechas en la 3.3)
 - [ ] **Autos:** corregir los que marque Matías en la lámina
-- [ ] **Público y peatones:** cuerpo, ropa y movimiento; siguen siendo de bloques
-- [ ] **Tránsito y estacionados:** que en la calle se vean los modelos nuevos
+- [x] **Público y peatones:** cuerpo, ropa y movimiento propios (3.6)
+- [x] **Tránsito y estacionados:** en la calle se ven los modelos nuevos; los de muy lejos siguen simples (3.5)
 - [ ] **Ciudad:** Italia y Charlone cuadra por cuadra
-- [ ] **Modo libre:** saltos, persecuciones y duelos con autos que se cruzan
+- [x] **Modo libre:** cinco rampas de salto, tres duelos y tres persecuciones con tránsito (3.6)
 - [ ] **Balance:** ajustar intro, desafíos y dificultad con lo que diga alguien que juegue (hasta ahora los probó sólo el piloto automático)
 
 ## Necesita a Matías

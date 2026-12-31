@@ -26,6 +26,9 @@
 - Defensas de las curvas: `armarMuros` en `pista.js`. Objetos sueltos: `COSA`
 - Calidad gráfica: `calidad` en `carrera.js` (`VER` es la distancia de dibujo y `LODA`, hasta dónde van los estacionados con detalle)
 
+- Gente (3.6): `modelado/autos/gente.py` arma el cuerpo y escribe `gente.js`; `cuerpos.js` lo mueve en la placa de video (quieto, camina, brazos arriba, puño, aplaude, filma). Veredas en `pista.js`, público en `publico.js`
+- Desafíos del modo libre: `DES` en `libre.js`. `salto` usa una rampa (`rampaDib`) puesta en el medio de una cuadra larga: las rampas son inventadas, las calles no. `duelo` y `caza` arman su pista con `preparar` y el rival corre con `rival`; la dificultad está en `dueArma` y se mide contra el auto del jugador
+
 ## Ideas
 
 - Frentes reales a partir de fotos propias

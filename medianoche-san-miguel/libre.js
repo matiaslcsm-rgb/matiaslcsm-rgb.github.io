@@ -56,31 +56,75 @@ const DES=[
  {t:'ruta',n:'Hasta Gaspar Campos',r:['Bal×Paz','Bal×Cam'],og:22},
  {t:'ruta',n:'Volver al centro',r:['Con×Lor','Con×Sar'],og:41},
  {t:'fino',n:'Finito por Balbín',a:'Bal×Pau',m:[2,4,7],s:45},
- {t:'fino',n:'Finito por Perón',a:'Per×Esp',m:[2,5,8],s:45}].map((d,i)=>({...d,id:'d'+i,i})),
- DESN={radar:'Radar',cola:'Derrape',ruta:'Contrarreloj',fino:'Pasar finito'},DEC={radar:0x37d6ff,cola:0xff3d9a,ruta:0xffb52e,fino:0x8b5bff},DEH={radar:'#37d6ff',cola:'#ff3d9a',ruta:'#ffb52e',fino:'#a98bff'},NIVD=['','Bronce','Plata','Oro'];
+ {t:'fino',n:'Finito por Perón',a:'Per×Esp',m:[2,5,8],s:45},
+ // las rampas van en cuadras largas y tranquilas: c es el medio de la cuadra
+ {t:'salto',n:'Salto de Serrano',c:[-582,-1164],m:[16,26,36]},
+ {t:'salto',n:'Salto de Urquiza',c:[164,-695],m:[16,26,36]},
+ {t:'salto',n:'Salto de Sáenz Peña',c:[-754,605],m:[16,26,36]},
+ {t:'salto',n:'Salto de Malnatti',c:[337,-891],m:[16,26,36]},
+ {t:'salto',n:'Salto de San Nicolás',c:[-1150,843],s:-1,m:[16,26,36]},
+ {t:'duelo',n:'Duelo a la ruta 8',r:['Bel×Sar','Bel×Mun','Bal×Mun','Bal×Ill'],q:[7,5,0]},
+ {t:'duelo',n:'Duelo de Muñiz',r:['Cab×Mun','Mun×SJo','SJo×Pau','Pau×Cab'],q:[6,1,3]},
+ {t:'duelo',n:'Duelo del otro lado',r:['Esp×Per','Per×Bal','Bal×Zuv'],q:[5,2,4]},
+ {t:'caza',n:'Que no se escape Nafta',r:['Per×Con','Per×Tri','Tri×Sar','Sar×Con'],q:[1,1,1],m:[1,.7,.45]},
+ {t:'caza',n:'Atrapar a Chispa',r:['Per×Bal','Bal×Urq','Urq×Con'],q:[2,2,2],m:[1,.7,.45]},
+ {t:'caza',n:'Atrapar a Bujía',r:['Ita×Sar','Ita×Mun','Bal×Mun','Bal×Ros'],q:[3,3,3],m:[1,.7,.45]}].map((d,i)=>({...d,id:'d'+i,i})),
+ DESN={radar:'Radar',cola:'Derrape',ruta:'Contrarreloj',fino:'Pasar finito',salto:'Salto',duelo:'Duelo',caza:'Persecución'},DEC={radar:0x37d6ff,cola:0xff3d9a,ruta:0xffb52e,fino:0x8b5bff,salto:0xfff14a,duelo:0xff3a2e,caza:0x3f7bff},DEH={radar:'#37d6ff',cola:'#ff3d9a',ruta:'#ffb52e',fino:'#a98bff',salto:'#fff14a',duelo:'#ff3a2e',caza:'#6f9bff'},NIVD=['','Bronce','Plata','Oro'];
 const DA={on:false,d:null},DEG={g:null};
 const desEst=d=>(save.des||{})[d.id]||0,desTot=()=>DES.reduce((s,d)=>s+desEst(d),0),desPaga=(d,n)=>[0,300,500,900][n];
 function desLugar(d){if(d.x!=null)return;if(d.t=='radar'){const A=N[nodo(d.a)],B=N[nodo(d.b)],l=Math.hypot(B.x-A.x,B.z-A.z)||1,c={...cerca((A.x+B.x)/2,(A.z+B.z)/2,s=>!!s.w)};d.x=c.cx;d.z=c.cz;d.dx=c.s?c.s.dx:(B.x-A.x)/l;d.dz=c.s?c.s.dz:(B.z-A.z)/l;d.hw=c.s?c.s.r:6;return}
+ if(d.t=='salto'){let w=null,b=1e9;for(const q of W){if(q.len<120||q.tun||q.paseo)continue;const m=sobre(q,q.len/2),e=Math.hypot(m.x-d.c[0],m.z-d.c[1]);if(e<b){b=e;w=q}}const s=w.mano<0||!w.mano&&d.s?-1:1,u=w.len*(s>0?.4:.6),p=sobre(w,u);d.w=w;d.R={k:1.3,m:10,h:1.5,w:1.8,dx:p.dx*s,dz:p.dz*s,x:p.x-p.dx*s*5,z:p.z-p.dz*s*5};d.x=p.x;d.z=p.z;return}
  const n=N[nodo(d.r?d.r[0]:d.a)];d.x=n.x;d.z=n.z;if(d.t=='ruta'){const e={t:'sprint',id:'q'+d.i,n:d.n,r:d.r,v:1,w:0,c:0,i:0,ab:true};d.o=preparar(e,0);SEG.forEach(s=>{s.on=true});const f=d.o.S[d.o.K-1];d.fx=f.x;d.fz=f.z;d.m=[d.og*1.75,d.og*1.3,d.og]}
  // si en esa esquina ya hay una carrera, se corre unos metros por la calle
  if(marcas.some(m=>Math.hypot(m.x-d.x,m.z-d.z)<14))for(const[a,b]of[[1,0],[0,1],[-1,0],[0,-1]]){const c=cerca(d.x+a*24,d.z+b*24);if(c.d<-2){d.x+=a*24;d.z+=b*24;break}}}
 const luzHaz=(c,r,h)=>new T.Mesh(new T.CylinderGeometry(r,r,h,18,1,true),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.22,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false}));
 function desIni(){desFin();if(ev.id!='libre'||ev.taller||LEC.on)return;save.des=save.des||{};const G=DEG.g=new T.Group;DES.forEach(d=>{desLugar(d);const y=altura(d.x,d.z);
   if(d.t=='radar'){for(const s of[-1,1]){const x=d.x-d.dz*(d.hw+1.95)*s,z=d.z+d.dx*(d.hw+1.95)*s,Y=altura(x,z),p=new T.Mesh(new T.BoxGeometry(.14,3.2,.14),new T.MeshLambertMaterial({color:0x2a3034,emissive:0x101416})),c=new T.Mesh(new T.BoxGeometry(.5,.36,.62),new T.MeshLambertMaterial({color:0xd8dcdc,emissive:0x5a6062})),l=new T.Mesh(new T.BoxGeometry(.3,.22,.06),new T.MeshBasicMaterial({color:DEC.radar}));p.position.set(x,Y+1.6,z);c.position.set(x,Y+3.25,z);c.rotation.y=Math.atan2(d.dx,d.dz);l.position.set(x+d.dx*.34,Y+3.25,z+d.dz*.34);l.rotation.y=c.rotation.y;G.add(p,c,l)}const h=luzHaz(DEC.radar,1,1);h.geometry=new T.PlaneGeometry(d.hw*2+3.6,1.1);h.position.set(d.x,y+4.1,d.z);h.rotation.y=Math.atan2(d.dx,d.dz);G.add(h)}
+  else if(d.t=='salto'){d.w.sal=1;d.on=-9;RAMPAS.push(d.R);G.add(rampaDib(d.R))}
   else{const h=luzHaz(DEC[d.t],3.4,34);h.position.set(d.x,16+y,d.z);G.add(h);marcas.push({d,x:d.x,z:d.z,e:{n:d.n}})}});sc.add(G)}
-function desFin(){if(DEG.g){sc.remove(DEG.g);DEG.g.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})}if(DEG.m){sc.remove(DEG.m);DEG.m=null}DEG.g=null;DA.on=false;DA.d=null}
-function desArranca(d){desLugar(d);DA.on=true;DA.d=d;DA.t=0;DA.n=0;DA.s0=pl.sum;pl.pts=pl.cad=0;tono(880,.25);if(d.t=='ruta'){const h=DEG.m=luzHaz(DEC.ruta,5,60);h.position.set(d.fx,30+altura(d.fx,d.fz),d.fz);sc.add(h);RUTAD.o=null;avisar('Llegá a la luz naranja. Oro: '+tiempo(d.m[2]),2.6)}else if(d.t=='cola')avisar(d.s+' segundos para derrapar acá. Oro: '+d.m[2].toLocaleString('es-AR'),2.6);else avisar('Pasá pegado a '+d.m[2]+' autos en '+d.s+' segundos',2.6)}
-function desTermina(n,txt){const d=DA.d;DA.on=false;if(DEG.m){sc.remove(DEG.m);DEG.m=null}desPagar(d,n,txt)}
-function desPagar(d,n,txt){const a=desEst(d);let $$=0,rep=0;for(let k=a+1;k<=n;k++){$$+=desPaga(d,k);rep+=[0,30,50,80][k]}if(n&&!$$){$$=80;rep=10}const r0=nivelDe(save.xp).n;if(n>a)save.des[d.id]=n;save.cash+=$$;save.xp+=rep;const r1=nivelDe(save.xp).n;guardar();const el=$('dsf');el.hidden=false;el.className=n?'n'+n:'';el.innerHTML='<b></b><span></span><em></em>';el.children[0].textContent=n?NIVD[n]+(n>a&&a?' (mejoraste)':''):'No llegaste';el.children[1].textContent=d.n+' · '+txt;el.children[2].textContent=n?'+'+plata($$)+' · +'+rep+' de reputación'+(r1>r0?' · ¡Subiste a nivel '+r1+'!':''):d.t=='ruta'?'Bronce: '+tiempo(d.m[0]):'Bronce: '+d.m[0].toLocaleString('es-AR');clearTimeout(DA.o);DA.o=setTimeout(()=>{el.hidden=true},4200);n?caja_():tono(200,.3)}
-const nivelD=(d,v)=>d.t=='ruta'?(v<=d.m[2]?3:v<=d.m[1]?2:v<=d.m[0]?1:0):(v>=d.m[2]?3:v>=d.m[1]?2:v>=d.m[0]?1:0);
+// la rampa: tablones sobre un caballete de caños, con flechas y balizas
+function rampaDib(R){const P=[],C=[],F=[],n=10,A=(t,v,y)=>{const x=R.x+R.dx*t-R.dz*v,z=R.z+R.dz*t+R.dx*v;return[x,altura(x,z)+y,z]},H=t=>R.h*(Math.max(0,t)/R.m)**R.k,q=(o,a,b,c,d,k)=>{for(const p of[a,b,c,a,c,d])o.push(...p);if(k)for(let i=0;i<6;i++)C.push(...k)},w=R.w;
+ for(let i=0;i<n;i++){const a=i*R.m/n,b=(i+1)*R.m/n;for(let j=0;j<6;j++){const u=-w+j*w/3,v=u+w/3-.03,k=.36+.16*hash(i>>1,j);q(P,A(a,u,H(a)+.02),A(a,v,H(a)+.02),A(b,v,H(b)+.02),A(b,u,H(b)+.02),[k,k*.72,k*.45])}
+  for(const e of[-w,w]){const f=i%2?[.85,.1,.07]:[.9,.9,.86];q(P,A(a,e,Math.max(-.05,H(a)-.28)),A(b,e,Math.max(-.05,H(b)-.28)),A(b,e,H(b)+.05),A(a,e,H(a)+.05),f)}}
+ const pal=(t,v,y0,y1,r)=>{for(const[a,b,c,d]of[[-r,-r,r,-r],[r,-r,r,r],[r,r,-r,r],[-r,r,-r,-r]])q(P,A(t+a,v+b,y0),A(t+c,v+d,y0),A(t+c,v+d,y1),A(t+a,v+b,y1),[.3,.32,.34])};
+ for(const t of[3.4,6.7,R.m-.1])for(const v of[-w+.06,w-.06])pal(t,v,-.1,H(t),.05);for(const t of[6.7,R.m-.1])q(P,A(t,-w,.3),A(t,-w,.4),A(t,w,H(t)-.1),A(t,w,H(t)-.2),[.3,.32,.34]);
+ for(const v of[-w-.25,w+.25])pal(R.m,v,-.1,2.5,.04);
+ for(let k=0;k<3;k++)for(const e of[-1,1]){const t=2+k*2.5,y=.05;q(F,A(t,0+e*1.1,H(t)+y),A(t+.55,e*1.1,H(t+.55)+y),A(t+1.65,0,H(t+1.65)+y),A(t+1.1,0,H(t+1.1)+y))}
+ for(const v of[-w-.25,w+.25]){const y=2.5,r=.13;for(const[a,b,c,d]of[[-r,-r,r,-r],[r,-r,r,r],[r,r,-r,r],[-r,r,-r,-r]])q(F,A(R.m+a,v+b,y),A(R.m+c,v+d,y),A(R.m+c,v+d,y+.32),A(R.m+a,v+b,y+.32))}
+ const g=new T.Group,M=(p,c,m)=>{const G=new T.BufferGeometry;G.setAttribute('position',new T.Float32BufferAttribute(p,3));if(c)G.setAttribute('color',new T.Float32BufferAttribute(c,3));G.computeVertexNormals();g.add(new T.Mesh(G,m))};
+ M(P,C,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,emissive:0x15120d}));M(F,null,new T.MeshBasicMaterial({color:DEC.salto,side:T.DoubleSide}));
+ for(const e of[-1,1]){const h=luzHaz(DEC.salto,.22,30),v=e*(w+.25);h.position.set(R.x+R.dx*R.m-R.dz*v,17.8+altura(R.x,R.z),R.z+R.dz*R.m+R.dx*v);h.material.opacity=.4;g.add(h)}return g}
+/* el rival de los duelos y las persecuciones: corre sobre su propia pista con la misma cabeza que en las carreras */
+const DUE={a:null,o:null,t:0,SA:null};
+function dueSaca(){if(DUE.a){quitar(DUE.a.car);const i=ai.indexOf(DUE.a);i>=0&&ai.splice(i,1)}DUE.a=DUE.o=null}
+function dueArma(d){dueSaca();const L=desEst(d)<3?desEst(d):2;if(!d.o){const e={t:'sprint',id:'q'+d.i,n:d.n,r:d.r,v:1,w:0,c:0,i:0,ab:true};d.o=preparar(e,0);SEG.forEach(s=>{s.on=true});d.o.bon=d.o.bon.filter(b=>b.ra);const f=d.o.S[Math.min(d.o.K-1,Math.round((d.o.sx+d.o.dist)/d.o.ds))];d.fx=f.x;d.fz=f.z}
+ const o=d.o,q=CORR[d.q[L]],a=nuevo(autoRival(q[1],q[2],q[3],q[4],touch||save.cal==2)),cz=d.t=='caza',t=pl.car.C.top;a.name=q[0];a.lat=0;a.car.g.visible=true;
+ ubicar(pl,o,o.sx-2,cz?0:-2.2);ubicar(a,o,o.sx+(cz?44+L*8:-2),cz?0:2.2);pl.lejos=0;a.sk=cz?[.7,.76,.83][L]:[.67,.78,.9][L];a.max=t*(cz?[.8,.85,.9][L]:[.82,.92,.99][L]);ai.push(a);DUE.a=a;DUE.o=o;DUE.c=(pl.car.C.acc*(cz?.8:[.72,.86,.97][L])-RIVAC)/.7;DA.cu=cz?1.2:3;DA.ap=0;DA.le=0;DA.L=L;camIni=true}
+// un paso del rival, prestándole la pista a las funciones de carrera
+function duePaso(dt){const a=DUE.a;if(!a)return;const t0=trk,c0=PASEO.c;trk=DUE.o;PASEO.c=DUE.c;try{buscar(pl,trk);const p=trk.S[pl.idx];pl.off=(pl.x-p.x)*-p.tz+(pl.z-p.z)*p.tx;
+  if(DA.on&&DA.cu>0)plano(a,dt,0);else{const S=Math.sin(a.hb??a.h),K=Math.cos(a.hb??a.h);for(const t of tran){const x=t.x-a.x,z=t.z-a.z,l=x*S+z*K,v=x*K-z*S;if(l>0&&l<16+a.v*1.1&&Math.abs(v)<4.5){const of=a.off-v;if(Math.abs(of-(a.to??a.off))<2.3){const h=trk.S[a.idx].hw-1.3,i=of-2.9,d=of+2.9;a.to=i<-h?d:d>h?i:Math.abs(i-a.off)<Math.abs(d-a.off)?i:d}if(l<9&&Math.abs(v)<1.7)a.v=Math.min(a.v,Math.max(4,t.v+2))}}rival(a,dt)}}finally{trk=t0;PASEO.c=c0;if(c0===undefined)delete PASEO.c}
+ if(!DA.on&&((DUE.t-=dt)<0||Math.hypot(a.x-pl.x,a.z-pl.z)>140))dueSaca()}
+function desFin(){dueSaca();for(let i=RAMPAS.length;i--;)RAMPAS[i].k&&RAMPAS.splice(i,1);DUE.SA=null;DES.forEach(d=>{if(d.w)d.w.sal=0});if(DEG.g){sc.remove(DEG.g);DEG.g.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})}if(DEG.m){sc.remove(DEG.m);DEG.m=null}DEG.g=null;DA.on=false;DA.d=null}
+function desArranca(d){desLugar(d);DA.on=true;DA.d=d;DA.t=0;DA.n=0;DA.s0=pl.sum;pl.pts=pl.cad=0;tono(880,.25);if(d.t=='duelo'||d.t=='caza'){dueArma(d);const h=DEG.m=luzHaz(DEC[d.t],5,60);h.position.set(d.fx,30+altura(d.fx,d.fz),d.fz);sc.add(h);RUTAD.o=null;avisar(d.t=='duelo'?DUE.a.name+' te corre por '+NIVD[DA.L+1].toLowerCase()+': primero en llegar a la luz roja':'Alcanzá a '+DUE.a.name+' y quedate pegado 3 segundos',3);return}if(d.t=='ruta'){const h=DEG.m=luzHaz(DEC.ruta,5,60);h.position.set(d.fx,30+altura(d.fx,d.fz),d.fz);sc.add(h);RUTAD.o=null;avisar('Llegá a la luz naranja. Oro: '+tiempo(d.m[2]),2.6)}else if(d.t=='cola')avisar(d.s+' segundos para derrapar acá. Oro: '+d.m[2].toLocaleString('es-AR'),2.6);else avisar('Pasá pegado a '+d.m[2]+' autos en '+d.s+' segundos',2.6)}
+function desTermina(n,txt){const d=DA.d;DA.on=false;if(DEG.m){sc.remove(DEG.m);DEG.m=null}if(DUE.a){DUE.a.done=1;DUE.t=7}desPagar(d,n,txt)}
+function desPagar(d,n,txt){const a=desEst(d);let $$=0,rep=0;for(let k=a+1;k<=n;k++){$$+=desPaga(d,k);rep+=[0,30,50,80][k]}if(n&&!$$){$$=80;rep=10}const r0=nivelDe(save.xp).n;if(n>a)save.des[d.id]=n;save.cash+=$$;save.xp+=rep;const r1=nivelDe(save.xp).n;guardar();const el=$('dsf');el.hidden=false;el.className=n?'n'+n:'';el.innerHTML='<b></b><span></span><em></em>';el.children[0].textContent=n?NIVD[n]+(n>a&&a?' (mejoraste)':''):'No llegaste';el.children[1].textContent=d.n+' · '+txt;el.children[2].textContent=n?'+'+plata($$)+' · +'+rep+' de reputación'+(r1>r0?' · ¡Subiste a nivel '+r1+'!':''):d.t=='duelo'?'Probá de nuevo cuando quieras':d.t=='caza'?'Pegate atrás antes de que llegue':d.t=='ruta'?'Bronce: '+tiempo(d.m[0]):'Bronce: '+d.m[0].toLocaleString('es-AR');clearTimeout(DA.o);DA.o=setTimeout(()=>{el.hidden=true},4200);n?caja_():tono(200,.3)}
+const nivelD=(d,v)=>d.t=='ruta'||d.t=='caza'?(v<=d.m[2]?3:v<=d.m[1]?2:v<=d.m[0]?1:0):(v>=d.m[2]?3:v>=d.m[1]?2:v>=d.m[0]?1:0);
 function desPaso(dt){if(!DEG.g)return;
  for(const d of DES)if(d.t=='radar'){const ex=pl.x-d.x,ez=pl.z-d.z;if(ex*ex+ez*ez>900){d.u=null;continue}const u=ex*d.dx+ez*d.dz,v=Math.abs(-ex*d.dz+ez*d.dx);if(d.u!=null&&d.u*u<=0&&v<d.hw+1.6&&Math.abs(d.u-u)<6){const k=Math.round(Math.abs(pl.v)*3.6),n=nivelD(d,k);if(k>45){$('fla').classList.remove('ya');void $('fla').offsetWidth;$('fla').classList.add('ya');desPagar(d,n,k+' km/h')}}d.u=u}
- if(!DA.on)return;const d=DA.d;DA.t+=dt;
+ saltoPaso();duePaso(dt);
+ if(!DA.on)return;const d=DA.d;if(DUE.a&&DA.cu>0){const n=Math.ceil(DA.cu);DA.cu-=dt;pl.v=pl.vx=pl.vz=pl.w=0;ubicarQuieto(d);if(d.t=='duelo'){if(!DA.dn||DA.dn!=n){DA.dn=n;decir(n);tono(440,.16)}if(DA.cu<=0){DA.dn=0;decir('¡YA!',.8);tono(880,.35)}}return}DA.t+=dt;
+ if(d.t=='duelo'||d.t=='caza'){const a=DUE.a,o=DUE.o,D=Math.hypot(a.x-pl.x,a.z-pl.z),va=clamp(a.tot/o.dist,0,1);DA.le=pl.lejos||D>220?DA.le+dt:0;
+  if(d.t=='duelo'){if(Math.hypot(pl.x-d.fx,pl.z-d.fz)<11||pl.tot>=o.dist)desTermina(DA.L+1,'le ganaste a '+a.name);else if(a.tot>=o.dist-7)desTermina(0,'ganó '+a.name);else if(DA.le>7)desTermina(0,'te fuiste del recorrido')}
+  else{DA.ap=clamp(DA.ap+(D<13?dt:-dt*.35),0,3);if(DA.ap>=3)desTermina(nivelD(d,va),'lo agarraste');else if(a.tot>=o.dist-7)desTermina(0,'se te escapó '+a.name);else if(DA.le>9)desTermina(0,'lo perdiste')}return}
  if(d.t=='ruta'){if(Math.hypot(pl.x-d.fx,pl.z-d.fz)<9)desTermina(nivelD(d,DA.t),tiempo(DA.t));else if(DA.t>d.m[0]+.5)desTermina(0,'se acabó el tiempo')}
  else if(d.t=='cola'){if(DA.t>=d.s){if(pl.pts)cobrar(pl);const v=pl.sum-DA.s0;desTermina(nivelD(d,v),Math.round(v).toLocaleString('es-AR')+' puntos')}else if(Math.hypot(pl.x-d.x,pl.z-d.z)>130)desTermina(0,'te fuiste de la zona')}
  else if(DA.t>=d.s||DA.n>=d.m[2])desTermina(nivelD(d,DA.n),DA.n+(DA.n==1?' auto':' autos'))}
+function ubicarQuieto(d){ubicar(pl,DUE.o,DUE.o.sx-2,d.t=='caza'?0:-2.2)}
+// cuánto se voló desde que se despegó de una rampa
+function saltoPaso(){for(const d of DES)if(d.t=='salto'){const R=d.R,x=pl.x-R.x,z=pl.z-R.z;if(x*x+z*z>400)continue;const t=x*R.dx+z*R.dz,v=-x*R.dz+z*R.dx;if(t>1&&t<R.m+.2&&Math.abs(v)<R.w+.3)d.on=reloj}
+ const A=DUE.SA;if(!A){if(pl.aire>0){const d=DES.find(d=>d.t=='salto'&&reloj-d.on<.25);if(d)DUE.SA={d,x:pl.x,z:pl.z}}}else if(!(pl.aire>0)){DUE.SA=null;const m=Math.hypot(pl.x-A.x,pl.z-A.z);if(m>7&&!DA.on)desPagar(A.d,nivelD(A.d,m),m.toFixed(1).replace('.',',')+' metros')}}
 const RUTAD={o:null,p:null};
-function desHud(){const d=DA.d,v=d.t=='ruta'?DA.t:d.s-DA.t,m=d.t=='cola'?Math.round(pl.sum-DA.s0+(pl.pts||0)*(pl.mul||1)):DA.n;pone('pos',d.t=='ruta'?tiempo(v):Math.max(0,v).toFixed(1).replace('.',','));const sig=[0,1,2].find(k=>d.t=='ruta'?v<=d.m[2-k]:m<d.m[k]);pone('info',d.t=='ruta'?NIVD[3-(sig??2)]+' hasta '+tiempo(d.m[2-(sig??2)])+'   '+Math.round(Math.hypot(pl.x-d.fx,pl.z-d.fz))+' m':(d.t=='cola'?m.toLocaleString('es-AR')+' puntos':m+' autos')+(sig!=null?'   '+NIVD[sig+1]+': '+d.m[sig].toLocaleString('es-AR'):'   ¡Oro!'))}
+function desHud(){if(DUE.a&&DA.on){const a=DUE.a,d=DA.d,D=Math.round(Math.hypot(a.x-pl.x,a.z-pl.z));if(d.t=='duelo'){$('pos').innerHTML=(pl.tot>=a.tot?1:2)+'º <small>de 2</small>';pone('info','Contra '+a.name+'   '+Math.max(0,Math.round(DUE.o.dist-pl.tot))+' m')}else{pone('pos',DA.ap>0?(3-DA.ap).toFixed(1).replace('.',','):D+' m');pone('info',DA.ap>0?'¡Seguí pegado!':a.name+' se escapa: le faltan '+Math.max(0,Math.round(DUE.o.dist-a.tot))+' m')}return}const d=DA.d,v=d.t=='ruta'?DA.t:d.s-DA.t,m=d.t=='cola'?Math.round(pl.sum-DA.s0+(pl.pts||0)*(pl.mul||1)):DA.n;pone('pos',d.t=='ruta'?tiempo(v):Math.max(0,v).toFixed(1).replace('.',','));const sig=[0,1,2].find(k=>d.t=='ruta'?v<=d.m[2-k]:m<d.m[k]);pone('info',d.t=='ruta'?NIVD[3-(sig??2)]+' hasta '+tiempo(d.m[2-(sig??2)])+'   '+Math.round(Math.hypot(pl.x-d.fx,pl.z-d.fz))+' m':(d.t=='cola'?m.toLocaleString('es-AR')+' puntos':m+' autos')+(sig!=null?'   '+NIVD[sig+1]+': '+d.m[sig].toLocaleString('es-AR'):'   ¡Oro!'))}
 // en el mapa chico: dónde están, y el camino de la contrarreloj
 function desMapa(g){if(!DEG.g)return;if(DA.on&&DA.d.o){if(RUTAD.o!=DA.d.o){RUTAD.o=DA.d.o;RUTAD.p=rutaPath(DA.d.o,1,0,0)}g.strokeStyle='#ffb52e';g.lineWidth=11;g.lineJoin='round';g.stroke(RUTAD.p);punto(g,{x:DA.d.fx,z:DA.d.fz},'#fff',14)}for(const d of DES)if(Math.hypot(d.x-pl.x,d.z-pl.z)<260)punto(g,d,DEH[d.t],desEst(d)==3?8:14)}
 const desIr=c=>c.d?(desEst(c.d)?DESN[c.d.t]+': '+c.d.n+' ('+NIVD[desEst(c.d)].toLowerCase()+')':DESN[c.d.t]+': '+c.d.n):'Correr: '+c.e.n;
