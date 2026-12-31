@@ -29,5 +29,5 @@ const rugido=()=>PUB.b=PUB.b||hornea(5.2,(d,s,n)=>{const x=new Float32Array(n);l
    for(let k=0;k<7;k++){const t0=Math.random()*4.4,l=.25+Math.random()*.4,f0=1900+Math.random()*900,f1=f0*(1.1+Math.random()*.5);let p=0;for(let i=0;i<l*s;i++){const u=i/(l*s);p+=(f0+(f1-f0)*Math.sin(u*Math.PI))/s;d[(t0*s|0)+i]+=Math.sin(TAU*p)*.35*Math.sin(u*Math.PI)}}
    for(let k=0;k<150;k++){const t0=Math.random()*5.1*s|0;for(let i=0;i<260&&t0+i<n;i++)d[t0+i]+=(Math.random()*2-1)*Math.exp(-i/55)*.5}});
 function sonidoPublico(){if(PUB.src||!AC||!SON.listo)return;const B=rugido();
-  const S=AC.createBufferSource(),g=AC.createGain();S.buffer=B;S.loop=true;S.loopEnd=5.15;g.gain.value=0;S.connect(g);g.connect(au.dir);S.start();PUB.src=S;PUB.ga=g}
+  const S=AC.createBufferSource(),g=AC.createGain();S.buffer=B;S.loop=true;S.loopEnd=5.15;g.gain.value=0;S.connect(g);g.connect(au.vC);S.start();PUB.src=S;PUB.ga=g}
 function publico(dt){if(!PUB.on){if(PUB.ga)PUB.ga.gain.value=0;return}PUB.go=Math.max(0,PUB.go-dt*.4);let d=1e9;for(const q of PUB.P)d=Math.min(d,(q.x-pl.x)**2+(q.z-pl.z)**2);d=Math.sqrt(d);sonidoPublico();const an=mode=='count'?.75:mode=='end'?1.2:.8;if(PUB.ga)PUB.ga.gain.setTargetAtTime(pausa||!save.son?0:clamp(1-d/75,0,1)**1.4*.34*an*(1+PUB.go),AC.currentTime,.12)}

@@ -73,7 +73,7 @@
 - 1.3: los cables de la calle tienen cuerpo (antes eran líneas de un píxel que no se veían) y los ligustros quedan sólo lejos del centro
 
 ## Versión 1.4
-- Menú: en compu hay menú principal con carrusel (`CASA`) y secciones a dos columnas (`#izq`, `#der`). Los estilos están al final de `index.html`. El color de la interfaz (`--neo`) es el neón del auto. Tipografías Michroma y Saira Condensed (OFL)
+- Menú: en compu hay menú principal con carrusel (`CASA`) y secciones a dos columnas (`#izq`, `#der`). Los estilos están al final de `index.html`. (Desde la 3.8 la interfaz tiene gama fija.) El color de la interfaz (`--neo`) era el neón del auto. Tipografías Michroma y Saira Condensed (OFL)
 - Estrellas: `objetivos` dice qué pide cada una y `cumple` si se está cumpliendo; las usan el menú, la largada, el tablero, el final y la cuenta. En los duelos la segunda pide 5 choques o menos y la tercera 2
 - Relieve: `EXA` pasó de 1,5 a 4,2. Las subidas están donde están de verdad, pero casi tres veces más empinadas de lo que marcaba antes. Es exageración a propósito
 - Tren de Balbín: `cortarTren` abre el hueco y `RMP` guarda la chata con rampas (`alzada` le da la altura). Es inventado, no está así en la ciudad
@@ -230,3 +230,10 @@
 - `caja=1` en la ficha arma la caja de carga (piso, paredes, bordes, portón que cae para atrás); `simple` es cabina simple y `jaula` las barras. `se=2` avisa al juego que es pick-up
 - `fundir` (autos.js) pasa las normales de enteros a decimales: sin eso los autos por piezas que se funden salen negros
 - Tránsito y estacionados cercanos ya usan los autos por piezas en versión liviana
+
+## 3.8 · neón, gama fija y controles
+
+- **Neón** (`ne` en `PARTS`, `ponerNeon` en `carro.js`): variantes fijo, late y dos colores. Sin `ne` definido (rivales, préstamos) lleva contorno; los autos del jugador arrancan en 0. `migrar` le deja el contorno a quien ya venía jugando (`nv`). Color en `save.n`, segundo color en `save.n2`. El estilo sigue dividiendo por 11 con tope 10: nadie bajó de puntaje
+- **Gama** (`GAMA` en `controles.js` y `:root` en `index.html`): celeste para elegir y navegar, dorado para plata y premios, verde para mejoras, rojo para lo malo. `--neo` ya no depende del auto
+- **Controles** (`controles.js`): `ACC` acciones, `TEC0` y `JOY0` valores de fábrica, `save.tec` y `save.jk` sólo lo cambiado. Una tecla nunca queda en dos acciones. Los ejes se guardan como `a:eje:reposo:tope`, así entran pedales. Las flechas, Enter y Esc siempre mueven el menú; el segundo jugador sigue con teclas fijas (`KEY2`)
+- **Sonido:** `au.dir` choques y gomas, `au.vM` motores, `au.vC` ciudad, `au.vN` menú; `au.eM`, `au.eE` y `au.eN` son sus envíos al eco. `save.vo` guarda los volúmenes

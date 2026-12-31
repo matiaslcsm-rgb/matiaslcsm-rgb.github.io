@@ -95,8 +95,13 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [ ] **Ciudad:** el resto de Italia y toda Charlone. No hay fotos libres (revisado en Mapillary, diciembre de 2026): sólo se ven las esquinas. Hace falta un video de Matías recorriéndolas
 - [x] **Modo libre:** cinco rampas de salto, tres duelos y tres persecuciones con tránsito (3.6)
 - [ ] **Balance:** ajustar intro, desafíos y dificultad con lo que diga alguien que juegue (hasta ahora los probó sólo el piloto automático)
+- [x] **Neón dentro del tuneo:** pieza de Estética, cinco niveles y tres variantes; colores ahí mismo (3.8)
+- [x] **Menú con gama fija:** celeste, dorado, verde y rojo; ya no cambia con el neón del auto (3.8)
+- [x] **Ajustes:** sonido por separado, teclas y joystick a elección, también desde la pausa (3.8)
+- [ ] **Pasar a un motor:** Matías lo quiere. Se decidió seguir acá mientras se agrega contenido; conviene migrar si se vende en Steam o consolas, si él quiere editar a mano o si la PC no alcanza
 
 ## Necesita a Matías
+- [ ] Probar los controles nuevos con un joystick de verdad (se probó con uno simulado)
 - [ ] Video caminando o en auto por Charlone y por Italia (de Alem a D'Elía), de día, celular horizontal
 - [ ] Qué temas de la radio nueva quedan y cuáles se sacan
 - [ ] Fotos de adentro de la plaza, el shopping y el hospital

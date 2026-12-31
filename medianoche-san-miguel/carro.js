@@ -108,6 +108,24 @@ const PIN=[[.1,190,0x9a9a9a,.95,0,.35,false],[.12,70,0xaab2b8,.95,0,1.25,true],[
   [.1,46,0xd8dee2,.9,0,2.1,true],[.2,260,0xffffff,1,0,.3,false],[.035,20,0x3c3c3c,.3,0,.3,true],[.01,6,0x0a0a0a,.05,0,.05,false],[.14,110,0xffd890,1,'mix(diffuseColor.rgb,vec3(1.,.66,.14),.8)',1.2,true],[.15,130,0x9cc8ff,1,'mix(diffuseColor.rgb,vec3(.1,.5,1.),.8)',1.1,true],[.09,40,0x9aa0a4,.6,0,1.4,true],[.3,90,0xc8ced2,.9,0,.2,false],[.2,170,0x80ffc0,1,'mix(vec3(.03,.7,.2),vec3(1.,.55,.02),smoothstep(.4,.75,pf))',1.5,true],[.24,240,0xffc0c0,1,'diffuseColor.rgb*.12',2,true]];
 // caja de cantos redondos: butacas, luces de giro y todo lo blando
 const ALMO=(()=>{const g=new T.SphereGeometry(1,16,12),p=g.attributes.position,f=v=>Math.sign(v)*Math.pow(Math.abs(v),.42);for(let i=0;i<p.count;i++){const v=[p.getX(i),p.getY(i),p.getZ(i)].map(f),l=Math.max(...v.map(Math.abs));p.setXYZ(i,...v.map(q=>q/Math.max(l,1)*.5))}g.computeVertexNormals();return fija(g)})();
+/* ---------- NEÓN ----------
+   tu.ne: 0 sin neón; de 1 a 15, nivel y variante (fijo, late, dos colores). Los autos que no son tuyos llevan contorno. */
+let NEB=null;// segundo color, del que se está armando
+function ponerNeon(g,adm,c1,tu,L,lado,C,chica){const v=tu.ne==null?2:tu.ne,n=niv5(v),va=var5(v),K1=new T.Color(c1),K2=new T.Color(NEB||(typeof NEON!='undefined'&&typeof save!='undefined'?NEON[save.n2??2]:'#ff3d9a'));if(!v)return adm(SUAVE,c1,0);
+ const M=[],mat=(c,o,map=SUAVE)=>{const m=adm(map,c,o);m.userData={c:new T.Color(c),o};M.push(m);return m},plano=(m,x,z,w,l,y=.06)=>{const q=new T.Mesh(new T.PlaneGeometry(w,l).rotateX(-Math.PI/2),m);q.position.set(x,y,z);q.renderOrder=5;g.add(q);return q},k=[0,.6,.8,1,1.05,1.2][n],w0=lado(0)||.85,ZL=2.02*L,dos=va==2;
+ // luz en el piso: a los costados siempre; adelante y atrás desde el contorno
+ const mA=mat(c1,k),mB=dos?mat(K2,k):mA;let primero;
+ if(n==1||dos){for(const s of[-1,1]){const q=plano(s>0?mA:mB,s*(w0+.1),0,1.9,5.4);primero=primero||q}}
+ if(n>1){const q=plano(dos?mat(K1,k*.5):mA,0,0,n>2?5.1:4.5,n>2?7.8:7);primero=primero||q;plano(dos?mB:mA,0,0,2.9,5.5,.07)}
+ // los tubos, que se ven colgando del piso del auto
+ const tb=(m,a,x,z,len,giro)=>{const q=new T.Mesh(new T.BoxGeometry(.028,.028,len),m);q.position.set(x,.175,z);if(giro)q.rotation.y=Math.PI/2;g.add(q)},tuM=c=>{const m=new T.MeshBasicMaterial({color:c});m.userData={c:new T.Color(c),o:1,t:1};M.push(m);return m},tA=tuM(K1.clone().lerp(new T.Color('#fff'),.35)),tB=dos?tuM(K2.clone().lerp(new T.Color('#fff'),.35)):tA;
+ if(!chica||n>2){for(const s of[-1,1])tb(s>0?tA:tB,0,s*(w0-.13),0,1.75*L);if(n>1)for(const s of[-1,1])tb(s>0?tA:tB,0,0,s*(ZL-.28),w0*1.25,1)}
+ // desde el nivel 4 también se prenden los pasarruedas
+ if(n>3)for(const s of[-1,1])for(const z of[C.ej[0],C.ej[1]]){const q=new T.Mesh(new T.PlaneGeometry(1.25,1.25),s>0?mA:mB);q.position.set(s*(w0-.2),.36,z*L);q.rotation.y=s*Math.PI/2;q.renderOrder=4;g.add(q)}
+ if(va&&primero){let ult=-1;primero.onBeforeRender=()=>{const t=performance.now()/1000;if(t==ult)return;ult=t;if(va==1){const mio=typeof pl!='undefined'&&pl&&pl.car&&pl.car.g===g&&mode!='menu',a=n==5&&mio?.35+.65*clamp(pl.rpm||0,0,1):.42+.58*(.5+.5*Math.sin(t*(2.2+n*.5)))**1.5;for(const m of M)m.color.copy(m.userData.c).multiplyScalar(a)}
+   else if(n>2){const q=n==5?t*2.6:t*.9,f=x=>smooth(-.45,.45,Math.sin(x));M.forEach(m=>{const o=m===mB||m===tB?Math.PI:0;m.color.copy(K1).lerp(K2,f(q+o));if(m.userData.t)m.color.lerp(BLA,.35)})}}}
+ return mA}
+const BLA=new T.Color('#fff');
 function makeCar(k,color,neonC,tu={},chica=false){const C=CARS[k],Q=i=>REN5[i]?Math.round(niv5(tu[i])*.6):TRI[i]?niv5(tu[i]):tu[i]||0,VA=i=>var5(tu[i]),g=new T.Group,b=new T.Group,L=C.len,fo=C.FO,[cn,cd,cf,cz]=C.co_.map((v,i)=>v*[1,1.7,1,.62][i]);g.rotation.order='YXZ';g.add(b);if(C.esc)g.scale.setScalar(C.esc);
   // carrocería por piezas: BAS saltea la chapa de siempre y DES dice en qué pieza cae cada agregado de tuning
   const MD=typeof chapaDe=='function'?chapaDe(C,chica):null,EX={},pzx=n=>MD?EX[n]||(EX[n]=new T.Group):b;let BAS=!!MD,DES=b;
@@ -352,7 +370,7 @@ function makeCar(k,color,neonC,tu={},chica=false){const C=CARS[k],Q=i=>REN5[i]?M
     const ar=new T.Mesh(TINA,mNegro);ar.scale.set(1.25,1,1);ar.position.set(s*(ladoP(z,AY+AR)-.2),AY,z*L);if(!MD)b.add(ar);const f2=new T.Mesh(new T.CircleGeometry(.39,22),mNegro);f2.rotation.y=s*Math.PI/2;f2.position.set(s*(xw-.17),AY,z*L);if(!MD)b.add(f2)}
   fundir(b);const pz=MD?ponerChapa(b,MD,{paint:raspable(paint),vidr,plas,lente,cromo,gris,tapiz},EX,chica,tu):null;b.children.forEach(m=>{if(m.material===vidr||m.material===lente)m.renderOrder=1});
   const adm=(m,c,o)=>new T.MeshBasicMaterial({map:m,color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false}),fa=Q('fa');
-  const nm=adm(SUAVE,neonC,1),n=new T.Mesh(new T.PlaneGeometry(4.8,7.4).rotateX(-Math.PI/2),nm);n.position.y=.06;n.renderOrder=5;g.add(n);const n2=n.clone();n2.scale.set(.6,1,.75);n2.position.y=.07;g.add(n2);
+  const nm=ponerNeon(g,adm,neonC,tu,L,z=>ladoP(z,.3),C,chica);
   const bm=new T.Mesh(new T.PlaneGeometry(11,24).rotateX(-Math.PI/2),adm(beamT,VA('fa')?[0,0xffd45e,0x9cc4ff][VA('fa')]:[0xffe8bd,0xcfe6ff,0xdcefff,0xbfd8ea,0xe6f3ff,0xffd2c4][fa],.55));bm.position.set(0,.09,14);bm.renderOrder=5;g.add(bm);
   const q1=MD&&!MD.d.o.m?Fr(.70,.88,.06):CR?Fr((CR[0][0]+CR[0][2]+CR[0][4]+CR[0][6])/4-.03,(CR[0][1]+CR[0][3]+CR[0][5]+CR[0][7])/4,.06):Fr((s0+s1)/2-.06,(v0+v1)/2,.06),hal=[-1,1].map(s=>{const h=new T.Sprite(new T.SpriteMaterial({map:SUAVE,color:VA('fa')?(fa==5?[0,0x3cff70,0xa858ff]:[0,0xffc53c,0x86b6ff])[VA('fa')]:[0xffe2ac,0xbfe0ff,0xcfeaff,0x9fc4da,0xd9efff,0xff5a3c][fa],blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:fa==3?.2:.36}));h.scale.set(.8,.62,1);h.position.set(s*q1[0],q1[1],q1[2]);g.add(h);return h});
   const br=new T.Sprite(new T.SpriteMaterial({map:SUAVE,color:0xff2010,blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:.5}));br.scale.set(2,.75,1);br.position.set(0,.7,-2.1*L-.36);g.add(br);for(const s of[-1,1]){const q=new T.Sprite(br.material);q.scale.set(.95,.5,1);q.position.set(s*.6,.66,-2.1*L-.3);g.add(q)}

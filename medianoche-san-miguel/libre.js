@@ -8,11 +8,11 @@ const INT={on:false,i:0,t:0,a:0,fin:0,g:-1},INICIALES=[6,11,1];
 const INTRO={id:'intro',t:'circuito',n:'La primera noche',r:['Bel×Sar','Bel×Mun','Bal×Mun','Bal×Ill','@873,-1205','Roc×Ill','Per×Roc','Per×Tri','Tri×Paz','Bal×Paz','Bal×Sar'],v:1,ini:[150,-95],w:0,c:0,i:0,ab:false,rapida:1,dia:'intro',intro:1,fi:1,$:0,get prest(){const[,k,c,n,t]=CORR[4];return{k,c,n,t:{...t,mo:4,cj:4,ni:9,go:4,fr:4,su:4}}}};
 const intPasos=()=>[
  ['Acelerá cuando diga ¡Ya!',touch?'El auto acelera solo':PAD.on?'Gatillo derecho':'↑ o W',()=>mode!='count',()=>mode=='race'&&pl.v>14,14],
- ['Frená antes de la esquina y doblá',touch?'Botón Freno y las flechas':PAD.on?'Gatillo izquierdo y palanca':'↓ para frenar, ← y → para doblar',()=>intCurva()<75,()=>INT.g>=0&&intPaso(INT.g),16],
- ['En la próxima, derrapá: doblá y tocá el derrape',touch?'Botón Derrape':PAD.on?'B':'Espacio mientras doblás',()=>intCurva()<80,dt=>{if(Math.abs(pl.sl||0)>4)INT.a+=dt;return INT.a>.35},16],
+ ['Frená antes de la esquina y doblá',touch?'Botón Freno y las flechas':PAD.on?joyN('b')+' para frenar':tecN('b')+' para frenar, '+tecN('l')+' y '+tecN('r')+' para doblar',()=>intCurva()<75,()=>INT.g>=0&&intPaso(INT.g),16],
+ ['En la próxima, derrapá: doblá y tocá el derrape',touch?'Botón Derrape':PAD.on?joyN('h'):tecN('h')+' mientras doblás',()=>intCurva()<80,dt=>{if(Math.abs(pl.sl||0)>4)INT.a+=dt;return INT.a>.35},16],
  ['Meté nitro en la recta',touch?'Botón Nitro':PAD.on?'A':'Shift',()=>pl.v>22&&intCurva()>90,dt=>{pl.nit=Math.max(pl.nit,.5);if(pl.nitOn)INT.a+=dt;return INT.a>.7},12],
  ['Pegate atrás de otro auto: te chupa y vas más rápido','Se llama rebufo',()=>pl.pos>1&&pl.v>18&&intCurva()>70,()=>pl.reb>.5,8],
- [touch?'Si te trabás, volvés solo a la calle':'Si te trabás, volvés a la calle con '+(PAD.on?'la cruz para arriba':'R'),touch?'Pausa está arriba a la izquierda':PAD.on?'Y cambia la cámara':'C cambia la cámara',()=>pl.v>15,()=>false,5],
+ [touch?'Si te trabás, volvés solo a la calle':'Si te trabás, volvés a la calle con '+(PAD.on?joyN('re'):tecN('re')),touch?'Pausa está arriba a la izquierda':PAD.on?'Y cambia la cámara':'C cambia la cámara',()=>pl.v>15,()=>false,5],
  ['Último tramo: es todo tuyo','Pasalos a todos',()=>intVa()>.72,()=>false,4.5]];
 const intVa=()=>pl.tot/trk.dist;
 // cartel con el nombre del lugar por donde se está pasando
