@@ -70,6 +70,7 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] Capots y proporciones de los autos (2.7)
 - [x] Carrera inicial más larga, por los lugares icónicos (2.7)
 - [x] Que los autos no se parezcan entre sí: silueta, ventanas y faros propios (2.8)
+- [x] Sacar todos los temas y poner otros más conocidos: 22 temas, cuatro emisoras (2.9)
 
 ## Lo que falta, en orden
 - [ ] **Autos:** las trompas de Argo, Cronos, Yaris, Fiesta y 208 siguen más redondas que en el original; comparar uno por uno con su foto
@@ -81,6 +82,6 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [ ] **Balance:** ajustar intro, desafíos y dificultad con lo que diga alguien que juegue (hasta ahora los probó sólo el piloto automático)
 
 ## Necesita a Matías
-- [ ] Qué temas de la radio quedan y cuáles se sacan
+- [ ] Qué temas de la radio nueva quedan y cuáles se sacan
 - [ ] Fotos de adentro de la plaza, el shopping y el hospital
 - [ ] Confirmar el original de los seis genéricos. Hoy: Hatch '92 = Civic, Cuadrado '88 = Fiat 125, Sedán '95 = Polo Classic, Pick-up '94 = Hilux vieja, Cupé '98 = 200SX, Deportivo '99 = Skyline

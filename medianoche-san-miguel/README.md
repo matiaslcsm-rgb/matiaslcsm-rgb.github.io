@@ -75,7 +75,7 @@ El progreso se guarda en el navegador (`localStorage`).
 | `modelos.js` | Los 30 autos del barrio, con su receta de tuneo |
 | `carro.js` | Carrocería, ruedas, interior y reflejo en vivo de los autos |
 | `taller.js` | El taller y su cámara |
-| `musica.js`, `musica/` | La radio y sus pistas |
+| `musica.js`, `radio/` | La radio y sus pistas |
 | `pista.js` | Guías de las curvas, objetos sueltos, agarre del piso y abolladuras |
 | `sonido.js` | Motores calculados explosión por explosión, gomas, golpes, eco de la calle y rivales que suenan |
 | `choques.js` | Impulsos y giros en los choques, autos que salen despedidos, restos que vuelan y estelas de luz |
@@ -99,19 +99,11 @@ Usa three.js r128 y la tipografía Barlow Condensed desde CDN, así que necesita
 - Alturas de edificios: Google Open Buildings 2.5D Temporal, 2023 (CC BY 4.0)
 - Relieve: SRTM (NASA, dominio público), a través de [OpenTopoData](https://www.opentopodata.org)
 - Referencia de cómo es cada calle: fotos de [Mapillary](https://www.mapillary.com) (CC BY-SA 4.0), entre ellas las de andresduhour. No se incluye ninguna foto en el juego
-- Música (2.7): "Volatile Reaction", "Pyro Flow", "Cut and Run", "Latin Industries", "Exhilarate", "Obliteration", "Hustle", "Raw", "No Frills Cumbia" y "Dirt Rhodes", de Kevin MacLeod ([incompetech.com](https://incompetech.com)), licencia [Creative Commons Atribución 4.0](https://creativecommons.org/licenses/by/4.0/); se ajustó el volumen y algunas están recortadas. "Highway Fever" (HoliznaCC0), "Mega Metal" (Loyalty Freak Music) y "Dizzy Racing" (Zane Little Music), CC0
-- Música: pistas CC0 (dominio público) de [OpenGameArt](https://opengameart.org), bajadas de la copia [zuujis-cc0](https://github.com/zuujis-cc0), niveladas y convertidas a MP3:
-  - [Eastern Arctic Dubstep](https://opengameart.org/content/eastern-arctic-dubstep), de VishwaJai (`dub1.mp3`)
-  - [Ai Contact](https://opengameart.org/content/ai-contact), de Of Far Different Nature (`dub2.mp3`)
-  - [Final Hour](https://opengameart.org/content/final-hour), de isaiah658 (`dub3.mp3`)
-  - [Bouncer](https://opengameart.org/content/bouncer-0), de Of Far Different Nature (`ele1.mp3`)
-  - [Funky House](https://opengameart.org/content/funky-house), de Of Far Different Nature (`ele2.mp3`)
-  - [Trace Agent](https://opengameart.org/content/trace-agent), de vitalezzz (`ele3.mp3`)
-  - [Darkness Road (Climax)](https://opengameart.org/content/darkness-roadremake), de MintoDog (`ele4.mp3`)
-  - [Super Wreck Roadway](https://opengameart.org/content/super-wreck-roadway), de Umplix (`roc1.mp3`)
-  - [Detour](https://opengameart.org/content/detour), de Zane Little Music (`roc2.mp3`)
-  - [Barriers](https://opengameart.org/content/barriers), de Zane Little Music (`roc3.mp3`)
-  - [Megasong](https://opengameart.org/content/megasong), de Emma_MA (`roc4.mp3`)
-  - [Midnight Cruiser](https://opengameart.org/content/midnight-cruiser), de Zane Little Music (`men1.mp3`)
+- Música (2.9), toda con permiso para usarse en juegos nombrando al autor:
+  - "Time Leaper", "Skystrike" y "Realms" (con A Himitsu), de [Hinkik](https://soundcloud.com/hinkik), y "Dimension" y "Sphere", de [Creo](https://soundcloud.com/creo): [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), según la licencia puesta en SoundCloud
+  - "Night Owl", "Nothing Like Captain Crunch", "Caught In The Beat" y "Covered In Oil", de [Broke For Free](https://freemusicarchive.org/music/Broke_For_Free/): CC BY 3.0
+  - "Brazilian Street Fight" y "Bhangra Bass", de [Punch Deck](https://soundcloud.com/punch-deck): CC BY 3.0
+  - "Dead Or Alive", "Klendathu Drop", "Dangerous", "Digital Sunset", "Galaxy", "Eternal Night", "Fight Like Hell", "Torn Flesh", "Catacombs", "Sabotage" y "Replicant Hunter": Music by Karl Casey @ White Bat Audio ([licencia](https://whitebataudio.com/pages/license-agreement), [usos permitidos](https://whitebataudio.com/pages/faq))
+  - Se nivelaron, se convirtieron a MP3 y algunas están recortadas
 
 Los frentes y carteles son genéricos: cada rubro está donde figura en el mapa, sin usar nombres comerciales.

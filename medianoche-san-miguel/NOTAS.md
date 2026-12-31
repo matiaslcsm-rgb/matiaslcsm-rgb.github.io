@@ -35,7 +35,7 @@
 
 - Piezas, precios y nivel que piden: `PARTS` en `autos.js`
 - Reputación por nivel: `pide` en `carrera.js`; cuánto da cada carrera: `resultado`
-- Para sumar un tema: el MP3 en `musica/` y una línea en `PISTAS` de `musica.js`
+- Para sumar un tema: el MP3 en `radio/` y una línea en `PISTAS` de `musica.js`
 - Al publicar cambios, subir el número de `?v=` en `index.html` para que nadie mezcle archivos viejos con nuevos
 - El juego se llamó "Medianoche San Miguel" hasta diciembre de 2026. La carpeta, el link y las claves de guardado (`msm2`) quedaron con el nombre viejo a propósito, para no romper enlaces ni perder progreso
 - Carrocerías: `makeCar` y `FORMA` (redondez, curva y panza de cada auto) en `carro.js`; pintura `laca` en `autos.js`. El reflejo en vivo es `reflejar()`: una cara del cubo por cuadro. Mientras se dibuja, ningún material puede usarlo
@@ -178,3 +178,8 @@
 - **Silueta propia por auto** (`LIN` en `modelos.js`): alturas del capó, cintura y cola, dónde nacen y mueren la luneta y el techo, forma de las ventanas, trompa, caída del techo, nervio del costado y guardabarros, en metros, sacadas a ojo de fotos de Wikimedia Commons (sólo como referencia, no hay fotos en el juego). Con eso se arman `S`, `cab`, `wr`, `vw`, `co_` y `dfr`. `MED` sigue dando las medidas generales.
 - `hueco()` hace ventanas de cualquier forma: bordes distintos abajo y arriba (`[abajo, arriba]`) y esquinas a gusto. Las SUV llevan tercera ventana y los de cuatro puertas, parante negro.
 - Ópticas nuevas: `claro` (parábola grande de los noventa largos), `lupa` (fondo oscuro, sin naranja) y `aro` (un faro redondo).
+
+## 2.9 · radio nueva
+- Se sacaron los 26 temas viejos y la carpeta `musica/`. Los 22 nuevos están en `radio/`; emisoras: Electro, Nocturna, Pesada y Calle
+- La radio arranca siempre con un tema fuerte (`h:1` en `PISTAS`)
+- Antes de sumar un tema, mirar la licencia de ESE tema: de Creo, por ejemplo, Dimension y Sphere son CC BY pero Red Haze, Crazy y Aura no. NCS y TheFatRat no sirven (libres para videos, no para juegos)
