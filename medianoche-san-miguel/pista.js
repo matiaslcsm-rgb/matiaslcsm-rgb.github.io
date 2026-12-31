@@ -27,6 +27,7 @@ function recortarVallas(o){const S=new Set([...o.ways,...(o.alt||[])]);o.val.for
 function chocarMuro(o,r,cb){const yo=Math.abs(o.x-pl.x)<2.5&&Math.abs(o.z-pl.z)<2.5;const da=(m,dos)=>{const ex=o.x-m.x,ez=o.z-m.z,u=ex*m.dx+ez*m.dz;if(u<-.15||u>m.l+.15)return;const q=ex*m.nx+ez*m.nz;if(Math.abs(q)>3.2)return;const c=yo?(pl.x-m.x)*m.nx+(pl.z-m.z)*m.nz:q,s=c<(dos?0:-.9)?-1:1;if(q*s<r){const k=r-q*s;o.x+=m.nx*k*s;o.z+=m.nz*k*s;cb&&cb(m.nx*s,m.nz*s)}};
   if(trk&&trk.mur)for(const m of trk.mur)if(Math.abs(m.x-o.x)<6&&Math.abs(m.z-o.z)<6)da(m);
   if(trk&&trk.vmu&&!pl.tun)for(const m of trk.vmu)if(Math.abs(m.x-o.x)<m.l+3&&Math.abs(m.z-o.z)<m.l+3)da(m);
+  if(trk&&trk.oby)for(const m of trk.oby)if(Math.abs(m.x-o.x)<m.l+3&&Math.abs(m.z-o.z)<m.l+3)da(m,1);
   // rampas de salto: los costados y la cara de atrás son macizos
   for(const R of RAMPAS){if(!R.k||Math.abs(o.x-R.x)>14||Math.abs(o.z-R.z)>14)continue;const a=pl.x-R.x,b=pl.z-R.z,t=a*R.dx+b*R.dz,v=-a*R.dz+b*R.dx;if(Math.abs(v)>=R.w)for(const e of[-1,1])da({x:R.x+R.dx*2.2-R.dz*R.w*e,z:R.z+R.dz*2.2+R.dx*R.w*e,dx:R.dx,dz:R.dz,l:R.m-2.2,nx:-R.dz*e,nz:R.dx*e});else if(t>R.m&&pl.y-altura(pl.x,pl.z)<R.h*.6)da({x:R.x+R.dx*R.m+R.dz*R.w,z:R.z+R.dz*R.m-R.dx*R.w,dx:-R.dz,dz:R.dx,l:R.w*2,nx:R.dx,nz:R.dz})}
   // costado de la chata y de la parte alta de las rampas

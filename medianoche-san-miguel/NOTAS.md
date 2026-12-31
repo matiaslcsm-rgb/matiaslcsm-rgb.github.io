@@ -263,3 +263,13 @@
 - **Sonido:** `sonidoDe` arma los datos para `vuelta`. Tres, cinco y ocho cilindros, V6, golpeteo gasolero (`di`), ralentí desparejo por levas (`le`), admisión (`ad`). Se fabrican de a una vuelta por cuadro (`pedirMotor`, `colaMotor`) y se guardan catorce. Todo es sintetizado, no hay grabaciones
 - Medido: la diferencia típica de espectro entre dos autos es de 5,7 dB; los más parecidos, 206 y Yaris, 1 dB
 - **Cuentavueltas:** `caraReloj` dibuja la escala y la zona roja de cada motor
+
+## 4.3 · editor de pistas
+
+- **`editor.js`** (después de `carrera.js`). `mode='edit'` y `ED.on`: `cuadro` llama sólo a `edCuadro`. Las pistas están en `save.pis`; `pisRap` las suma al final de `RAP` como eventos con `mia`
+- **Trazado:** usa `trazar` tal cual, así que valen las mismas reglas que en las pistas del juego. `edRevisa` dice qué falta; con algo grave se guarda como borrador (`bo`) y no se puede correr
+- **Objetos:** `edDibujo` los dibuja igual en el editor y en la carrera. Al preparar la pista, `edEnPista` deja los choques en `trk.oby` (tramos) y `trk.obp` (postes), y en `trk.bon` los huecos por donde doblan los rivales (`edHuecos`, `edEsquiva`) y el tránsito (`edTransito`)
+- **Para agregar un objeto:** sumarlo a `EDK`, `EDH`, `EDAY`, `edDibujo`, `edRad` y, si es macizo, `edSeg`
+- **Récords:** el id lleva `rv`, que sube al cambiar el trazado o los objetos. Con rampas la pista es sólo de ida
+- **Código para compartir:** `SMU1.` y el JSON en base64. Lo que entra pasa siempre por `edSana`
+- Medido: 16 pistas al azar con 14 objetos cada una, todas se terminan; un rival atraviesa algo en 7 de cada 10.000 cuadros
