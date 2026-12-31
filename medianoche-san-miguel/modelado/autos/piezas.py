@@ -35,7 +35,7 @@ yb0,yt0=float(bel(zB)),float(roj(zB)); lB=lambda y:zB-incB*(y-yb0)
 def media(l,lado,y0=-.5,y1=3): # semiplano a un lado de la línea z=l(y)
     return Polygon([(l(y0),y0),(l(y1),y1),(9*lado,y1),(9*lado,y0)])
 vq=A['vq']; zV0=zT+dl+.10+vq[0]; zV1=zT+dt+.10+vq[1]
-if SED: zV0=zC8+vq[0]*.55; zV1=zC11+vq[1]*.5
+if SED: zV0=max(zC8+vq[0]*.55,zr-RA*A.get('vmin',9)); zV1=zC11+vq[1]*.5
 yV0,yV1=float(bel(zV0)),float(roj(zV1)); lV=lambda y:zV0+(zV1-zV0)*(y-yV0)/(yV1-yV0)
 DLO=REG.buffer(-.034)
 VID=DLO.intersection(media(lV,1)); sB=.030
@@ -53,7 +53,7 @@ pta_d=suaviza(ENT.intersection(media(lB,1)),.022)
 pta_t=None
 if p5:
     ar=Point(zr,RR).buffer(RA+.045,quad_segs=40); fin=(lambda y:lV(y)-.045) if not A.get('tercera') else (lambda y:lV(y)+.40-.10*(y-yV0))
-    zq=max(zr+RA*.30,0*fin(yV0)+fin(yV0)); lF=Polygon([(3,0),(3,3),(fin(3),3),(fin(yb0),yb0),(fin(yb0)+.0,yb0-.12),(zr+RA*.62,.70),(zr+RA+.05,.42),(zr+RA+.06,0)])
+    zq=max(zr+RA*.30,0*fin(yV0)+fin(yV0)); lF=Polygon([(6,0),(6,al+.1),(fin(al+.1),al+.1),(fin(yb0),yb0),(fin(yb0)+.0,yb0-.12),(zr+RA*.62,.70),(zr+RA+.05,.42),(zr+RA+.06,0)])
     pta_t=suaviza(ENT.intersection(media(lB,-1)).intersection(lF).difference(ar),.022)
 pts=[('puerta_d',pta_d,vid_d)]+([('puerta_t',pta_t,vid_2)] if p5 else [])
 # ---------- contornos de trompa y cola ----------
@@ -153,7 +153,7 @@ def malla(M0,Q,tipo,prof,n,pieza,off=0.):
     q=correr(cortar(b,f_,cerca=.02,veces=1),-prof+off); n='pintura' if tipo=='dientes' else 'plata' if tipo=='gruesa' else n; pon(n,aliviar(q,400) if LIV else con_pared(q,.010,n=1500),pieza,1)
     pon('oscuro',correr(cortar(M0,dentro(Q.buffer(.004),sh,m=0)),-.05+off),pieza,1)
     k=cortar(cortar(M0,dentro(Q,sh,m=-.001)),afuera(Q.buffer(-.012),sh,m=0)); pon('cromo' if A.get('filete') and pieza=='frente' else 'negro',con_pared(correr(k,.003+off),.02,filtro=nocentro),pieza,1)
-if parr is not None: malla(fren,parr,A['parr'][5],.012,'negro','frente')
+if parr is not None: malla(fren,parr,A.get('parrt') or (A['parr'][5] if A.get('parr') else 'barras'),.012,'negro','frente')
 if toma is not None: malla(fren,toma,A.get('tomat') or ('barras' if A['pbm']=='plastico' else 'panal'),.010,'negro','paragolpe_d',OFF*.8)
 if A.get('barra') and parr is not None:  # travesaño de color que parte la parrilla
     b=parr.buffer(.004).intersection(box(-1,yvF(A['barra'])-.020,9,yvF(A['barra'])+.020)); q=cortar(fren,dentro(b,sh,m=0)); pon('pintura',con_pared(correr(q,.007),.03,filtro=nocentro,n=500),'frente',1)
@@ -201,7 +201,11 @@ if not SED or 1:
     else: pon('pintura',chapa(po,.02),'porton',1)
 cz=cortar(tras,dentro(cola,rg)); pon('vidriofaro',aliviar(cz,300),'faro_t',2); pon('negro',unir([correr(cz,-.028),pared(cz,.03)]),'faro_t',2)
 X0,Y0,X1,Y1=cola.bounds; c_=cola.buffer(-.008); alt=(Y1-Y0)>(X1-X0)*.8; ln=[(0,.62,'rojo'),(.64,.80,'cristal'),(.82,1.,'rojov')] if not alt and A.get('mod') else [(0,.30,'naranja'),(.32,.80,'rojo'),(.82,1.,'cristal')] if not alt else [(0,.24,'rojov'),(.26,.40,'cristal'),(.42,.62,'naranja'),(.64,1,'rojo')]
-if A.get('mod') and A.get('cP'):   # fondo rojo oscuro y la firma de led por el borde
+if A.get('tachos'):   # cuatro luces redondas
+    pon('negro',aliviar(correr(cz,-.004),260),'faro_t',2); ln=[]; H_=Y1-Y0
+    for t,k,mt in((.24,.47,'rojo'),(.74,.40,'rojo')):
+        i=np.argsort((LARGO-COST.a['s']-(X0+(X1-X0)*t))**2+(COST.a['g']-(Y0+Y1)/2)**2)[:4]; c_r=COST.p[i].mean(0); n=COST.n[i].mean(0)*[.35,.2,1]; r_=H_*k; disco(c_r,n,[(r_*1.08,-.01),(r_*1.08,.010),(r_*.98,.013),(r_*.94,-.0)],'plata','faro_t'); disco(c_r,n,[(r_*.95,.001),(r_*.6,.010),(.0001,.014)],'rojov','faro_t'); disco(c_r,n,[(r_*.80,.0085),(r_*.66,.0125),(r_*.52,.0135)],mt,'faro_t')
+elif A.get('mod') and A.get('cP'):   # fondo rojo oscuro y la firma de led por el borde
     pon('rojov',aliviar(correr(cz,-.014),260),'faro_t',2); bo=cola.buffer(-.010).difference(cola.buffer(-.024)); w=refinar(cz,lambda M:dist(bo,*rg(M)),.03,1); pon('rojo',aliviar(correr(cortar(w,dentro(bo,rg,m=0)),-.006),700),'faro_t',2); ln=[]
 for a,b,mt in ln:
     bb=box(X0-1,Y0+(Y1-Y0)*a+.002,9,Y0+(Y1-Y0)*b-.002) if alt else box(X1-(X1-X0)*b+.002,-1,X1-(X1-X0)*a-.002,9)
@@ -267,6 +271,16 @@ if A.get('alet'):   # labio del techo
         x=xa_*t; y=np.interp(x,Lr[o,0],Lr[o,1]); z=np.interp(x,Lr[o,0],Lr[o,2]); w=1-.75*t**7; return [(x,y+.010,z+.07),(x,y+.012,z-.03*w),(x,y+.004,z-.13*w),(x,y-.010,z-.138*w),(x*.985,y-.022,z-.115*w),(x*.97,y-.045,z-.02)][k]
     pon('pintura',orientar(grilla(np.array([[sp(t,k) for k in range(6)] for t in np.linspace(0,1,24)])),(0,yT-.02,zT+dt)),'aleron',1)
     a_=np.array([sp(1,k) for k in range(6)]); pon('pintura',orientar(grilla(np.array([a_+[.002,0,0],np.repeat(a_.mean(0)[None],6,0)])),(xa_-.2,yT,zT+dt)),'aleron',2)
+if A.get('baul') and SED:   # alerón de baúl: labio pegado, o ala con dos patas
+    zb=zT+(.10 if not A.get('ala') else .16); xw=W*.80; hb_=A['baul']
+    def su(x,z): i=np.argsort((BAUL.p[:,0]-abs(x))**2+(BAUL.p[:,2]-z)**2)[:4]; return BAUL.p[i,1].mean()
+    def sp2(t,k):
+        x=xw*t; y=su(x*.96,zb+.02)+(hb_ if A.get('ala') else hb_*(1-t**4*.75)); d=.018 if A.get('ala') else 0
+        if A.get('ala'): return [(x,y,zb+.10),(x,y+.016,zb+.05),(x,y+.020,zb-.05),(x,y+.012,zb-.13),(x,y-.004,zb-.12),(x,y-.010,zb+.0)][k]
+        y0b=su(x*.96,zb+.02); return [(x,y0b-.004,zb+.10),(x,y0b+(y-y0b)*.5,zb+.05),(x,y-.004,zb-.02),(x,y,zb-.09),(x,y-.016,zb-.095),(x,y0b-.012,zb-.045)][k]
+    G_=np.array([[sp2(t,k) for k in range(6)]+[sp2(t,0)] for t in np.linspace(0,1,24)]); y_=G_[...,1].mean(); pon('pintura',orientar(grilla(G_),(0,y_-(0 if A.get('ala') else .05),zb)),'aleron',1)
+    a_=np.array([sp2(1,k) for k in range(6)]+[sp2(1,0)]); pon('pintura',orientar(grilla(np.array([a_,np.repeat(a_.mean(0)[None],7,0)])),(xw-.2,y_,zb)),'aleron',2)
+    if A.get('ala'): ys=su(xw*.72,zb); pon('pintura',orientar(caja((xw*.72,ys+hb_/2,zb-.01),(.014,hb_/2+.012,.06),.1),(xw*.72,ys+hb_/2,zb)),'aleron',2)
 # ---------- techo: antena, barras, rueda de auxilio ----------
 if not A.get('aux'): pon('oscuro',orientar(barra(np.array([(0,yTc+.008,zTc-.05),(0,yTc+.03,zTc-.09),(0,yTc+.20,zTc-.30)]),oval(.004,.004,8)),(0,yTc,zTc)),'techo',0)
 if A.get('barras'):
