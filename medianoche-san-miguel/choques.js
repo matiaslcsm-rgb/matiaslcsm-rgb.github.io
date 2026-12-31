@@ -16,7 +16,7 @@ function contraPared(c,nx,nz,e,ox,oz){const fx=Math.sin(c.h),fz=Math.cos(c.h),rx
  if(c!==pl)return;
  if(va>5&&ro>.3){c.roT=.09;if(Math.random()<.55)chispas(ox-nx*.85,oz-nz*.85,2+va*.06)}
  if(h>3){const t=CH.tipo;golpe(h,t,pan);empellon(nx,nz,h);chispas(ox-nx*.8,oz-nz*.8,h);trozos(ox-nx*.7,c.y+.55,oz-nz*.7,nx,nz,h,c,t);abollar(c,nx,nz,h,e/1.25);c.vcab+=e>0?Math.min(1.3,h*.055)*(1-ro):-Math.min(.8,h*.035)*(1-ro);c.vrol+=clamp(nx*fz-nz*fx,-1,1)*Math.min(1.6,h*.06);c.hun=(c.hun||0)+Math.min(.5,h*.02)*(1-ro);faroRoto(c,h,e);if(h>10&&c.pts){c.pts=c.cad=0;avisar('Perdiste el derrape',1)}}}
-function faroRoto(c,h,e){if(h<13||e<0)return;const l=c.car.hal[Math.random()*2|0];if(l&&l.visible){l.visible=false;if(c.car.hal.every(x=>!x.visible))c.car.bm.material.opacity*=.35;suena('vid',.22,.9)}}
+function faroRoto(c,h,e){if(h<13||e<0||c.car.md)return;const l=c.car.hal[Math.random()*2|0];if(l&&l.visible){l.visible=false;if(c.car.hal.every(x=>!x.visible))c.car.bm.material.opacity*=.35;suena('vid',.22,.9)}}
 
 /* ---------- CONTRA OTRO VEHÍCULO ----------
    L y A ya traen sumado el tamaño del jugador. m=1: rival. m=0: tránsito o estacionado. */

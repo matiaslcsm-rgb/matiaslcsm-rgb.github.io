@@ -189,3 +189,12 @@
 - Necesita `pip install bpy scipy shapely`. `DET=4` deja la chapa más densa, para deformarla
 - Vista previa en el taller del juego: `ch.py` (`ROTO=1` choca el auto, `CAPO=1` abre el capó)
 - Los cortes se hacen por distancia a un contorno: para cambiar una puerta o un faro se tocan los puntos de `pta_d`, `faro`, etc.
+
+## 3.0 · carrocerías por piezas y daño
+- `autos/208.js` (lo genera `modelado/autos/armar.py`): piezas en dos versiones, completa para el jugador y liviana para rivales, más las guías de la superficie. Para sumar un auto: su archivo ahí y su nombre en la lista de `index.html`
+- `chapa.js`: si el auto tiene archivo, `makeCar` saltea la carrocería de fórmulas (`BAS`) y apoya el tuning en la chapa nueva (`DES` dice en qué pieza va cada agregado)
+- Daño: `save.dan[auto] = {z:[frente,izq,der,atrás], g:[golpes]}`. Se guardan los golpes, no la malla: al armar el auto se vuelven a aplicar iguales. Máximo 26 por auto
+- `PZD`: cuánto aguanta cada pieza antes de aflojarse (`af`) y caerse (`ca`), y por dónde cuelga (`g`)
+- El daño es sólo a la vista: no toca velocidad, dirección ni frenos. No agregar efectos en el manejo
+- Los autos viejos también se abollan y guardan el daño, pero no pierden piezas
+

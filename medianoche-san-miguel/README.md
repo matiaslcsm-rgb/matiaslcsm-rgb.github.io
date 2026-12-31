@@ -75,6 +75,7 @@ El progreso se guarda en el navegador (`localStorage`).
 | `modelos.js` | Los 30 autos del barrio, con su receta de tuneo |
 | `carro.js` | Carrocería, ruedas, interior y reflejo en vivo de los autos |
 | `taller.js` | El taller y su cámara |
+| `chapa.js`, `autos/` | Carrocerías por piezas y daño |
 | `musica.js`, `radio/` | La radio y sus pistas |
 | `pista.js` | Guías de las curvas, objetos sueltos, agarre del piso y abolladuras |
 | `sonido.js` | Motores calculados explosión por explosión, gomas, golpes, eco de la calle y rivales que suenan |
