@@ -57,9 +57,11 @@ if p5:
     pta_t=suaviza(ENT.intersection(media(lB,-1)).intersection(lF).difference(ar),.022)
 pts=[('puerta_d',pta_d,vid_d)]+([('puerta_t',pta_t,vid_2)] if p5 else [])
 # ---------- contornos de trompa y cola ----------
-faro=quad(A['faro'][:8],A['faro'][8],SM,yvF); parr=simq(A['parr']) if A.get('parr') else None; toma=simq(A['toma']) if A.get('toma') else None
+polF=lambda L,S,yv,r=.012:red([(x*S,float(yv(y))) for x,y in L],r)
+simP=lambda L:red([(x*SM,float(yvF(y))) for x,y in L]+[(-x*SM,float(yvF(y))) for x,y in L[::-1] if x>0],.014)
+faro=polF(A['fP'],SM,yvF) if A.get('fP') else quad(A['faro'][:8],A['faro'][8],SM,yvF); parr=simP(A['pP']) if A.get('pP') else simq(A['parr']) if A.get('parr') else None; toma=simP(A['tP']) if A.get('tP') else simq(A['toma']) if A.get('toma') else None
 vb=A['top']; Yb=yvF(vb); par_d=box(-1,-1,9,Yb); Yt=yvT(.56 if A['top']>.52 else .50); par_t=box(-1,-1,9,Yt)
-q=A['cola']; cola=quad([q[0],q[2],q[0],q[3],q[1],q[3],q[1],q[2]],A['cn'],SR,yvT)
+q=A['cola']; cola=polF(A['cP'],SR,yvT,.016) if A.get('cP') else quad([q[0],q[2],q[0],q[3],q[1],q[3],q[1],q[2]],A['cn'],SR,yvT)
 wg=A['gate']; lu=A['lun']; yh=float(bel(zT))
 if SED: gate=Polygon([(-1,Yt+.0),(wg,Yt),(wg+.03,yh+.2),(-1,yh+.2)]).buffer(-.02).buffer(.02); vent=None
 else:
@@ -87,6 +89,9 @@ for n,p,v in pts:
         q=cortar(q,afuera(v,zy,m=0)); g=cortar(C1,dentro(v,zy,m=-.004)); pon('vidrio',correr(g,-.009),'vidrio_'+n,2)
         b=cortar(cortar(C1,dentro(v,zy,m=-.014)),afuera(v,zy,m=-.003)); pon('negro',con_pared(correr(b,.0022),.012),n,2)
     pon('pintura',chapa(q,.02),n,2); moldura(p,n)
+if A.get('nb') and p5:
+    pil=VID.buffer(.012).intersection(REG.buffer(-.016)).intersection(media(lambda y:lB(y)+SB+.014,-1)).intersection(media(lambda y:lB(y)-SB-.014,1)); pm=cortar(cortar(C1,dentro(pil,zy,m=0)),lambda M:-np.minimum(dist(vid_d,*zy(M)),dist(vid_2,*zy(M)))+.001)
+    for n,l in(('puerta_d',1),('puerta_t',-1)): q=cortar(pm,lambda M:l*(lB(M.p[:,1])-M.p[:,2])+LUZ); pon('negro',con_pared(correr(q,.0016),.01),n,2)
 CU=[]
 if not p5 and vid_2 is not None: CU.append(vid_2)
 if vid_3 is not None: CU.append(vid_3)
@@ -123,26 +128,38 @@ else:
     env=lambda co,Y,o:(lambda M:o*ss(Y+.001,Y-.05,co(M)[1])+.006)
     pd=cortar(fren,dentro(par_d,sh)); 
     if toma is not None: pd=cortar(pd,afuera(toma,sh,m=0))
-    pd=refinar(pd,lambda M:M.a['h']-Yb+.02,.03,1); pd=correr(pd,env(sh,Yb,vo)); pon(PBM,con_pared(pd,.035,filtro=nocentro),'paragolpe_d',1)
-    pt=cortar(tras,dentro(par_t,rg)); pt=refinar(pt,lambda M:M.a['g']-Yt+.02,.03,1); pt=correr(pt,env(rg,Yt,vo)); pon(PBM,con_pared(pt,.03,filtro=nocentro),'paragolpe_t',1)
+    pd=refinar(pd,lambda M:M.a['h']-Yb+.02,.03,1); pd=correr(pd,env(sh,Yb,vo)); 
+    AN=A.get('anti'); an_s=Point(AN[0]*SM,yvF(AN[1])).buffer(AN[2]*1.5) if AN else None
+    if AN: pd=cortar(pd,afuera(an_s,sh,m=0))
+    FA=A.get('falda')
+    if FA: pon('plastico',con_pared(cortar(pd,lambda M:M.a['h']-yvF(FA[0])),.03,filtro=nocentro),'paragolpe_d',1); pd=cortar(pd,lambda M:yvF(FA[0])-M.a['h'])
+    pon(PBM,con_pared(pd,.035,filtro=nocentro),'paragolpe_d',1)
+    pt=cortar(tras,dentro(par_t,rg)); pt=refinar(pt,lambda M:M.a['g']-Yt+.02,.03,1); pt=correr(pt,env(rg,Yt,vo)); 
+    if FA: pon('plastico',con_pared(cortar(pt,lambda M:M.a['g']-yvT(FA[1])),.03,filtro=nocentro),'paragolpe_t',1); pt=cortar(pt,lambda M:yvT(FA[1])-M.a['g'])
+    pon(PBM,con_pared(pt,.03,filtro=nocentro),'paragolpe_t',1)
     if PBM=='pintura' and not A.get('pbs'): # goma a lo largo
         for M,co,yv,S,n in((pd,sh,yvF,SM,'paragolpe_d'),(pt,rg,yvT,SR,'paragolpe_t')):
             v=.40; b=box(-1,yv(v-.045),S*.97,yv(v+.045)).buffer(-.008).buffer(.008); q=cortar(M,dentro(b,co,m=0)); pon('plastico',con_pared(correr(q,.010),.012,filtro=nocentro,n=420),n,1)
 OFF=vo+.006 if PBM!='cromo' else 0
 def malla(M0,Q,tipo,prof,n,pieza,off=0.):
     """rejilla: barras acostadas o panal"""
-    sep,g,cor={'barras':(.030,.010,0),'panal':(.030,.0075,.045)}[tipo]
+    sep,g,cor={'barras':(.030,.010,0),'panal':(.030,.0075,.045),'gruesa':(.056,.026,0),'dientes':(.085,.030,0)}[tipo]
     if LIV: sep,g,cor=sep*1.8,g*1.8,0
     b=cortar(M0,dentro(Q,sh,m=0)); y0_=Q.bounds[1]
     def f_(M):
-        s,y=M.a['s'],M.a['h']; yy=(y-y0_)/sep; fi=np.floor(yy); h=np.abs(yy-fi-.5)*sep; a=(.5*sep-h)-g/2
+        s,y=M.a['s'],M.a['h']; yy=((s+sep/2) if tipo=='dientes' else (y-y0_))/sep; fi=np.floor(yy); h=np.abs(yy-fi-.5)*sep; a=(.5*sep-h)-g/2
         if cor: c=np.abs(((s/cor+.5*(fi%2))%1)-.5)*cor; a=np.minimum(a,.5*cor-c-g/2)
         return a
-    q=correr(cortar(b,f_,cerca=.02,veces=1),-prof+off); pon(n,aliviar(q,400) if LIV else con_pared(q,.010,n=1500),pieza,1)
+    q=correr(cortar(b,f_,cerca=.02,veces=1),-prof+off); n='pintura' if tipo=='dientes' else 'plata' if tipo=='gruesa' else n; pon(n,aliviar(q,400) if LIV else con_pared(q,.010,n=1500),pieza,1)
     pon('oscuro',correr(cortar(M0,dentro(Q.buffer(.004),sh,m=0)),-.05+off),pieza,1)
     k=cortar(cortar(M0,dentro(Q,sh,m=-.001)),afuera(Q.buffer(-.012),sh,m=0)); pon('cromo' if A.get('filete') and pieza=='frente' else 'negro',con_pared(correr(k,.003+off),.02,filtro=nocentro),pieza,1)
 if parr is not None: malla(fren,parr,A['parr'][5],.012,'negro','frente')
-if toma is not None: malla(fren,toma,'barras' if A['pbm']=='plastico' else 'panal',.010,'negro','paragolpe_d',OFF*.8)
+if toma is not None: malla(fren,toma,A.get('tomat') or ('barras' if A['pbm']=='plastico' else 'panal'),.010,'negro','paragolpe_d',OFF*.8)
+if A.get('barra') and parr is not None:  # travesaño de color que parte la parrilla
+    b=parr.buffer(.004).intersection(box(-1,yvF(A['barra'])-.020,9,yvF(A['barra'])+.020)); q=cortar(fren,dentro(b,sh,m=0)); pon('pintura',con_pared(correr(q,.007),.03,filtro=nocentro,n=500),'frente',1)
+if A.get('parte') and parr is not None: b=parr.buffer(.004).intersection(box(-1,-1,A['parte'],9)); q=cortar(fren,dentro(b,sh,m=0)); pon('pintura',con_pared(correr(q,.004),.03,filtro=nocentro,n=260),'frente',1)
+if PBM!='cromo' and A.get('anti'):
+    b_=correr(cortar(fren,dentro(an_s,sh,m=-.001)),-.016+OFF); pon('negro',unir([b_,pared(b_,-.018)]),'paragolpe_d',2)
 # ---------- ópticas ----------
 fz=cortar(fren,dentro(faro,sh)); pon('vidriofaro',aliviar(fz,320),'optica',2); pon('negro',pared(fz,.05),'optica',2); pon('negro',correr(cortar(fren,dentro(faro,sh,m=-.002)),-.055),'optica',2)
 def disco(c,n,P,mat,pieza):
@@ -152,18 +169,28 @@ def pto(s0,h0,k='h',co=None):
 x0,y0_,x1,y1_=faro.bounds
 if A.get('redondo'):
     fa_=cortar(fren,dentro(faro,sh,m=0)); pon('oscuro',correr(fa_,-.012),'optica',2)
-    for t in(.27,.73):
-        c,n=pto(x0+(x1-x0)*t,(y0_+y1_)/2); n=n*[.35,.2,1]; r=min((y1_-y0_)*.44,(x1-x0)*.24)
+    for t in((.27,.73) if A['redondo']==1 else (.5,)):
+        c,n=pto(x0+(x1-x0)*t,(y0_+y1_)/2); n=n*[.35,.2,1]; r=min((y1_-y0_)*.44,(x1-x0)*(.24 if A['redondo']==1 else .46))
         disco(c,n,[(r*1.10,-.012),(r*1.10,.010),(r*.96,.012),(r*.92,-.004),(r*.85,-.02)],'cromo','optica'); disco(c,n,[(r*.93,-.002),(r*.7,.010),(r*.4,.016),(.0001,.018)],'cristal','optica'); disco(c,n,[(r*.42,-.004),(.0001,.0)],'luz','optica')
 else:
     gi=A.get('giro'); xi=x0+(x1-x0)*(gi[0] if gi else 1.2); rf=faro.buffer(-.007)
     a_=rf.intersection(box(-1,-1,xi-.004,9)); b_=rf.intersection(box(xi+.004,-1,9,9))
     q=cortar(fren,dentro(a_,sh,m=0)); cx,cy=a_.centroid.x,a_.centroid.y; ex,ey=(a_.bounds[2]-a_.bounds[0])/2,(a_.bounds[3]-a_.bounds[1])/2
     # reflector: cuenco cromado con estrías y la lámpara en el medio
-    f_=lambda M:-.016-.030*np.clip(1-((M.a['s']-cx)/ex)**2*.9-((M.a['h']-cy)/ey)**2*.9,0,1)+.0022*np.sin(M.a['s']*190)
+    LU=A.get('luz'); f_=lambda M:-.016-.030*np.clip(1-((M.a['s']-cx)/ex)**2*.9-((M.a['h']-cy)/ey)**2*.9,0,1)+.0022*np.sin(M.a['s']*190)
     q=refinar(q,lambda M:M.p[:,0]*0,.1,1); q=correr(q,f_); 
-    pon('cromo',aliviar(q,900),'optica',2)
-    c,n=pto(cx,cy); disco(c-n*.030,n*[.5,.2,1],[(.024*ey/.05,-.004),(.018*ey/.05,.008),(.0001,.013)],'luz','optica')
+    if LU=='led':   # caja oscura, dos lupas y la tira de led por abajo
+        pon('negro',aliviar(correr(cortar(fren,dentro(a_,sh,m=0)),-.034),500),'optica',2); hh_=y1_-y0_
+        for t,k in((.36,1.),(.62,.86)):
+            sx=x0+(x1-x0)*t; col=a_.intersection(box(sx-.002,-1,sx+.002,9)); yc_=(col.bounds[1]+col.bounds[3])/2; r_=min(.036,(col.bounds[3]-col.bounds[1])*.36)*k; c,n=pto(sx,yc_); n=n*[.6,.2,1]; c=c-n/np.linalg.norm(n)*.030
+            disco(c,n,[(r_*1.22,-.004),(r_*1.22,.010),(r_*1.03,.012),(r_*.98,-.004)],'cromo','optica'); disco(c,n,[(r_*1.0,-.002),(r_*.7,.010),(r_*.4,.015),(.0001,.017)],'cristal','optica')
+        bo=a_.buffer(-.006).difference(a_.buffer(-.015)); bo=bo.intersection(Polygon([(x0-1,y0_-1),(9,y0_-1),(9,y1_),(x1-(x1-x0)*.14,y1_-hh_*.05),(x1-(x1-x0)*.2,y0_+hh_*.62),(x0+(x1-x0)*.10,y0_+hh_*.40),(x0-1,y0_+hh_*.40)])); bo=max(bo.geoms,key=lambda g:g.area) if isinstance(bo,MultiPolygon) else bo
+        w=refinar(cortar(fren,dentro(a_,sh,m=0)),lambda M:dist(bo,*sh(M)),.03,1); w=cortar(w,dentro(bo,sh,m=0)); pon('luz',aliviar(correr(w,-.012),500),'optica',2)
+    else: pon('cromo',aliviar(q,900),'optica',2)
+    c,n=pto(cx,cy)
+    if LU=='doble':
+        for t in(.30,.66): c,n=pto(x0+(x1-x0)*t,cy); disco(c-n*.030,n*[.5,.2,1],[(.044*ey/.05,-.004),(.040*ey/.05,.012),(.030*ey/.05,.0),(.0001,-.004)],'plata','optica'); disco(c-n*.026,n*[.5,.2,1],[(.018*ey/.05,-.0),(.0001,.010)],'luz','optica')
+    elif LU!='led': disco(c-n*.030,n*[.5,.2,1],[(.024*ey/.05,-.004),(.018*ey/.05,.008),(.0001,.013)],'luz','optica')
     if not b_.is_empty: q=cortar(fren,dentro(b_,sh,m=0)); pon('naranja',aliviar(correr(q,-.008),220),'optica',2)
 # ---------- cola ----------
 if not SED or 1:
@@ -173,7 +200,9 @@ if not SED or 1:
         g=cortar(tras,lambda M:np.maximum(vx(M)-.004,LARGO-M.a['s']-SR-.35)); pon('vidrio',correr(g,-.006),'vidrio_porton',1); b=cortar(cortar(po,lambda M:vx(M)-.012),lambda M:-vx(M)-.010); pon('negro',con_pared(correr(b,.0014),.01,filtro=nocentro),'porton',1)
     else: pon('pintura',chapa(po,.02),'porton',1)
 cz=cortar(tras,dentro(cola,rg)); pon('vidriofaro',aliviar(cz,300),'faro_t',2); pon('negro',unir([correr(cz,-.028),pared(cz,.03)]),'faro_t',2)
-X0,Y0,X1,Y1=cola.bounds; c_=cola.buffer(-.008); alt=(Y1-Y0)>(X1-X0)*.8; ln=[(0,.30,'naranja'),(.32,.80,'rojo'),(.82,1.,'cristal')] if not alt else [(0,.24,'rojov'),(.26,.40,'cristal'),(.42,.62,'naranja'),(.64,1,'rojo')]
+X0,Y0,X1,Y1=cola.bounds; c_=cola.buffer(-.008); alt=(Y1-Y0)>(X1-X0)*.8; ln=[(0,.62,'rojo'),(.64,.80,'cristal'),(.82,1.,'rojov')] if not alt and A.get('mod') else [(0,.30,'naranja'),(.32,.80,'rojo'),(.82,1.,'cristal')] if not alt else [(0,.24,'rojov'),(.26,.40,'cristal'),(.42,.62,'naranja'),(.64,1,'rojo')]
+if A.get('mod') and A.get('cP'):   # fondo rojo oscuro y la firma de led por el borde
+    pon('rojov',aliviar(correr(cz,-.014),260),'faro_t',2); bo=cola.buffer(-.010).difference(cola.buffer(-.024)); w=refinar(cz,lambda M:dist(bo,*rg(M)),.03,1); pon('rojo',aliviar(correr(cortar(w,dentro(bo,rg,m=0)),-.006),700),'faro_t',2); ln=[]
 for a,b,mt in ln:
     bb=box(X0-1,Y0+(Y1-Y0)*a+.002,9,Y0+(Y1-Y0)*b-.002) if alt else box(X1-(X1-X0)*b+.002,-1,X1-(X1-X0)*a-.002,9)
     if alt and a==0: bb=box(X0-1,Y0-1,9,Y0+(Y1-Y0)*b-.002)
@@ -217,7 +246,7 @@ if SED: pon('oscuro',correr(BAUL.copia(),-.022),'porton',1)
 an2=lambda z:max(.02,np.max(COST.p[(np.abs(COST.p[:,2]-z)<.03)&(COST.p[:,1]<.36),0],initial=.02)-.035); fy=lambda z:piM+.02+(piT-piM)*ss(zr-.15,zr-.45,z); xi_=W-.37
 pi_=grilla(np.array([[(0,fy(z),z),(min(xi_,an2(z)),fy(z),z),(an2(z) if min(abs(z-zf),abs(z-zr))>RA+.02 else min(xi_,an2(z)),fy(z)+.005,z)] for z in np.linspace(zT+.10,zN-.10,80)])); pon('oscuro',orientar(pi_,(0,.6,0)),'piso',1)
 # ---------- espejos y manijas ----------
-eb=be_[0]; D_=np.array([eb[0]-.778,eb[1]-.945,zA8-.62-.03]); c=np.array([.945,1.005,.50]); MES='plastico' if PBM!='pintura' or 1 else 'pintura'
+eb=be_[0]; D_=np.array([eb[0]-.778,eb[1]-.945,zA8-.62-.03]); c=np.array([.945,1.005,.50]); MES='pintura' if A.get('mod') else 'plastico'
 cu=3.0 if hom>.5 else 7.; L=[]
 for dz,kx_,ky in((-.045,.86,.86),(-.048,1.,1.),(-.02,1.03,1.03),(.03,.98,.96),(.06,.82,.80),(.082,.52,.50),(.09,.02,.02)):
     o=oval(.100*kx_,.060*ky,28,cu); L.append([(c[0]+p[0],c[1]+p[1]*(1+.12*p[0]/.108),c[2]+dz-.05*(p[0]/.108)) for p in o])
@@ -229,9 +258,15 @@ if not A.get('filete'):
 pie=barra(bs(np.array([(.765,.950,.47),(.80,.955,.475),(.84,.958,.48),(.88,.965,.485)])+D_,3)[0](np.linspace(0,1,8)),oval(.032,.014,12,3)); pon(MES,orientar(pie,c+D_-[.1,.04,0]),'espejo',2)
 def manija(z,y):
     i=np.argmin((C1.p[:,2]-z)**2+(C1.p[:,1]-y)**2+(C1.p[:,0]<.7)); x=C1.p[i,0]; m=caja((x+.006,y,z),(.012,.017,.078),.1); return orientar(m,(x,y,z))
-yM=float(bel(zB))-.115; HM='cromo' if A.get('filete') else 'plastico'
+yM=float(bel(zB))-.115; HM='cromo' if A.get('filete') else 'pintura' if A.get('mod') else 'plastico'
 pon(HM,manija(zB+.14,yM),'puerta_d',2)
 if p5: pon(HM,manija(max(zV0+.12,zr+RA*.35),yM),'puerta_t',2)
+if A.get('alet'):   # labio del techo
+    Lr=tensor(P0,np.linspace(gu[-NC],umax,200),[vmax])[:,0]; o=np.argsort(Lr[:,0]); xa_=Lr[:,0].max()*.96
+    def sp(t,k):
+        x=xa_*t; y=np.interp(x,Lr[o,0],Lr[o,1]); z=np.interp(x,Lr[o,0],Lr[o,2]); w=1-.75*t**7; return [(x,y+.010,z+.07),(x,y+.012,z-.03*w),(x,y+.004,z-.13*w),(x,y-.010,z-.138*w),(x*.985,y-.022,z-.115*w),(x*.97,y-.045,z-.02)][k]
+    pon('pintura',orientar(grilla(np.array([[sp(t,k) for k in range(6)] for t in np.linspace(0,1,24)])),(0,yT-.02,zT+dt)),'aleron',1)
+    a_=np.array([sp(1,k) for k in range(6)]); pon('pintura',orientar(grilla(np.array([a_+[.002,0,0],np.repeat(a_.mean(0)[None],6,0)])),(xa_-.2,yT,zT+dt)),'aleron',2)
 # ---------- techo: antena, barras, rueda de auxilio ----------
 if not A.get('aux'): pon('oscuro',orientar(barra(np.array([(0,yTc+.008,zTc-.05),(0,yTc+.03,zTc-.09),(0,yTc+.20,zTc-.30)]),oval(.004,.004,8)),(0,yTc,zTc)),'techo',0)
 if A.get('barras'):

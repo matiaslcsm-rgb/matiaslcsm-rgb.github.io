@@ -39,13 +39,19 @@ if len(sys.argv)>1 and sys.argv[1].endswith('.pkl'):
     META=None
     if AUTO:
         r_=lambda L:[round(float(x),4) for x in L]
+        def Q4(P,q,g):
+            if P:
+                x=[p[0] for p in P]; a,b=min(x),max(x); pl=Polygon(P); R=[]
+                for t in(.08,.88): l=pl.intersection(LineString([(a+(b-a)*t,-1),(a+(b-a)*t,2)])).bounds; R.append((a+(b-a)*t,l[1],l[3]))
+                q=[R[0][0],R[0][1],R[0][0],R[0][2],min(.99,R[1][0]),R[1][2],min(.99,R[1][0]),R[1][1]]
+            return [v if i%2==0 else g(v) for i,v in enumerate(q)]
         gv_=lambda f_:min(.985,f_/.45*.5 if f_<.45 else .5+(f_-.45)/.55*.5)
         META=dict(q=round(.33/RR,5),dz=round(la/2-vd-ba/2,4),r=r_([z0_,z1_,yA,yB,xh1,zh0,zh1]),zt=round(float(zT),4),pv=[.40 if A['pbm']=='cromo' else .5 if A.get('toma') is None or A['toma'][3]<.2 else .42,A['patt']],
-          pi={'capo':r_([0,hc,zC-.10]),'paragolpe_d':r_([-W*.9,.5,zf+.25]),'paragolpe_t':r_([W*.88,.5,zr-.35]),'puerta_d':r_([W,.6,zD-.01]),'puerta_t':r_([W,.6,zB]),'porton':r_([0,al-.05,zT+dt+.05] if not SED else [0,hg+.01,zT+dl-.03]),'espejo':r_([eb[0]+.02,eb[1]+.02,zA8-.12])},fq=A['faro'][:8],cq=r_([A['cola'][0],gv_(A['cola'][2]),A['cola'][0],gv_(A['cola'][3]),A['cola'][1],gv_(A['cola'][3]),A['cola'][1],gv_(A['cola'][2])]),cb=int(A['pbm']=='cromo'),se=int(SED),po=.016 if A['pbm']=='pintura' and not A.get('pbs') else .088 if A['pbm']=='cromo' else .005)
+          pi={'capo':r_([0,hc,zC-.10]),'paragolpe_d':r_([-W*.9,.5,zf+.25]),'paragolpe_t':r_([W*.88,.5,zr-.35]),'puerta_d':r_([W,.6,zD-.01]),'puerta_t':r_([W,.6,zB]),'porton':r_([0,al-.05,zT+dt+.05] if not SED else [0,hg+.01,zT+dl-.03]),'espejo':r_([eb[0]+.02,eb[1]+.02,zA8-.12])},fq=r_(Q4(A.get('fP'),A['faro'][:8],lambda v:v)),cq=r_(Q4(A.get('cP'),[A['cola'][0],A['cola'][2],A['cola'][0],A['cola'][3],A['cola'][1],A['cola'][3],A['cola'][1],A['cola'][2]],gv_)),cb=int(A['pbm']=='cromo'),se=int(SED),po=.016 if A['pbm']=='pintura' and not A.get('pbs') else .088 if A['pbm']=='cromo' else .005)
     pickle.dump(dict(P=P,FR=FR,TR=TR,LA=LA,CP=CP,F=F,META=META),open(sys.argv[1],'wb')); sys.exit()
 def corre(sal,**e): subprocess.run([sys.executable,'armar.py',sal],env={**os.environ,**e},check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); return pickle.load(open(sal,'rb'))
 A=corre('/tmp/a_%s.pkl'%ARCH,DET='.55' if AUTO else '.8'); B=corre('/tmp/b_%s.pkl'%ARCH,DET='.35',LIV='1')
-b=lambda a,t:base64.b64encode(np.asarray(a).astype(t).tobytes()).decode(); ESC=2.3/32767
+b=lambda a,t:base64.b64encode(np.asarray(a).astype(t).tobytes()).decode(); EX_=round(max([2.3]+[float(np.abs(m.p).max())+.01 for X in(A,B) for _,_,m in X['P']]),6); ESC=EX_/32767
 def lista(X):
     R=[];n=0
     for p,mat,m in X['P']:
@@ -55,7 +61,7 @@ def lista(X):
     return R,n
 LA_,na=lista(A); LB_,nb=lista(B); r=lambda x:np.round(np.asarray(x),4).tolist()
 o=dict(FR=r(A['FR']),TR=r(A['TR']),LA=r(A['LA']),CP=r(A['CP']),F=r(A['F']),l=LB_)
-if A['META']: o['m']=A['META']
+if A['META']: o['m']=dict(A['META'],e=round(EX_,6))
 os.makedirs('../autos',exist_ok=True); J_=lambda x:json.dumps(x,separators=(',',':'))
 # dos archivos: la liviana con las guías carga siempre; la completa, sólo cuando hace falta
 open('../autos/%s.js'%ARCH,'w').write('/* SMU · carrocería por piezas (modelado/autos) */(window.CHAPAS=window.CHAPAS||{})[%s]='%json.dumps(NOM,ensure_ascii=False)+J_(o)+';\n')
