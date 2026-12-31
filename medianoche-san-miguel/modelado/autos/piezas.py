@@ -30,7 +30,9 @@ simq=lambda r:quad([-r[0],r[2],-r[1],r[3],r[1],r[3],r[0],r[2]],r[4],SM,yvF)
 kA=tensor(P0,[gu[iA]],np.linspace(gv[8],vmax,60))[0]; te_=tensor(P0,np.linspace(gu[iA],gu[iC] if SED else gu[-NC],160),[vmax])[:,0]; be_=tensor(P0,np.linspace(gu[iA],gu[iC] if SED else gu[-NC],160),[gv[8]])[:,0]; kC=tensor(P0,[gu[iC] if SED else gu[-NC]],np.linspace(gv[8],vmax,60))[0]
 REG=Polygon([(p[2],p[1]) for p in np.r_[kA,te_,kC[::-1],be_[::-1]]]).buffer(0)
 tz=lambda y,a,b:None
-zB=A['pB']; incB=.055  # el parante del medio se inclina apenas hacia atrás
+CAJA=A.get('caja'); zB=A['pB'] if 'pB' in A else 0.
+if A.get('simple'): zB=zC8+.13
+incB=.055  # el parante del medio se inclina apenas hacia atrás
 yb0,yt0=float(bel(zB)),float(roj(zB)); lB=lambda y:zB-incB*(y-yb0)
 def media(l,lado,y0=-.5,y1=3): # semiplano a un lado de la línea z=l(y)
     return Polygon([(l(y0),y0),(l(y1),y1),(9*lado,y1),(9*lado,y0)])
@@ -44,7 +46,7 @@ vid_d=suaviza(VID.intersection(media(lambda y:lB(y)+SB,1)),.018); vid_2=suaviza(
 vid_3=None
 if A.get('tercera'):
     z3=lV; vid_2=suaviza(VID.intersection(media(lambda y:lB(y)-SB,-1)).intersection(media(lambda y:lV(y)+.44-.10*(y-yV0),1)),.02); vid_3=suaviza(VID.intersection(media(lambda y:lV(y)+.365-.10*(y-yV0),-1)),.02)
-if A.get('furgon'): vid_2=None
+if A.get('furgon') or A.get('simple'): vid_2=None
 zD=zf-RA-.085; y0=.265 if piM<.25 else piM+.06
 bajoD=Polygon([(zD-.015,y0),(zD+.01,.50),(zD-.005,.72),(min(zD-.02,zA8+.06),yb0+.0),(zA8-.03,yb0+.05),(-3,yb0+.05),(-3,y0)])
 sup_=REG.buffer(-.014)
@@ -53,7 +55,7 @@ pta_d=suaviza(ENT.intersection(media(lB,1)),.022)
 pta_t=None
 if p5:
     ar=Point(zr,RR).buffer(RA+.045,quad_segs=40); fin=(lambda y:lV(y)-.045) if not A.get('tercera') else (lambda y:lV(y)+.40-.10*(y-yV0))
-    zq=max(zr+RA*.30,0*fin(yV0)+fin(yV0)); lF=Polygon([(6,0),(6,al+.1),(fin(al+.1),al+.1),(fin(yb0),yb0),(fin(yb0)+.0,yb0-.12),(zr+RA*.62,.70),(zr+RA+.05,.42),(zr+RA+.06,0)])
+    zq=max(zr+RA*.30,0*fin(yV0)+fin(yV0)); lF=Polygon([(6,0),(6,al+.1),(fin(al+.1),al+.1),(fin(yb0),yb0)]+([(fin(yb0)+.03,y0+.2),(fin(yb0)+.05,0)] if CAJA else [(fin(yb0)+.0,yb0-.12),(zr+RA*.62,.70),(zr+RA+.05,.42),(zr+RA+.06,0)]))
     pta_t=suaviza(ENT.intersection(media(lB,-1)).intersection(lF).difference(ar),.022)
 pts=[('puerta_d',pta_d,vid_d)]+([('puerta_t',pta_t,vid_2)] if p5 else [])
 # ---------- contornos de trompa y cola ----------
@@ -61,6 +63,7 @@ polF=lambda L,S,yv,r=.012:red([(x*S,float(yv(y))) for x,y in L],r)
 simP=lambda L:red([(x*SM,float(yvF(y))) for x,y in L]+[(-x*SM,float(yvF(y))) for x,y in L[::-1] if x>0],.014)
 faro=polF(A['fP'],SM,yvF) if A.get('fP') else quad(A['faro'][:8],A['faro'][8],SM,yvF); parr=simP(A['pP']) if A.get('pP') else simq(A['parr']) if A.get('parr') else None; toma=simP(A['tP']) if A.get('tP') else simq(A['toma']) if A.get('toma') else None
 vb=A['top']; Yb=yvF(vb); par_d=box(-1,-1,9,Yb); Yt=yvT(.56 if A['top']>.52 else .50); par_t=box(-1,-1,9,Yt)
+if A.get('caja'): A['cola']=[(W-.205)/SR,(W-.005)/SR]+A['cola'][2:]; par_t=box(-1,-1,W+.13,Yt)
 q=A['cola']; cola=polF(A['cP'],SR,yvT,.016) if A.get('cP') else quad([q[0],q[2],q[0],q[3],q[1],q[3],q[1],q[2]],A['cn'],SR,yvT)
 wg=A['gate']; lu=A['lun']; yh=float(bel(zT))
 if SED: gate=Polygon([(-1,Yt+.0),(wg,Yt),(wg+.03,yh+.2),(-1,yh+.2)]).buffer(-.02).buffer(.02); vent=None
@@ -111,6 +114,8 @@ la_=cortar(la_,lambda M:np.where((M.p[:,2]>zA8-.12)&(M.p[:,1]<float(bel(zA8))-.0
 la_=cortar(la_,lim(TRA,afuera(par_t,rg))); la_=cortar(la_,lim(TRA,afuera(cola,rg)))
 xyg=lambda M:np.where(LARGO-M.a['s']<SR+.35,-dist(gate,*xy(M))+LUZ,-1.); la_=cortar(la_,lim(TRA,xyg))
 for v in CU: la_=cortar(la_,afuera(v,zy,m=0))
+ZG=zC8-.035
+if CAJA: la_=cortar(la_,lambda M:.006-np.abs(M.p[:,2]-ZG+.0))
 pon('pintura',chapa(la_),'lateral',2)
 if not p5: moldura(box(zr+RA+.05,0,lB(.5)-.003,2),'lateral')
 if A.get('filete'):
@@ -136,7 +141,7 @@ else:
     pon(PBM,con_pared(pd,.035,filtro=nocentro),'paragolpe_d',1)
     pt=cortar(tras,dentro(par_t,rg)); pt=refinar(pt,lambda M:M.a['g']-Yt+.02,.03,1); pt=correr(pt,env(rg,Yt,vo)); 
     if FA: pon('plastico',con_pared(cortar(pt,lambda M:M.a['g']-yvT(FA[1])),.03,filtro=nocentro),'paragolpe_t',1); pt=cortar(pt,lambda M:yvT(FA[1])-M.a['g'])
-    pon(PBM,con_pared(pt,.03,filtro=nocentro),'paragolpe_t',1)
+    pon(A.get('pbtm',PBM),con_pared(pt,.03,filtro=nocentro),'paragolpe_t',1)
     if PBM=='pintura' and not A.get('pbs'): # goma a lo largo
         for M,co,yv,S,n in((pd,sh,yvF,SM,'paragolpe_d'),(pt,rg,yvT,SR,'paragolpe_t')):
             v=.40; b=box(-1,yv(v-.045),S*.97,yv(v+.045)).buffer(-.008).buffer(.008); q=cortar(M,dentro(b,co,m=0)); pon('plastico',con_pared(correr(q,.010),.012,filtro=nocentro,n=420),n,1)
@@ -220,7 +225,7 @@ def pano(PQ,MM,nom,marco):
     li=lambda M:dist(pol,*xy(M)); v=cortar(m,lambda M:np.maximum(li(M)+.004,M.p[:,1]-yhi+.006)); pon('vidrio',correr(v,-.004),nom,1)
     k=cortar(m,lambda M:np.minimum(-(li(M)+marco),np.minimum(yhi-.035-M.p[:,1],M.p[:,1]-ylo-.03))); pon('negro',aliviar(correr(k,-.002),800),'cabina',1)
 pano(PB,PARAB,'vidrio_parabrisas',.036); pon('pintura',aliviar(TECHO,int(1500*DET[0])),'techo',1)
-if SED: pano(LB,LUNETA,'vidrio_porton',.036); pon('pintura',con_pared(BAUL,.02,filtro=nocentro,n=1300),'porton',1)
+if SED: pano(LB,LUNETA,'vidrio_porton',.036); (None if CAJA else pon('pintura',con_pared(BAUL,.02,filtro=nocentro,n=1300),'porton',1))
 def limpia(x0,x1,dz=0):
     P=[]
     for t in np.linspace(0,1,7):
@@ -246,7 +251,21 @@ for z_ in(zf,zr):
 vids=[v for v in(vid_d,vid_2,vid_3) if v is not None]
 hue=lambda M:np.maximum.reduce([-dist(v,*zy(M))-.012 for v in vids]+[np.where(TRA(M),-dist(vent,*xy(M))-.01,-9) if vent is not None else np.full(len(M.p),-9.)]+[np.where(M.a['s']<SM+.2,-dist(P,*sh(M)),-9) for P in(faro,parr,toma) if P is not None]+[np.where(LARGO-M.a['s']<SR+.2,-dist(cola,*rg(M)),-9)])
 pon('oscuro',correr(cortar(C0,hue),-.024),'piso',1)
-if SED: pon('oscuro',correr(BAUL.copia(),-.022),'porton',1)
+PISO=piT+.30
+if SED and not CAJA: pon('oscuro',correr(BAUL.copia(),-.022),'porton',1)
+if CAJA:  # caja de carga: piso acanalado, paredes, pasarruedas, bordes de goma y pared de la cabina
+    z0c,z1c=zT+.075,zLb+.02; be=linea(gu[iC],umax,gv[8]); xb=lambda z:float(np.interp(-z,-be[:,2],be[:,0])); yb_=lambda z:float(np.interp(-z,-be[:,2],be[:,1])); xi=min(xb((z0c+z1c)/2),xb(z1c-.05))-.065
+    def plano(P,mat,pieza,sim,cen): m=grilla(np.array(P,float)); pon(mat,orientar(m,cen),pieza,sim)
+    X_=np.linspace(0,xi,46); plano([[(x,PISO+.012*(abs((x/.11)%1-.5)<.28),z) for x in X_] for z in(z0c,z1c)],'plastico','caja_carga',1,(0,PISO-1,(z0c+z1c)/2))
+    plano([[(xi,PISO,z),(xi,yb_(z)-.012,z),(xi+.05,yb_(z)+.002,z)] for z in np.linspace(z0c,z1c-.03,12)],'pintura','caja_carga',2,(xi+1,PISO,-9))
+    plano([[(x,PISO,z1c),(x,hg+.02,z1c)] for x in(0,xi)],'pintura','caja_carga',1,(0,PISO,z1c+1)); plano([[(x,PISO-.02,ZG-.0),(x,hg+.012,zLb-.004)] for x in(0,eC[0])],'oscuro','cabina',1,(0,PISO,5))
+    pon('pintura',orientar(caja((xi-.11,PISO+.13,zr),(.12,.14,RA*.92),.1),(xi-.11,PISO,zr)),'caja_carga',2)
+    zz=np.linspace(ZG-.03,zT+.10,16); bg=barra(np.array([(xb(z)-.035,yb_(z)+.006,z) for z in zz]),oval(.040,.014,12,4)); pon('plastico',orientar(bg,(xi,ht,zr)),'caja_carga',2)
+    plano([[(x,PISO,z0c),(x,yh-.01,z0c-.004),(x,yh+.004,zT+.02)] for x in(0,min(wg-.01,xi))],'plastico','porton',1,(0,PISO+.2,zT-1))
+    pon('negro',orientar(caja((0,Yt+(yh-Yt)*.72,zT-.004),(.085,.028,.018),.1),(0,Yt,zT+.2)),'porton',0)
+    if A.get('jaula'):
+        for dz_,h_ in((.10,al-.09),(.34,al-.22)):
+            zj=ZG-dz_; P=[(xi+.02,ht,zj-.02),(xi-.02,ht+(h_-ht)*.45,zj),(xi-.10,h_-.04,zj),(xi-.20,h_,zj),(.25,h_+.008,zj),(0,h_+.01,zj)]; B_,_=bs(np.array(P),3); C_=B_(np.linspace(0,len(P)-3,26)); C_[-1,0]=0; pon('plata',orientar(barra(C_,oval(.028,.028,12)),(xi*.5,ht,zj)),'jaula',1)
 an2=lambda z:max(.02,np.max(COST.p[(np.abs(COST.p[:,2]-z)<.03)&(COST.p[:,1]<.36),0],initial=.02)-.035); fy=lambda z:piM+.02+(piT-piM)*ss(zr-.15,zr-.45,z); xi_=W-.37
 pi_=grilla(np.array([[(0,fy(z),z),(min(xi_,an2(z)),fy(z),z),(an2(z) if min(abs(z-zf),abs(z-zr))>RA+.02 else min(xi_,an2(z)),fy(z)+.005,z)] for z in np.linspace(zT+.10,zN-.10,80)])); pon('oscuro',orientar(pi_,(0,.6,0)),'piso',1)
 # ---------- espejos y manijas ----------
@@ -294,11 +313,11 @@ if A.get('aux'):
 kz=zC-1.03; ky=(al/1.456)
 def but(x,z,an=.24):
     b=.50*ky; pon('tapiz',caja((x,b,z),(an,.085,.25),.1),'interior',0); m=caja((0,.31,0),(an*.96,.33,.075),.1); r=.32; p=m.p.copy(); m.p=np.c_[p[:,0]+x,b+.02+p[:,1]*np.cos(r)*ky**.5+p[:,2]*np.sin(r),z-.24+p[:,2]*np.cos(r)-p[:,1]*np.sin(r)]; pon('tapiz',m,'interior',0); an<.3 and pon('tapiz',caja((x,b+.65*ky**.5,z-.47),(.13,.085,.045),.1),'interior',0)
-for x in(.36*kx,-.36*kx): but(x,.02+kz*.6)
-if not A.get('furgon'): but(0,max(zr+.40,-.86+kz*.3),.56*kx)
+for x in(.36*kx,-.36*kx): but(x,max(.02+kz*.6,zC8+.54) if A.get('simple') else .02+kz*.6)
+if not A.get('furgon') and not A.get('simple'): but(0,zC8+.42 if CAJA else max(zr+.40,-.86+kz*.3),.56*kx)
 dy=hc-.985; xd=(eb[0]-.03)/.75
 db=np.array([[(x*xd,.80+dy,.98-c+kz),(x*xd,.955+dy,.86-c+kz),(x*xd,.955+dy,.72-c*.8+kz),(x*xd,.88+dy,.62-c*.5+kz),(x*xd,.70+dy,.60-c*.4+kz),(x*xd,.45,.62-c*.3+kz)] for x,c in((q,.40*(abs(q)/.74)**2.4) for q in np.linspace(-.72,.72,21))]); pon('gris',orientar(grilla(db),(0,.7,.9+kz)),'interior',0)
-pon('gris',grilla(np.array([[(x*kx,piM+.11,z) for x in(-.74,.74)] for z in(zf-.38,zr-.38)])),'interior',0); pon('gris',caja((0,yh-.10,zT+dl+(.36 if not SED else .16)),(.58*kx,.02,.22),.1),'interior',0)
+pon('gris',grilla(np.array([[(x*kx,piM+.11,z) for x in(-.74,.74)] for z in(zf-.38,(zC8+.04) if CAJA else zr-.38)])),'interior',0); (None if CAJA else pon('gris',caja((0,yh-.10,zT+dl+(.36 if not SED else .16)),(.58*kx,.02,.22),.1),'interior',0))
 vo_=[]
 for i in range(33): t=i/32*2*np.pi; d=np.array([np.cos(t),np.sin(t)*.9,-np.sin(t)*.42]); vo_.append(np.array([.36*kx,.92+dy,.50+kz])+d*.18)
 pon('oscuro',orientar(barra(np.array(vo_),oval(.014,.014,8)),(.36*kx,.92+dy,.5+kz)),'interior',0)
