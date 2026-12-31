@@ -1,7 +1,10 @@
 """Uso: python3 armar.py  →  ../autos/208.js  (completa y liviana, con las guías para apoyar el tuning)"""
 import subprocess,sys,os,pickle,json,base64,numpy as np
-NOM,MOD='208','motor'
-if len(sys.argv)>1:
+"""python3 armar.py "Uno"  arma otro auto desde su ficha (fichas.py)"""
+AUTO=os.environ.get('AUTO') or (sys.argv[1] if len(sys.argv)>1 and not sys.argv[1].endswith('.pkl') else ''); NOM=AUTO or '208'
+if AUTO: os.environ['AUTO']=AUTO
+ARCH=''.join(c for c in NOM.lower().replace('ú','u').replace('é','e').replace('á','a') if c.isalnum())
+if len(sys.argv)>1 and sys.argv[1].endswith('.pkl'):
     from motor import *
     d={}
     for mat,m,p,s in O:
@@ -16,20 +19,32 @@ if len(sys.argv)>1:
         P=[]
         for mat,L in e.items(): m=unir(L); m.entero=True; P.append(('todo',mat,aliviar(m,CU.get(mat,200))))
     # guías: trompa y cola como función de [costado, altura], medio ancho del costado y altura del capó
-    iv=np.linspace(0,gv[6],60)
+    J=10 if AUTO else 6; J=8 if AUTO else 6; vt_=gv[J]
+    if AUTO:
+        z0_,z1_=zT+.0,zN; yA,yB=piA-.0,float(max(hb,ht,hg))+.02; zh0=zC-.35; zh1=zN-.08; sF_,sT_=SM,SR; Fy=(piA+.004,yvF(.486),hn); Ty=(piT+.004,yvT(.45),float(bel(zT))); xh1=W-.09; xt_=.12
+    else: z0_,z1_=-1.9,2.02; yA,yB=.18,1.; zh0,zh1=.60,2.02; sF_=sT_=1.03; Fy=(.178,.462,.762); Ty=(.288,.57,.945); xh1=.78
     def frente(sm,yb,ym,yt,rev):
         R=[]
         for s in np.linspace(0,1,33):
-            a=s*sm; u=np.interp(LARGO-a if rev else a,dU,fU); q=tensor(P0,[u],np.linspace(0,gv[6],80))[0]; yy=np.r_[np.linspace(yb,ym,13),np.linspace(ym,yt,13)[1:]]; yy=np.clip(yy,q[0,1],None); R.append([[abs(np.interp(y,q[:,1],q[:,0])) if s else 0.,y,np.interp(y,q[:,1],q[:,2])] for y in yy])
+            a=s*sm; u=np.interp(LARGO-a if rev else a,(dUu if AUTO else dU),fU); q=tensor(P0,[u],np.linspace(0,vt_,80))[0]; yy=np.r_[np.linspace(yb,ym,13),np.linspace(ym,yt,13)[1:]]; yy=np.clip(yy,q[0,1],None); R.append([[abs(np.interp(y,q[:,1],q[:,0])) if s else 0.,y,np.interp(y,q[:,1],q[:,2])] for y in yy])
         return np.array(R)
-    FR=frente(1.03,.178,.462,.762,False); TR=frente(1.03,.288,.57,.945,True)
-    zz=np.linspace(-1.9,2.0,79); yy=np.linspace(.18,1.0,42); C=COST; ok=(C.n[:,0]>.12); A=cKDTree(np.c_[C.p[ok][:,2],C.p[ok][:,1]]); dd,kk=A.query(np.stack(np.meshgrid(zz,yy,indexing='ij'),-1).reshape(-1,2),k=3); w=1/(dd+1e-4); LA=((C.p[ok][:,0][kk]*w).sum(1)/w.sum(1)).reshape(79,42)
-    xh=np.linspace(0,.78,27); zh=np.linspace(.60,2.02,48); H=CAPO; A=cKDTree(H.p[:,[0,2]]); dd,kk=A.query(np.stack(np.meshgrid(xh,zh,indexing='ij'),-1).reshape(-1,2),k=4); w=1/(dd+1e-4); CP=((H.p[:,1][kk]*w).sum(1)/w.sum(1)).reshape(27,48)
-    bo=tensor(P0,np.linspace(gu[0],gu[17],200),[0,gv[6]]); o=np.argsort(bo[:,0,2]); o6=np.argsort(bo[:,1,2]); z1=np.linspace(-1.9,2.02,60)
+    FR=frente(sF_,*Fy,False); TR=frente(sT_,*Ty,True)
+    if AUTO and A['pbm']!='cromo': # el paragolpes sobresale: las piezas de tuning se apoyan encima
+        for Q_,e,Y in((FR,1,Yb),(TR,-1,Yt)):
+            t_=np.gradient(Q_,axis=0); n_=np.stack([-t_[...,2],0*t_[...,0],t_[...,0]],-1)*e; n_/=np.linalg.norm(n_,axis=2,keepdims=True)+1e-9; n_[0,:,0]=0; Q_+=n_*((vo*ss(Y+.001,Y-.05,Q_[...,1])+.006)*(Q_[...,1]<Y))[...,None]
+    zz=np.linspace(z0_,z1_ if AUTO else 2.0,79); yy=np.linspace(yA,yB,42); C=COST; ok=(C.n[:,0]>.12); K_=cKDTree(np.c_[C.p[ok][:,2],C.p[ok][:,1]]); dd,kk=K_.query(np.stack(np.meshgrid(zz,yy,indexing='ij'),-1).reshape(-1,2),k=3); w=1/(dd+1e-4); LA=((C.p[ok][:,0][kk]*w).sum(1)/w.sum(1)).reshape(79,42)
+    xh=np.linspace(0,xh1,27); zh=np.linspace(zh0,zh1,48); H=CAPO; K_=cKDTree(H.p[:,[0,2]]); dd,kk=K_.query(np.stack(np.meshgrid(xh,zh,indexing='ij'),-1).reshape(-1,2),k=4); w=1/(dd+1e-4); CP=((H.p[:,1][kk]*w).sum(1)/w.sum(1)).reshape(27,48)
+    bo=tensor(P0,np.linspace(gu[0],gu[-1] if AUTO else gu[17],200),[0,vt_]); o=np.argsort(bo[:,0,2]); o6=np.argsort(bo[:,1,2]); z1=np.linspace(z0_,z1_,60)
     F=[np.interp(z1,bo[o,0,2],bo[o,0,1]),np.interp(z1,bo[o6,1,2],bo[o6,1,1]),np.array([LA[np.argmin(abs(zz-z))].max() for z in z1]),np.interp(z1,bo[o6,1,2],bo[o6,1,0])]
-    pickle.dump(dict(P=P,FR=FR,TR=TR,LA=LA,CP=CP,F=F),open(sys.argv[1],'wb')); sys.exit()
+    META=None
+    if AUTO:
+        r_=lambda L:[round(float(x),4) for x in L]
+        gv_=lambda f_:min(.985,f_/.45*.5 if f_<.45 else .5+(f_-.45)/.55*.5)
+        META=dict(q=round(.33/RR,5),dz=round(la/2-vd-ba/2,4),r=r_([z0_,z1_,yA,yB,xh1,zh0,zh1]),zt=round(float(zT),4),pv=[.40 if A['pbm']=='cromo' else .5 if A.get('toma') is None or A['toma'][3]<.2 else .42,A['patt']],
+          pi={'capo':r_([0,hc,zC-.10]),'paragolpe_d':r_([-W*.9,.5,zf+.25]),'paragolpe_t':r_([W*.88,.5,zr-.35]),'puerta_d':r_([W,.6,zD-.01]),'puerta_t':r_([W,.6,zB]),'porton':r_([0,al-.05,zT+dt+.05] if not SED else [0,hg+.01,zT+dl-.03]),'espejo':r_([eb[0]+.02,eb[1]+.02,zA8-.12])},fq=A['faro'][:8],cq=r_([A['cola'][0],gv_(A['cola'][2]),A['cola'][0],gv_(A['cola'][3]),A['cola'][1],gv_(A['cola'][3]),A['cola'][1],gv_(A['cola'][2])]),cb=int(A['pbm']=='cromo'),se=int(SED),po=.016 if A['pbm']=='pintura' and not A.get('pbs') else .088 if A['pbm']=='cromo' else .005)
+    pickle.dump(dict(P=P,FR=FR,TR=TR,LA=LA,CP=CP,F=F,META=META),open(sys.argv[1],'wb')); sys.exit()
 def corre(sal,**e): subprocess.run([sys.executable,'armar.py',sal],env={**os.environ,**e},check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); return pickle.load(open(sal,'rb'))
-A=corre('/tmp/a.pkl',DET='.8'); B=corre('/tmp/b.pkl',DET='.35',LIV='1')
+A=corre('/tmp/a_%s.pkl'%ARCH,DET='.55' if AUTO else '.8'); B=corre('/tmp/b_%s.pkl'%ARCH,DET='.35',LIV='1')
 b=lambda a,t:base64.b64encode(np.asarray(a).astype(t).tobytes()).decode(); ESC=2.3/32767
 def lista(X):
     R=[];n=0
@@ -39,9 +54,13 @@ def lista(X):
         R.append([p,mat,b(u[:,:3],'<i2'),b(np.clip(u[:,3:],-32767,32767),'<i2'),b(t,'<u2')]); n+=len(t)
     return R,n
 LA_,na=lista(A); LB_,nb=lista(B); r=lambda x:np.round(np.asarray(x),4).tolist()
-o=dict(FR=r(A['FR']),TR=r(A['TR']),LA=r(A['LA']),CP=r(A['CP']),F=r(A['F']),c=LA_,l=LB_)
-os.makedirs('../autos',exist_ok=True); open('../autos/%s.js'%NOM,'w').write('/* SMU · carrocería por piezas (modelado/autos) */(window.CHAPAS=window.CHAPAS||{})[%s]='%json.dumps(NOM)+json.dumps(o,separators=(',',':'))+';\n')
-print('completa',na,'liviana',nb,os.path.getsize('../autos/%s.js'%NOM)//1024,'KB')
+o=dict(FR=r(A['FR']),TR=r(A['TR']),LA=r(A['LA']),CP=r(A['CP']),F=r(A['F']),l=LB_)
+if A['META']: o['m']=A['META']
+os.makedirs('../autos',exist_ok=True); J_=lambda x:json.dumps(x,separators=(',',':'))
+# dos archivos: la liviana con las guías carga siempre; la completa, sólo cuando hace falta
+open('../autos/%s.js'%ARCH,'w').write('/* SMU · carrocería por piezas (modelado/autos) */(window.CHAPAS=window.CHAPAS||{})[%s]='%json.dumps(NOM,ensure_ascii=False)+J_(o)+';\n')
+open('../autos/%s-c.js'%ARCH,'w').write('/* SMU · piezas completas */CHAPAS[%s].c='%json.dumps(NOM,ensure_ascii=False)+J_(LA_)+';\n')
+print(NOM,'completa',na,'liviana',nb,os.path.getsize('../autos/%s.js'%ARCH)//1024,'+',os.path.getsize('../autos/%s-c.js'%ARCH)//1024,'KB')
 c={}
 for p,mat,m in A['P']: c[p]=c.get(p,0)+len(m.t)
 print(sorted(c.items(),key=lambda x:-x[1])[:14])

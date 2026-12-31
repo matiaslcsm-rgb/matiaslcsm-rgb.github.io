@@ -1,4 +1,7 @@
-from piezas208 import *
+import os
+if os.environ.get('AUTO'): from piezas import *
+else: from piezas208 import *
+_n0=len(O)
 def cj(c,h,mat): pon(mat,caja(c,h,.1),'motor',0)
 def tubo(P,r,mat): B,_=bs(np.array(P,float),3); C=B(np.linspace(0,len(P)-3,26)); pon(mat,orientar(barra(C,oval(r,r,12)),C.mean(0)),'motor',0)
 def cil(c,r,h,mat,eje=1):
@@ -14,5 +17,8 @@ cj((0,.50,1.90),(.42,.19,.018),'plata'); cj((0,.50,1.865),(.44,.20,.012),'plasti
 tubo([(.20,.66,1.55),(.24,.70,1.62),(.30,.69,1.74),(.34,.64,1.85)],.024,'oscuro'); tubo([(-.18,.42,1.55),(-.24,.36,1.66),(-.30,.34,1.78),(-.33,.36,1.85)],.024,'oscuro'); tubo([(-.20,.74,1.36),(-.28,.80,1.32),(-.38,.79,1.25),(-.42,.74,1.2)],.034,'plastico')
 for x in(.56,-.56): cil((x,.80,1.27),.07,.02,'plata'); cil((x,.825,1.27),.03,.012,'negro')
 cj((0,.80,.98),(.68,.10,.03),'plastico')
+if os.environ.get('AUTO'):
+    for _m in O[_n0:]: en_motor(_m[1])
 if __name__=='__main__':
     import sys; exportar.guardar2(O,sys.argv[1] if len(sys.argv)>1 else 'f208.js')
+    if os.environ.get('AUTO'): import json; open(sys.argv[1],'a').write(';window.VD='+json.dumps(dict(n=AUTO,x=W-.10,z=zf,r=RR)))
