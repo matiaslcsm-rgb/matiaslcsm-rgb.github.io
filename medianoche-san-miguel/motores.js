@@ -62,7 +62,7 @@ function motorDe(C,v){const M=baseM(C),n=niv5(v),va='ABC'[var5(v)],o={x:M.x,c:M.
  return o}
 const CV_=o=>o.h+' CV',vuel=n=>String(n).replace(/\B(?=(\d{3})+$)/,'.');
 // nombre de una pieza para un auto: el motor, la caja, los frenos y la suspensión dependen del modelo
-function nomP(q,v,k){const o=PARTS[q].o[v];if(!v)return q=='mo'?'De serie':o;const C=CARS[k??kV()],M=baseM(C),n=niv5(v),va='ABC'[var5(v)];
+function nomP(q,v,k){const o=PARTS[q].o[v];if(!v)return q=='mo'?'De serie':o;const C=CARS[k??kV()];if(esKit(q,v))return nomKit(q,v,C);const M=baseM(C),n=niv5(v),va='ABC'[var5(v)];
  if(q=='mo'){const pr=M.o[va+n];if(pr)return pr;if(n>3&&va!='B')return n==4?M[va=='A'?'s1':'s2'][0].replace(/^./,c=>c.toUpperCase()):(DIESEL(M[va=='A'?'s1':'s2'][6])?'El mismo, con más presión':M[va=='A'?'s1':'s2'][6]=='n'?'El mismo, con levas y cuatro mariposas':M[va=='A'?'s1':'s2'][6]=='k'?'El mismo, compresor grande':'El mismo, turbo más grande');return RECETA[M.a][va][n-1]}
  if(q=='cj'){if(M.m==6&&va=='A'&&n==3)return'Seis marchas más juntas';if(M.m==6&&va=='C'&&n==3)return'Sexta larga';if(M.m==6&&va=='C'&&n==1)return'Sexta un poco más larga';if(M.m==6&&va=='C'&&n==5)return'Ocho de autopista'}
  if(q=='fr'&&M.t&&va=='A'&&n<3)return n==1?'Discos ventilados adelante':'Discos también atrás';if(q=='fr'&&M.t&&va=='C'&&n==1)return'Discos grandes adelante';

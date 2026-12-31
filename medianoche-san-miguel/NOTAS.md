@@ -279,3 +279,11 @@
 - **Zonas:** `edZonas` le pone a cada esquina la primera zona cuyas pistas pasan a menos de 150 m; hasta 380 m, la más cercana; el resto es de la última. `edDeZona(o)` da la zona más alta que pisa un recorrido. El ajuste "Pistas: todas abiertas" también abre las zonas en el editor, pero no los objetos
 - **Objetos:** `EDZ` tiene [zona, precio]; la rampa grande va aparte en `EDZG`. Lo comprado queda en `save.obj`. Una pista de un amigo con objetos que no tenés se puede correr igual
 - **Pista por zona cerrada:** se guarda con `z` y aparece como "Se abre en la zona N"; no es borrador (`edMal` contra `edGrave`)
+
+## 4.5 · lo que se le pone a cada auto
+
+- **`kits.js`** (después de `modelos.js`): `KAUT` da a cada auto un estilo y tres llantas; `KEST` tiene los ocho estilos (calle, rally, pista, alemana, japonesa, clasica, chata, campo) con sus números y nombres; `KLLA`, las llantas
+- Las piezas nuevas son la cuarta variante: 16 a 20 en `pd`, `pt`, `ki`, `al`, y 16 a 18 en `ll`. Lo comprado se guarda igual que siempre: al cambiar de auto, la pieza pasa y toma la forma del auto nuevo
+- **Dibujo:** `carro.js` lee los números con `kitK` y `kitKi`; lo que no es paragolpes ni pollera (faros de rally, toma de techo, defensas, barra antivuelco, parrilla de techo) lo pone `kitExtras`
+- El armado típico (`C.R.t`) usa las piezas del modelo, y los rivales las llevan en algo más de la mitad de los casos
+- **Plata:** una pista propia paga 11 centavos por metro recorrido (una de 1,7 km a dos vueltas, unos $370 contra $1.320 de antes), y da menos reputación
