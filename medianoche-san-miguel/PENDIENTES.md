@@ -1,6 +1,6 @@
 # Pendientes de SMU
 
-Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
+Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final está lo que falta, en orden.
 
 ## Pistas y lugares
 - [x] **Feria persa:** poder pasar por adentro, como atajo o como parte de la pista, con puestos de feria a los lados
@@ -11,7 +11,7 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 - [x] **Dos ambientes:** pistas preparadas para la carrera, con gente alentando, y circuitos con la ciudad de un día normal donde hay que esquivar tránsito (esto último ya está y se queda)
 
 ## Modelos
-- [ ] **Autos:** seguir modelando (hecho en la 1.5: llantas, discos, pinzas, zócalos y pasarruedas; en la 1.9: espejos, ópticas, butacas, luces de giro, canaletas y escape). Era: frenos que no sean bloques, sin puntas ni cortes bruscos en la carrocería
+- [x] **Autos:** seguir modelando (hecho en la 1.5: llantas, discos, pinzas, zócalos y pasarruedas; en la 1.9: espejos, ópticas, butacas, luces de giro, canaletas y escape). Era: frenos que no sean bloques, sin puntas ni cortes bruscos en la carrocería
 - [x] **Ciudad:** pasar lo que se ve de cerca a piezas modeladas (hecho en la 1.9: plaza Sarmiento; en la 2.0: motos, bolsas, tachos y carteles de vereda). En la 2.5: refugios de colectivo, semáforos y puestos de diarios
 - [x] Guardar lo modelado en su propia carpeta (`modelado/`)
 
@@ -50,11 +50,37 @@ Pedidos del 30 de diciembre de 2026. Se van tachando a medida que entran.
 - [x] Nitro como pieza aparte
 - [x] Que cada auto se sienta distinto
 - [x] Belgrano cuadra por cuadra
-- [ ] Italia y Charlone cuadra por cuadra
 - [x] Rivales con personalidad y presentación de los jefes
 - [x] Fantasma, repetición, desafío del día, tuercas escondidas y dos jugadores
-- [ ] Fotos de adentro de la plaza, el shopping y el hospital
-- [ ] Auto real para Cuadrado '88, Hatch '92, Sedán '95, Pick-up '94, Cupé '98 y Deportivo '99
 - [x] **Primera partida:** carrera de introducción con un auto prestado, y elegir el primer auto (hecho en la 2.6)
 - [x] **Modo libre:** 18 desafíos sueltos que pagan plata y reputación (hecho en la 2.6)
 - [x] **Barreras y postes:** vallas sólidas, límites a la vista, nada parado en la calzada (hecho en la 2.6)
+
+## Pedidos de antes, ya hechos
+- [x] Calles reales con la mano que corresponde, subidas y bajadas, plazas que se cruzan y atajos
+- [x] Balbín, Perón y Belgrano cuadra por cuadra, con fotos reales y sin apoyarse en Lluvia
+- [x] Dificultad y progresión como las de Underground, y sensación de manejo
+- [x] Pantalla de final de carrera y objetivos de las tres estrellas a la vista
+- [x] Partner y Escort
+- [x] Guía dentro del juego y menú nuevo
+- [x] Versión para PC sin internet
+
+## Pedidos del 30 a la noche
+- [x] Música libre con más gancho: 13 temas y la emisora Calle (2.7)
+- [x] Capots y proporciones de los autos (2.7)
+- [x] Carrera inicial más larga, por los lugares icónicos (2.7)
+- [x] Que los autos no se parezcan entre sí: silueta, ventanas y faros propios (2.8)
+
+## Lo que falta, en orden
+- [ ] **Autos:** las trompas de Argo, Cronos, Yaris, Fiesta y 208 siguen más redondas que en el original; comparar uno por uno con su foto
+- [ ] **Autos:** corregir los que marque Matías en la lámina
+- [ ] **Público y peatones:** cuerpo, ropa y movimiento; siguen siendo de bloques
+- [ ] **Tránsito y estacionados:** que en la calle se vean los modelos nuevos
+- [ ] **Ciudad:** Italia y Charlone cuadra por cuadra
+- [ ] **Modo libre:** saltos, persecuciones y duelos con autos que se cruzan
+- [ ] **Balance:** ajustar intro, desafíos y dificultad con lo que diga alguien que juegue (hasta ahora los probó sólo el piloto automático)
+
+## Necesita a Matías
+- [ ] Qué temas de la radio quedan y cuáles se sacan
+- [ ] Fotos de adentro de la plaza, el shopping y el hospital
+- [ ] Confirmar el original de los seis genéricos. Hoy: Hatch '92 = Civic, Cuadrado '88 = Fiat 125, Sedán '95 = Polo Classic, Pick-up '94 = Hilux vieja, Cupé '98 = 200SX, Deportivo '99 = Skyline
