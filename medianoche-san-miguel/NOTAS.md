@@ -221,3 +221,8 @@
 ## 3.4 · once autos más por piezas
 - `fichas.py`: `baul` pone labio de baúl, `ala` lo vuelve alerón con patas, `tachos` son luces redondas, `vmin` limita hasta dónde llega la puerta de atrás
 - Faltan sólo las pick-ups: siguen con la carrocería de carro.js
+
+## 3.5 · pick-ups, y los estacionados que salían negros
+- `caja=1` en la ficha arma la caja de carga (piso, paredes, bordes, portón que cae para atrás); `simple` es cabina simple y `jaula` las barras. `se=2` avisa al juego que es pick-up
+- `fundir` (autos.js) pasa las normales de enteros a decimales: sin eso los autos por piezas que se funden salen negros
+- Tránsito y estacionados cercanos ya usan los autos por piezas en versión liviana

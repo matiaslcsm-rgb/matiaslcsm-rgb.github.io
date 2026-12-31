@@ -83,7 +83,8 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] Faros y luces de tuneo con dibujo propio, y alerón del 208 pegado al techo (3.2)
 - [x] El nivel Calle completo, más Argo y Fiesta, por piezas: Clio, 206, Escort, Sedán '95, Prisma, Cronos, Corolla, Yaris, Argo, Fiesta, Duster y Renegade (3.3)
 - [x] Once más por piezas: Bora, Civic, Focus, Cruze, Sandero, Vento, 308, Polo, Scirocco, Cupé '98 y Deportivo '99 (3.4)
-- [ ] Las cuatro pick-ups por piezas, con caja y portón: Hilux, Amarok, Ranger y Pick-up '94
+- [x] Las cuatro pick-ups por piezas, con caja y portón (3.5). Los 38 autos quedaron rehechos
+- [x] Arreglado: los estacionados cercanos se veían negros (3.5)
 
 ## Lo que falta, en orden
 - [x] **Autos:** las trompas de Argo, Cronos, Yaris, Fiesta y 208 siguen más redondas que en el original; comparar uno por uno con su foto (rehechas en la 3.3)

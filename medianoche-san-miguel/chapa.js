@@ -30,7 +30,7 @@ function chapaDe(C,ch){const d=chapaDatos(C.n);if(!d)return null;const L=C.len,o
   rz=z=>z*L/CHQ-CHDZ,f=i=>z=>{const q=clamp((rz(z)-z0)/dz_,0,1)*59,I=Math.min(58,q|0);return lerp(o.F[i][I],o.F[i][I+1],q-I)*CHQ+(i<2?CHDY*CHQ:0)};
  const en=!ch&&!RIV_&&!!o.c;if(!ch&&!RIV_&&!o.c)pedirChapa(C.n);
  return{d,Fr:sup(d.FR,1),Tr:sup(d.TR,-1),F:[0,f(0),f(1),f(2),f(3)],lado:(z,y)=>esc(o.LA,(rz(z)-z0)/lz,(y/CHQ-CHDY-RG[2])/(RG[3]-RG[2]))*CHQ,
-  tapa:(x,z)=>(esc(o.CP,Math.abs(x)/CHQ/RG[4],(rz(z)-RG[5])/(RG[6]-RG[5]))+CHDY)*CHQ,G:en?d.c:d.l,pz:en,zt:(d.M.zt+CHDZ)*CHQ,pv:d.M.pv,po:d.M.po||0,fq:d.M.fq,cq:d.M.cq,yp:o.m?Math.min(.3,(d.TR[0][0][1])+.0):.27,M:d.M}}
+  tapa:(x,z)=>(esc(o.CP,Math.abs(x)/CHQ/RG[4],(rz(z)-RG[5])/(RG[6]-RG[5]))+CHDY)*CHQ,pj:o.m&&o.m.se==2?(o.m.pz)*CHQ:0,G:en?d.c:d.l,pz:en,zt:(d.M.zt+CHDZ)*CHQ,pv:d.M.pv,po:d.M.po||0,fq:d.M.fq,cq:d.M.cq,yp:o.m?Math.min(o.m.se==2?.6:.3,(d.TR[0][0][1])+.0):.27,M:d.M}}
 const goz=(n,M)=>{const D=PZD[n]||{},p=M.pi&&D.g&&M.pi[n.replace(/_[id]$/,m=>n=='paragolpe_d'?m:'')];let R=D;if(p){const e=n.startsWith('puerta')||n.startsWith('espejo')?(n.endsWith('_d')&&!/^puerta_d$/.test(n)?-1:1):1;R={...D,g:[p[0]*e*M.q,(p[1]+(M.dy||0))*M.q,(p[2]+M.dz)*M.q]}}if(M.se&&n=='vidrio_porton')R={...D,de:null,ca:.3};return R};
 
 /* ---------- PIEZAS ----------
@@ -103,7 +103,7 @@ function limpiarCaidas(){for(const o of CAID)o.g.parent&&o.g.parent.remove(o.g);
 function piezasFlojas(c,dt){const P=c.car.pz;if(!P||!c.car.md)return;const v=Math.abs(c.v||0),la=clamp(-(c.w||0)*v*.05,-1.4,1.4),ac=clamp((c.ax||0)*.03,-.7,.7),t=reloj;for(const n in P){const q=P[n];if(q.e!=1||!q.D.g)continue;const d=Math.min(dt,.04),res=(k,fr,ob,lo,hi)=>{q.va+=((ob-q.a)*k-q.va*fr)*d;q.a+=q.va*d;if(q.a<lo){q.a=lo;if(q.va<-1.2&&c===pl&&v>3)suena('plas',Math.min(.3,-q.va*.06),.7,0,.12);q.va*=-.3}if(q.a>hi){q.a=hi;q.va*=-.3}};
   if(n=='capo'){res(26,3,.09+clamp((v-8)*.012,0,.34)+Math.sin(t*17)*v*.0009-ac*.1,.03,.62);q.g.rotation.x=-q.a}
   else if(n.startsWith('puerta')){const s=n.endsWith('_i')?1:-1;res(5,1.6,.16+s*la*.9+ac*.5-v*.0035,.02,1.05);q.g.rotation.y=-s*q.a}
-  else if(n=='porton'){res(16,2.4,.14+ac*.3+Math.sin(t*13)*v*.0008,.03,.7);q.g.rotation.x=q.a}
+  else if(n=='porton'){res(16,2.4,.14+ac*.3+Math.sin(t*13)*v*.0008,.03,.7);q.g.rotation.x=c.car.se==2?-q.a*1.9:q.a}
   else if(n.startsWith('paragolpe')){res(60,5,.10+Math.sin(t*23+c.x)*v*.0011,.02,.17);const s=n=='paragolpe_d'?1:-1;q.g.rotation.z=-s*q.a;q.g.rotation.y=s*q.a*.35;if(c===pl&&v>12&&Math.random()<d*9){const h=c.h,f=n=='paragolpe_d'?1.7:-1.9,l=s*.7;chispas(c.x+Math.sin(h)*f+Math.cos(h)*l,c.z+Math.cos(h)*f-Math.sin(h)*l,3)}}
   else if(n.startsWith('espejo')){q.g.rotation.z=(n.endsWith('_i')?-1:1)*(.9+Math.sin(t*19)*Math.min(.25,v*.01))}
   else if(n=='aleron')q.g.rotation.z=.07+Math.sin(t*21)*v*.0006}}
