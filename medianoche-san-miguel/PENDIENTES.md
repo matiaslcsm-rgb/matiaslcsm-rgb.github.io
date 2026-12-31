@@ -104,8 +104,9 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] **Cada tema en su momento:** tranquilo, carrera o pesado, y se puede cambiar tema por tema (4.0)
 - [x] **Nombre y dificultad** antes de la primera carrera, y rivales atados a la zona y a la plata puesta en el auto (4.1)
 - [x] **Botón de pasar de tema** en la carrera y en el menú (4.1)
-- [ ] **Sonido propio de cada auto:** hoy hay cuatro motores (chico, tuner, seis cilindros y pesado) y un Uno suena igual que un Ka. Que cada modelo suene como el de verdad: cilindros, cilindrada, vueltas, escape de fábrica, y que cambie con las mejoras (turbo, escape, admisión)
-- [ ] **Mejoras realistas por modelo:** hoy las piezas son las mismas para todos. Que cada auto tenga las que se le hacen en la calle (qué motor se le cambia, si lleva turbo, qué kits y llantas se usan), buscando referencias reales
+- [x] **Sonido propio de cada auto:** 38 motores según cilindros, cilindrada, vueltas y combustible, que cambian con el motor y el escape puestos (4.2). Falta que Matías diga cuáles no convencen de oído
+- [x] **Mejoras de motor por modelo:** nombres, cambio de motor, CV y rendimiento propios; caja, frenos y suspensión se ajustan al auto (4.2)
+- [ ] **Kits, llantas y alerones por modelo:** hoy son los mismos para todos; que cada auto tenga los que se usan en la calle
 - [ ] **Editor adentro del juego:** cámara libre, poner rampas, conos, vallas y carteles, y armar pistas marcando esquinas
 
 ## Necesita a Matías

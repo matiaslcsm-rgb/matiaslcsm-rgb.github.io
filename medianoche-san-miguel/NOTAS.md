@@ -254,3 +254,12 @@
 - **Rivales** (`nivelRivales`, `tuneoRival` en `carrera.js`): `gastado` suma la plata en piezas del auto y `nivGasto` la pasa a nivel de tuneo (0 a 5). Los rivales siguen el 80 % de lo que pasa el nivel de la zona. El auto que traen sube si el tuyo es de un nivel más alto. El ritmo se calcula con `zonaDe`: 70 % de la potencia que te sobra. Si no te sobra, es la cuenta de antes. La plata en estética mejora cómo se ven, no cuánto corren
 - Medido con piloto automático: de serie en la zona 1 los tres rivales tienen casi la misma potencia que el jugador; con el auto a full las carreras quedan a pocos segundos
 - **Pasar de tema:** botones `.ptm`, y la tecla M también en el menú
+
+## 4.2 · cada auto con su motor
+
+- **`motores.js`** (se carga después de `autos.js`): `MTR` tiene la ficha de cada auto (cilindros, litros, válvulas, CV, corte, aspiración, marchas, tambores) y los dos motores que se le ponen, `s1` (línea pareja, nivel 4) y `s2` (más final, nivel 4). `motorDe(C,mo)` devuelve el motor como quedó. `nomP(pieza,valor,auto)` da el nombre de la pieza para ese auto: no usar `PARTS[..].o[..]` para mostrar
+- **Fichas:** datos públicos redondeados. Mirados en la web: Uno SCR 1.6 (89 CV), Fiat 2.0 20v turbo de cinco cilindros, bloque 1.6 con tapa de Palio (1.9 de pista argentino), 2.0 16v en Corsa, 2.0 16v Renault en Clio, Logan, Sandero y Duster, VR6 turbo en Bora, 1.6 turbo de 165 CV en 208 y 308, Ranger con V8 5.0, Hilux con V8. El resto sale de conocimiento general. Los CV del taller son estimados; el manejo sigue saliendo de `SUMA`
+- **Manejo:** `rinde` cambia cuánto suma cada pieza de motor según el auto (hasta 28 % en los primeros niveles, igual para todos en el 5). `mt` sale del motor puesto: si le ponés turbo a un aspirado, ahora tarda en cargar
+- **Sonido:** `sonidoDe` arma los datos para `vuelta`. Tres, cinco y ocho cilindros, V6, golpeteo gasolero (`di`), ralentí desparejo por levas (`le`), admisión (`ad`). Se fabrican de a una vuelta por cuadro (`pedirMotor`, `colaMotor`) y se guardan catorce. Todo es sintetizado, no hay grabaciones
+- Medido: la diferencia típica de espectro entre dos autos es de 5,7 dB; los más parecidos, 206 y Yaris, 1 dB
+- **Cuentavueltas:** `caraReloj` dibuja la escala y la zona roja de cada motor
