@@ -81,10 +81,11 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] Auto chocado resta reputación y arreglarlo es gratis; la reputación da puntaje en la revista y mejores sponsors, con descuentos y vinilos exclusivos (3.1)
 - [x] Los diez del nivel Barrio por piezas: Hatch '92, Uno, Corsa, Ka, Gol, Palio, Logan, Cuadrado '88, EcoSport y Partner (3.2)
 - [x] Faros y luces de tuneo con dibujo propio, y alerón del 208 pegado al techo (3.2)
-- [ ] Rehacer los otros 27 autos igual: después de Barrio van Argo, Cronos, Yaris y Fiesta
+- [x] El nivel Calle completo, más Argo y Fiesta, por piezas: Clio, 206, Escort, Sedán '95, Prisma, Cronos, Corolla, Yaris, Argo, Fiesta, Duster y Renegade (3.3)
+- [ ] Rehacer los otros 15: Bora, Civic, Focus, Cruze y Sandero (Picante); Hilux, Vento, 308, Polo, Ranger, Scirocco, Amarok, y los tres que quedan de los primeros (Cupé '98, Pick-up '94, Deportivo '99)
 
 ## Lo que falta, en orden
-- [ ] **Autos:** las trompas de Argo, Cronos, Yaris, Fiesta y 208 siguen más redondas que en el original; comparar uno por uno con su foto
+- [x] **Autos:** las trompas de Argo, Cronos, Yaris, Fiesta y 208 siguen más redondas que en el original; comparar uno por uno con su foto (rehechas en la 3.3)
 - [ ] **Autos:** corregir los que marque Matías en la lámina
 - [ ] **Público y peatones:** cuerpo, ropa y movimiento; siguen siendo de bloques
 - [ ] **Tránsito y estacionados:** que en la calle se vean los modelos nuevos

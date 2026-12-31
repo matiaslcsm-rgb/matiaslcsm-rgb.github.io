@@ -11,7 +11,7 @@ function pedirChapa(n){const o=window.CHAPAS&&CHAPAS[n];if(!o||o.c||CHPED.has(n)
  s.onload=()=>{try{if(!pl||!pl.car||CARS[pl.car.k==null?0:pl.car.k].n!=n||pl.car.md)return;if(mode=='menu')ponerAuto(true);else if((mode=='free'||mode=='race'&&cd>0)&&!ev.dos){const o={...pl};ponerAuto();for(const k of['x','y','z','h','vx','vz','v','w','yaw','st','sl','nit','mar','rev','name'])if(o[k]!==undefined)pl[k]=o[k];apoyar(pl)}}catch(e){console.warn(e)}};
  s.onerror=()=>{setTimeout(()=>CHPED.delete(n),4000)};document.body.append(s)}
 const CHD=new Map;
-function chapaDatos(n){let d=CHD.get(n);if(d!==undefined)return d;const o=window.CHAPAS&&CHAPAS[n];if(!o){CHD.set(n,null);return null}const M=o.m?{dy:0,...o.m}:M208,{q:CHQ,dy:CHDY,dz:CHDZ}=M,CHESC=2.3/32767*CHQ;
+function chapaDatos(n){let d=CHD.get(n);if(d!==undefined)return d;const o=window.CHAPAS&&CHAPAS[n];if(!o){CHD.set(n,null);return null}const M=o.m?{dy:0,...o.m}:M208,{q:CHQ,dy:CHDY,dz:CHDZ}=M,CHESC=(M.e||2.3)/32767*CHQ;
  const bin=(s,C)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new C(u.buffer)},
   geo=([p,mat,P,N,I])=>{const a=bin(P,Int16Array),n=bin(N,Int16Array),m=a.length/3,V=new Float32Array(m*3),U=new Float32Array(m*2),fr=2.4,vid=mat=='vidrio'||mat=='vidriofaro',top=p=='capo'||p=='techo';
    for(let i=0;i<m;i++){const x=V[i*3]=a[i*3]*CHESC,y=V[i*3+1]=a[i*3+1]*CHESC+CHDY*CHQ,z=V[i*3+2]=a[i*3+2]*CHESC+CHDZ*CHQ;

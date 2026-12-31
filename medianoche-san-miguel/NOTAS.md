@@ -212,3 +212,8 @@
 - Para sumar otro: ficha nueva, `armar.py`, y su nombre en `L` y `T` de index.html
 - Faros y luces de tuneo con dibujo propio (`dibujo` en carro.js): tira, ojos de ángel o ceja
 - Detalle: las piezas nuevas abren y caen igual que las del 208; los rivales usan la versión liviana
+
+## 3.3 · nivel Calle, Argo y Fiesta por piezas
+- `fichas.py`: `mk` arma una ficha desde la silueta de modelos.js; `c` le pone contornos con punta (`fP` faro, `cP` cola, `pP` parrilla, `tP` boca) y `luz='led'` da lupas con tira
+- Cada auto guarda su escala (`m.e`): los de más de 4,6 m se pasaban del límite
+- Los livianos se bajan todos a la vez (`AU` en index.html). Para sumar un auto: su nombre en `AU`
