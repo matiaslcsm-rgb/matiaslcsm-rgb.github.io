@@ -58,5 +58,18 @@ function ajustes(id){const el=$(id),S=save.ajT||0,sv=el.closest('.view')||el,sc0
   for(const[a,n]of ACC){if(!JOY0[a])continue;const L=joyDe(a),o=mk('div','opts');for(let i=0;i<2;i++){const oy=OYE.t=='j'&&OYE.a==a&&OYE.i==i,b=mk('button','tcb'+(L[i]!=null?' jyb':'')+(oy?' oye':'')+(!L.length&&!i&&JOY0[a].length?' falta':''),oy?'Apretá…':L[i]!=null?joyNom(L[i]):!L.length&&!i?'Sin botón':'—');if(L[i]!=null)b.dataset.b=L[i];b.disabled=!g;b.onclick=()=>oir('j',a,i,id);o.append(b)}caja(n,o)}
   fila('Zona muerta',[['Chica',.05],['Normal',.12],['Grande',.22]],'jz',0,.12);fila('Respuesta',[['Directa',1],['Normal',1.35],['Suave',1.8]],'jc',0,1.35);fila('Vibración',[['No',0],['Suave',.5],['Fuerte',1]],'jv',()=>temblar(.8,.6,250),1);fabrica('Volver al joystick de fábrica',()=>{save.jk={};delete save.jz;delete save.jc;delete save.jv})}
  if(S==3)fila('Gráficos',[['Auto',0],['Liviano',2],['Alto',1],['Ultra',3]],'cal',calidad);
- if(S==4){fila('Dirección',[['Suave',.8],['Normal',1],['Rápida',1.25]],'sen');fila('Daño',[['Sí',1],['No',0]],'dno',()=>{if(mode=='menu')ponerAuto(true)})}
+ if(S==4){for(const[k,t,d]of[['nom','Tu nombre','Vos'],['nom2','Segundo jugador','Jugador 2']]){const i=mk('input','nomi');i.type='text';i.maxLength=14;i.value=save[k]||'';i.placeholder=d;i.autocomplete='off';i.spellcheck=false;i.onchange=()=>{save[k]=limpiaNom(i.value);i.value=save[k];guardar();if(mode=='menu')$('rn2').textContent=(save.nom?save.nom+' · ':'')+rango(nivelDe(save.xp).n)};caja(t,i)}fila('Dirección',[['Suave',.8],['Normal',1],['Rápida',1.25]],'sen');fila('Daño',[['Sí',1],['No',0]],'dno',()=>{if(mode=='menu')ponerAuto(true)})}
  if(typeof masAjustes=='function')masAjustes(el,S);const b=$('bor');if(id=='aj'&&b)b.hidden=S!=4;sv.scrollTop=sc0}
+
+/* ---------- QUIÉN CORRE ----------
+   Antes de la primera carrera: el nombre y la dificultad. Quien ya venía jugando lo ve una sola vez. */
+const limpiaNom=t=>(t||'').replace(/[<>&"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,14),yo=()=>save.nom||'Vos',otroNom=()=>save.nom2||'Jugador 2',QUI={on:false,f:null};
+const DTX=['Rivales tranquilos que se equivocan. Premios un 20 % más bajos.','Parejo: hay que correr bien para ganar.','Van a fondo y te cierran. Premios un 30 % más altos.'];
+function quienAbrir(f){QUI.on=true;QUI.f=f;$('menu').hidden=true;$('qui').hidden=false;$('quin').value=save.nom||'';quienDif();if(!touch)setTimeout(()=>$('quin').focus(),60)}
+function quienDif(){botones('quid',DIF,(v,i)=>save.dif==i,(b,v)=>b.textContent=v.n,(v,i)=>{save.dif=i;quienDif();const b=$('quid').children[i];!touch&&b.focus()});$('quit').textContent=DTX[save.dif]}
+function quienListo(){if(!QUI.on)return;const n=limpiaNom($('quin').value);if(!n&&!PAD.on){$('quin').focus();$('quie').textContent='Poné un nombre o un apodo.';return}save.nom=n||'Corredor';$('quie').textContent='';QUI.on=false;$('qui').hidden=true;guardar();suena('elige',.4,.9,0,.25);const f=QUI.f;QUI.f=null;$('menu').hidden=false;menu();f&&f()}
+$('quio').onclick=quienListo;$('quin').oninput=()=>{$('quie').textContent=''};
+// mientras se escribe, el menú no escucha las letras
+addEventListener('keydown',e=>{const t=e.target,tx=t&&t.matches&&t.matches('input[type=text]');if(!QUI.on&&!tx)return;
+ if(tx){e.stopImmediatePropagation();if(e.code=='Enter'||e.code=='NumpadEnter'){e.preventDefault();QUI.on?quienListo():t.blur()}else if(e.code=='Escape'&&!QUI.on)t.blur();else if(QUI.on&&(e.code=='ArrowDown'||e.code=='Tab')){e.preventDefault();$('quid').children[save.dif].focus()}return}
+ e.stopImmediatePropagation();const D={ArrowLeft:-1,ArrowRight:1}[e.code];if(D){e.preventDefault();$('quid').children[clamp(save.dif+D,0,2)].click()}else if(e.code=='ArrowUp'){e.preventDefault();$('quin').focus()}else if(e.code=='ArrowDown'){e.preventDefault();$('quio').focus()}else if(e.code=='Enter'&&!e.repeat){e.preventDefault();quienListo()}},true);

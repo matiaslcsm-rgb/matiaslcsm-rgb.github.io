@@ -247,3 +247,10 @@
 ## 4.0 · cada tema en su momento
 
 - `radioMomento` en `musica.js`: 1 tranquilo (menú y manejo libre), 2 carrera, 3 pesado (duelos, picadas y persecuciones). La libre se reparte por emisora (`momDe`); la propia, por la marca `m` de cada tema. Hay una cola por momento, así no se repite hasta que pasaron todos. `save.mom` 0 = al azar
+
+## 4.1 · nombre, dificultad y rivales a tu altura
+
+- **Quién corre** (`QUI` en `controles.js`): nombre (`save.nom`, 14 letras) y dificultad antes de la intro. Quien ya jugaba lo ve una vez. `save.nom2` es el segundo jugador. Se cambia en Ajustes, Juego
+- **Rivales** (`nivelRivales`, `tuneoRival` en `carrera.js`): `gastado` suma la plata en piezas del auto y `nivGasto` la pasa a nivel de tuneo (0 a 5). Los rivales siguen el 80 % de lo que pasa el nivel de la zona. El auto que traen sube si el tuyo es de un nivel más alto. El ritmo se calcula con `zonaDe`: 70 % de la potencia que te sobra. Si no te sobra, es la cuenta de antes. La plata en estética mejora cómo se ven, no cuánto corren
+- Medido con piloto automático: de serie en la zona 1 los tres rivales tienen casi la misma potencia que el jugador; con el auto a full las carreras quedan a pocos segundos
+- **Pasar de tema:** botones `.ptm`, y la tecla M también en el menú
