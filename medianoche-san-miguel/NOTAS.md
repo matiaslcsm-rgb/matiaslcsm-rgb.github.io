@@ -28,6 +28,7 @@
 
 - Gente (3.6): `modelado/autos/gente.py` arma el cuerpo y escribe `gente.js`; `cuerpos.js` lo mueve en la placa de video (quieto, camina, brazos arriba, puño, aplaude, filma). Veredas en `pista.js`, público en `publico.js`
 - Desafíos del modo libre: `DES` en `libre.js`. `salto` usa una rampa (`rampaDib`) puesta en el medio de una cuadra larga: las rampas son inventadas, las calles no. `duelo` y `caza` arman su pista con `preparar` y el rival corre con `rival`; la dificultad está en `dueArma` y se mide contra el auto del jugador
+- **Italia, de D'Elía a Muñoz** (`ITALIA` e `italia` en `ciudad.js`), según fotos de día de Mapillary del 2 de diciembre de 2021. Los largos de cada frente son estimados; los dibujos del paredón (`GRAFI`) y los nombres son inventados. `DECK` y `MURG`: dónde van el deck y el paredón, en metros desde D'Elía. El resto de Italia y Charlone sigue con la fachada genérica
 
 ## Ideas
 

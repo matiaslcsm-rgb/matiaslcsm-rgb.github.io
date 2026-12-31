@@ -97,7 +97,7 @@ function rampaDib(R){const P=[],C=[],F=[],n=10,A=(t,v,y)=>{const x=R.x+R.dx*t-R.
 /* el rival de los duelos y las persecuciones: corre sobre su propia pista con la misma cabeza que en las carreras */
 const DUE={a:null,o:null,t:0,SA:null};
 function dueSaca(){if(DUE.a){quitar(DUE.a.car);const i=ai.indexOf(DUE.a);i>=0&&ai.splice(i,1)}DUE.a=DUE.o=null}
-function dueArma(d){dueSaca();const L=desEst(d)<3?desEst(d):2;if(!d.o){const e={t:'sprint',id:'q'+d.i,n:d.n,r:d.r,v:1,w:0,c:0,i:0,ab:true};d.o=preparar(e,0);SEG.forEach(s=>{s.on=true});d.o.bon=d.o.bon.filter(b=>b.ra);const f=d.o.S[Math.min(d.o.K-1,Math.round((d.o.sx+d.o.dist)/d.o.ds))];d.fx=f.x;d.fz=f.z}
+function dueArma(d){dueSaca();const L=desEst(d)<3?desEst(d):2;if(!d.o){const e={t:'sprint',id:'q'+d.i,n:d.n,r:d.r,v:1,w:0,c:0,i:0,ab:true};d.o=preparar(e,0);SEG.forEach(s=>{s.on=true});d.o.bon=d.o.bon.filter(b=>b.ra||b.dk);const f=d.o.S[Math.min(d.o.K-1,Math.round((d.o.sx+d.o.dist)/d.o.ds))];d.fx=f.x;d.fz=f.z}
  const o=d.o,q=CORR[d.q[L]],a=nuevo(autoRival(q[1],q[2],q[3],q[4],touch||save.cal==2)),cz=d.t=='caza',t=pl.car.C.top;a.name=q[0];a.lat=0;a.car.g.visible=true;
  ubicar(pl,o,o.sx-2,cz?0:-2.2);ubicar(a,o,o.sx+(cz?44+L*8:-2),cz?0:2.2);pl.lejos=0;a.sk=cz?[.7,.76,.83][L]:[.67,.78,.9][L];a.max=t*(cz?[.8,.85,.9][L]:[.82,.92,.99][L]);ai.push(a);DUE.a=a;DUE.o=o;DUE.c=(pl.car.C.acc*(cz?.8:[.72,.86,.97][L])-RIVAC)/.7;DA.cu=cz?1.2:3;DA.ap=0;DA.le=0;DA.L=L;camIni=true}
 // un paso del rival, prestándole la pista a las funciones de carrera

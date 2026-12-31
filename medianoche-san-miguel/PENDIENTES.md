@@ -91,11 +91,13 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [ ] **Autos:** corregir los que marque Matías en la lámina
 - [x] **Público y peatones:** cuerpo, ropa y movimiento propios (3.6)
 - [x] **Tránsito y estacionados:** en la calle se ven los modelos nuevos; los de muy lejos siguen simples (3.5)
-- [ ] **Ciudad:** Italia y Charlone cuadra por cuadra
+- [x] **Ciudad:** Italia, de D'Elía a Muñoz, con fotos reales: túnel de plátanos, paredón con grafitis, deck con lamparitas y frentes (3.7)
+- [ ] **Ciudad:** el resto de Italia y toda Charlone. No hay fotos libres (revisado en Mapillary, diciembre de 2026): sólo se ven las esquinas. Hace falta un video de Matías recorriéndolas
 - [x] **Modo libre:** cinco rampas de salto, tres duelos y tres persecuciones con tránsito (3.6)
 - [ ] **Balance:** ajustar intro, desafíos y dificultad con lo que diga alguien que juegue (hasta ahora los probó sólo el piloto automático)
 
 ## Necesita a Matías
+- [ ] Video caminando o en auto por Charlone y por Italia (de Alem a D'Elía), de día, celular horizontal
 - [ ] Qué temas de la radio nueva quedan y cuáles se sacan
 - [ ] Fotos de adentro de la plaza, el shopping y el hospital
 - [ ] Confirmar el original de los seis genéricos. Hoy: Hatch '92 = Civic, Cuadrado '88 = Fiat 125, Sedán '95 = Polo Classic, Pick-up '94 = Hilux vieja, Cupé '98 = 200SX, Deportivo '99 = Skyline
