@@ -164,7 +164,27 @@ function cartelito(e){$('pre').hidden=false;$('pre').innerHTML='<b></b><span></s
 /* ---------- FÍSICA DEL JUGADOR ---------- */
 // postes, semáforos y árboles de la vereda: si llegás hasta ahí, chocás
 function chocarPalos(o,r,cb){const vis=[];for(const a of[-2,2])for(const b of[-2,2]){const Z=ZONA.get(zk(o.x+a,o.z+b));if(!Z||!Z.on||vis.includes(Z))continue;vis.push(Z);for(const L of[Z.pal,Z.arb])if(L)for(const q of L){const dx=o.x-q.x;if(dx>2||dx<-2)continue;const dz=o.z-q.z;if(dz>2||dz<-2)continue;const d=Math.hypot(dx,dz)||.01,R=q.r+r*.92;if(d<R){o.x+=dx/d*(R-d);o.z+=dz/d*(R-d);CH.tipo=L==Z.arb?'arbol':'';cb(dx/d,dz/d);CH.tipo=''}}}}
-function chocarBorde(o,r,cb,t){if(r>0&&cb&&!t)chocarPalos(o,r,cb);if(r>0&&cb)chocarMuro(o,r,cb);const n=cerca(o.x,o.z,t==null?activos:t?abajo:arriba);if(!n.s)return;const lim=(fondo(n.s,o.x,o.z)>.02?.05:n.s.w&&n.s.w.bel==2?.25:1.7)-r,d=n.d,X=n.cx,Z=n.cz;if(d>lim){if(!t&&enLibre(o.x,o.z)){if(r>0)chocarObst(o,r,cb);return}n.cx=X;n.cz=Z;const D=Math.hypot(o.x-n.cx,o.z-n.cz)||1,nx=(n.cx-o.x)/D,nz=(n.cz-o.z)/D,k=d-lim;o.x+=nx*k;o.z+=nz*k;cb&&cb(nx,nz)}}
+/* La calle termina donde hay algo de verdad: el edificio, el paredón o la reja. La vereda entera es para usar.
+   Adentro del corredor de siempre (hasta 1,7 m del cordón) no se prueba nada, así las pistas quedan como estaban. */
+const AFUERA=13;// si no hay nada construido, hasta acá se puede ir
+function tocaAlgo(x,z,r){let B=null;const da=(m,nx,nz,ad)=>{if(!B||m>B.m)B={m,nx,nz,ad}},vis=[];
+  for(const a of[-r,r])for(const b of[-r,r]){const L=EG.get(Math.floor((x+a)/EDG)*4096+Math.floor((z+b)/EDG));if(L)for(const e of L){if(vis.includes(e))continue;vis.push(e);const R=e.rad||(e.rad=Math.max(...e.p.map(q=>Math.hypot(q.x-e.x,q.z-e.z))));if(Math.abs(e.x-x)>R+r||Math.abs(e.z-z)>R+r)continue;let bd=1e9,px=0,pz=0;const P=e.p;for(let i=0,j=P.length-1;i<P.length;j=i++){const A=P[j],C=P[i],dx=C.x-A.x,dz=C.z-A.z,t=clamp(((x-A.x)*dx+(z-A.z)*dz)/(dx*dx+dz*dz||1),0,1),X=A.x+dx*t,Z=A.z+dz*t,d=Math.hypot(x-X,z-Z);if(d<bd){bd=d;px=X;pz=Z}}const ad=dentro(P,x,z);if(!ad&&bd>=r)continue;const k=ad?-1:1;da(ad?bd+r:r-bd,(x-px)/(bd||1)*k,(z-pz)/(bd||1)*k,ad)}}
+  const seg=(m)=>{const u=clamp((x-m.x)*m.dx+(z-m.z)*m.dz,0,m.l),ex=x-m.x-m.dx*u,ez=z-m.z-m.dz*u,d=Math.hypot(ex,ez)||.001,R=r+(m.r||0);if(d<R)da(R-d,ex/d,ez/d)};
+  const zs=[];for(const a of[-3,3])for(const b of[-3,3]){const Z=ZONA.get(zk(x+a,z+b));if(!Z||!Z.on||zs.includes(Z))continue;zs.push(Z);for(const m of Z.sol)if(Math.abs(m.x-x)<9&&Math.abs(m.z-z)<9)seg(m)}
+  if(trk&&trk.cim)for(const m of trk.cim)if(Math.abs(m.x-x)<4&&Math.abs(m.z-z)<4)seg(m);
+  if(PUB.on&&PUB.sol)for(const m of PUB.sol)if(Math.abs(m.x-x)<4&&Math.abs(m.z-z)<4)seg(m);return B}
+function chocarFrente(o,r,cb,d,lim,X,Z){let c=tocaAlgo(o.x,o.z,r);const D=Math.hypot(o.x-X,o.z-Z)||1,lx=(X-o.x)/D,lz=(Z-o.z)/D;
+  // primero se prueba correrlo hacia la calle: los frentes desparejos y los pilares no lo clavan
+  if(c){let k=.06,ok=false;for(;k<=.9;k+=.06)if(d-k<=lim||!tocaAlgo(o.x+lx*k,o.z+lz*k,r)){ok=true;break}
+    if(ok){o.x+=lx*k;o.z+=lz*k;cb(lx,lz)}else for(let i=0;i<3&&c;i++){o.x+=c.nx*(c.m+.01);o.z+=c.nz*(c.m+.01);cb(c.nx,c.nz);c=tocaAlgo(o.x,o.z,r)}}
+  else if(d>AFUERA-r){const k=d-AFUERA+r;o.x+=lx*k;o.z+=lz*k;cb(lx,lz)}}
+// calles donde el borde sigue siendo el de siempre: el bajo nivel, los pasajes por adentro de un edificio, los bolardos y las vías
+const bordeFijo=(s,x,z)=>s.w&&(s.w===TUN||s.w.paseo||s.w.adn||s.w.bel==2)||fondo(s,x,z)>.02||dVia(x,z)<7;
+function chocarBorde(o,r,cb,t){if(r>0&&cb&&!t)chocarPalos(o,r,cb);if(r>0&&cb)chocarMuro(o,r,cb);const n=cerca(o.x,o.z,t==null?activos:t?abajo:arriba);if(!n.s)return;const S=n.s,d=n.d,X=n.cx,Z=n.cz,lim=(fondo(S,o.x,o.z)>.02?.05:S.w&&S.w.bel==2?.25:1.7)-r;if(d<=lim)return;if(!t&&enLibre(o.x,o.z)){if(r>0)chocarObst(o,r,cb);return}
+  if(!t&&!bordeFijo(S,o.x,o.z)){if(cb){chocarFrente(o,r,cb,d,lim,X,Z);return}
+    // la cámara: se acerca al auto hasta salir de la pared
+    let k=1;while(k>.15&&enEdif(o.x,o.z)){k-=.07;o.x=lerp(pl.x,o.x,.93);o.z=lerp(pl.z,o.z,.93)}return}
+  const D=Math.hypot(o.x-X,o.z-Z)||1,nx=(X-o.x)/D,nz=(Z-o.z)/D,k=d-lim;o.x+=nx*k;o.z+=nz*k;cb&&cb(nx,nz)}
 // adentro de una plaza se choca con troncos, monumentos y edificios
 function chocarObst(o,r,cb){const da=(x,z,R)=>{const dx=o.x-x,dz=o.z-z,d=Math.hypot(dx,dz)||.01;if(d<R+r){o.x+=dx/d*(R+r-d);o.z+=dz/d*(R+r-d);cb&&cb(dx/d,dz/d)}};for(const q of OBST)if(Math.abs(q.x-o.x)<9&&Math.abs(q.z-o.z)<9)da(q.x,q.z,q.r);const vis=new Set;for(const a of[-3,3])for(const b of[-3,3]){const Z=ZONA.get(zk(o.x+a,o.z+b));if(!Z||!Z.on||vis.has(Z))continue;vis.add(Z);for(const q of Z.arb)if(Math.abs(q.x-o.x)<2&&Math.abs(q.z-o.z)<2){CH.tipo='arbol';da(q.x,q.z,q.r);CH.tipo=''}}
   for(const b of EG.get(Math.floor(o.x/EDG)*4096+Math.floor(o.z/EDG))||[]){let bd=1e9,px=0,pz=0;const P=b.p;for(let i=0,j=P.length-1;i<P.length;j=i++){const A=P[j],B=P[i],dx=B.x-A.x,dz=B.z-A.z,l=dx*dx+dz*dz||1,t=clamp(((o.x-A.x)*dx+(o.z-A.z)*dz)/l,0,1),x=A.x+dx*t,z=A.z+dz*t,d=Math.hypot(o.x-x,o.z-z);if(d<bd){bd=d;px=x;pz=z}}const ad=dentro(P,o.x,o.z);if(!ad&&bd>=r)continue;const k=ad?-1:1,nx=(o.x-px)/(bd||1)*k,nz=(o.z-pz)/(bd||1)*k,m=ad?bd+r:r-bd;o.x+=nx*m;o.z+=nz*m;cb&&cb(nx,nz)}}
@@ -178,7 +198,7 @@ const LF=1.32,LR=1.3,AGA=41,DER=.115,goma=x=>Math.sin(1.45*Math.atan(1.885*x)),C
 const FMAR=[0,1,.76,.58,.45,.36,.3],fuerzaA=r=>{let i=1;while(i<6&&r>CAJA[i]*.97)i++;return FMAR[i]};
 function caja6(c,vf,gas,dt,top){const v=Math.abs(vf);c.corteM=Math.max(0,c.corteM-dt);if(c.eng&&c.corteM<=0){c.eng=0;if(c==pl&&gas){suena('cambio',.26,.86);patada(7);c.vcab-=.22}}c.esp=Math.max(0,(c.esp||0)-dt);if(vf<1)c.mar=1;else if(!c.aire&&c.esp<=0){if(v>CAJA[c.mar]*top*.965&&c.mar<6&&gas){c.mar++;const cj=c.car.tu?c.car.tu.cj||0:0;c.corteM=[.46,.4,.34,.28,.22,.16][niv5(cj)];c.esp=c.corteM+.2;c.eng=1;if(c==pl){c.fuego=.1+.03*cj;soplo(cj);patada(11);c.vcab-=.34;temblar(.35,.4,70);c.camb=.28}else c.fuego=.1}else if(c.mar>1&&v<CAJA[c.mar-1]*top*(gas?.7:.78)){c.mar--;c.esp=.25;if(c==pl&&!gas)c.rev=Math.min(1,c.rev+.16)}}
   const r=clamp(v/(CAJA[c.mar]*top)+(gas&&c.mar==1?Math.max(0,.45-v*.045):0),.16,1.04);c.rev+=(r-c.rev)*(1-Math.exp(-dt*(c.corteM>0?7:18)));return c.corteM>0?0:.88+.24*Math.sin(Math.PI*clamp(c.rev,.1,1)**1.15)}
-const sobreVereda=(c,x,z)=>{const n=cerca(x,z,c.tun?abajo:arriba);return n.s&&n.d>0&&n.d<3&&fondo(n.s,x,z)<.02?.13:0};
+const sobreVereda=(c,x,z)=>{const n=cerca(x,z,c.tun?abajo:arriba);return n.s&&n.d>0&&(n.d<3||n.d<12&&!enLibre(x,z))&&fondo(n.s,x,z)<.02?.13:0};
 function manejar(c,dt){const go=mode=='race'||mode=='free';let steer=clamp((inp.r-inp.l+inp.s)*save.sen,-1,1),gas=touch?(inp.b?0:1):inp.g,brk=inp.b,hb=inp.h;if(!go){gas=0;brk=1;hb=0;steer=0;if(mode=='end'){const o=trk,v=Math.max(0,c.v),q=o&&!c.lejos?o.at(c.idx+Math.round((5+v*.3)/o.ds)):null;if(q){steer=clamp(-angd(Math.atan2(q.x-c.x,q.z-c.z)-c.h)*2.4,-.8,.8)}const queda=o&&o.ab?Math.max(8,o.len-14-c.idx*o.ds):95;brk=v>4?clamp(v*v/(2*Math.min(queda,95))/(24*c.car.C.fre),.5,1.25):.45}}frenada(c,brk,Math.abs(c.v),dt);
   const v0=Math.hypot(c.vx,c.vz);c.st+=clamp(steer-c.st,-dt*(Math.abs(steer)<Math.abs(c.st)?10:7*(c.car.C.di||1)),dt*(Math.abs(steer)<Math.abs(c.st)?10:7*(c.car.C.di||1)));const nit=inp.n&&c.nit>0&&c.v>4&&go&&!!c.car.C.ni;c.nitOn=nit;if(nit)c.nit=Math.max(0,c.nit-dt*.27/c.car.C.cap);
   piso(c,dt);const n=2;for(let i=0;i<n;i++)rodar(c,dt/n,gas,brk,hb,nit,go);

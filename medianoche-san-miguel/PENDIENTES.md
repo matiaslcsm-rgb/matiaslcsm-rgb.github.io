@@ -99,6 +99,8 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] **Menú con gama fija:** celeste, dorado, verde y rojo; ya no cambia con el neón del auto (3.8)
 - [x] **Ajustes:** sonido por separado, teclas y joystick a elección, también desde la pausa (3.8)
 - [ ] **Pasar a un motor:** Matías lo quiere. Se decidió seguir acá mientras se agrega contenido; conviene migrar si se vende en Steam o consolas, si él quiere editar a mano o si la PC no alcanza
+- [x] **Paredes invisibles en las veredas:** el auto choca sólo con edificios, paredones, rejas, vallas, árboles y postes (3.9)
+- [x] **Tu música:** cada uno carga sus canciones y quedan en su compu (3.9). La playlist de Matías es de temas comerciales: no va ni en git ni en el zip
 
 ## Necesita a Matías
 - [ ] Probar los controles nuevos con un joystick de verdad (se probó con uno simulado)

@@ -237,3 +237,9 @@
 - **Gama** (`GAMA` en `controles.js` y `:root` en `index.html`): celeste para elegir y navegar, dorado para plata y premios, verde para mejoras, rojo para lo malo. `--neo` ya no depende del auto
 - **Controles** (`controles.js`): `ACC` acciones, `TEC0` y `JOY0` valores de fábrica, `save.tec` y `save.jk` sólo lo cambiado. Una tecla nunca queda en dos acciones. Los ejes se guardan como `a:eje:reposo:tope`, así entran pedales. Las flechas, Enter y Esc siempre mueven el menú; el segundo jugador sigue con teclas fijas (`KEY2`)
 - **Sonido:** `au.dir` choques y gomas, `au.vM` motores, `au.vC` ciudad, `au.vN` menú; `au.eM`, `au.eE` y `au.eN` son sus envíos al eco. `save.vo` guarda los volúmenes
+
+## 3.9 · colisiones reales y música propia
+
+- **Colisiones** (`chocarFrente`, `tocaAlgo` en `carrera.js`): hasta 1,7 m del cordón no se prueba nada (el corredor de siempre); de ahí en más se choca contra los polígonos de los edificios (`EG`), los paredones y rejas dibujados (`Z.sol`, los anota `solido`), los cierres de chapa (`trk.cim`) y las vallas del público (`PUB.sol`). Primero se corre el auto hacia la calle, para que los frentes desparejos no lo claven. Si no hay nada, el límite es `AFUERA` (13 m). `bordeFijo`: dónde sigue el límite viejo (bajo nivel, pasajes, bolardos y vías). Las defensas de las curvas (`MURO`) fueron contra la línea de edificación
+- Medido con 440 tiros contra veredas y esquinas: los choques sin nada visible cerca bajaron de 89 % a 2 % en cuadras y de 67 % a 1 % en esquinas
+- **Tu música** (`PROPIA` en `musica.js`): emisora con archivos del jugador, guardados en IndexedDB (`smu-musica`). No subir temas comerciales al repositorio
