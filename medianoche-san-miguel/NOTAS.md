@@ -294,3 +294,10 @@
 - Un especulador sin nada de nitro antes del final no puede seguir a un auto de Leyenda: conserva el de alcance si lo dejás a más de 32 m.
 - `save.riv` guarda el mano a mano. Se ve en el cartel de largada y en Guía, Corredores.
 - Pruebas: rv.py (estilos), rvz.py (distancias en la zona 5), /tmp/balj.py (dificultad contra la versión anterior).
+
+## 4.7 · estacionados de una mano y editor, segunda vuelta
+- **Estacionados:** `w.est` en ciudad.js. Mano única, a la derecha; doble mano, un solo lado, el mismo en toda la calle (sale del nombre). Dos lados en cerca del 10 % de las cuadras y ninguno en otras. Belgrano e Italia quedan como en las fotos. Lo pidió Matías, que conoce la ciudad; no se encontró una norma publicada del municipio. Si dice qué calles van distinto, se agregan por nombre.
+- **Objetos nuevos:** pasacalle (zona 2, $500), obra (zona 3, $800), puesto de feria (zona 4, $1.000), colectivo (zona 5, $2.000). Los macizos de cuatro lados salen de `edCaja`; los que llevan texto, de `EDTX`. El dibujo está en `edDibujoMas`.
+- **Huecos:** cada objeto guarda también su medio largo (`m`), porque el colectivo y la fila de puestos ocupan más de un auto.
+- **Clima y rivales por pista:** `p.w` (sin definir: se elige antes de correr) y `p.ri` (zona de los corredores). Viajan en el código; los códigos viejos siguen andando. `climaDe(e)` reemplaza a `save.rw` en récords y fantasma.
+- El aviso de "te cierra" ya no sale en la largada.

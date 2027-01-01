@@ -433,7 +433,11 @@ W.forEach(w=>{const m=media(w),d=Math.hypot(m.x,m.z);w.cen=d<470;w.adoq=/Charlon
   // avenida de dos calzadas: la melliza va al lado, en sentido contrario
   w.gem=0;if(w.mano&&w.av){const q=sobre(w,w.len/2);for(const v of W)if(v!==w&&v.name==w.name&&v.mano&&!w.gem)for(let u=0;u<=v.len;u+=5){const p=sobre(v,u),la=((p.z-q.z)*q.dx-(p.x-q.x)*q.dz)*w.mano,al=(p.x-q.x)*q.dx+(p.z-q.z)*q.dz;if(Math.abs(al)<4&&la<-3.5&&la>-24&&(p.dx*q.dx+p.dz*q.dz)*v.mano*w.mano<-.85){w.gem=-la;break}}}
   // de qué lados se estaciona: +1 es la derecha de (dx,dz)
-  w.est=[-1,1].filter(s=>w!==TUN&&!w.paseo&&w.t!='living_street'&&w.len>34&&(w.gem?s==w.mano&&hash(w.i,30)<.6:w.bus?s!=w.mano:w.cen&&w.name=='Paunero'?s==w.mano:w.av&&!w.mano?hash(w.i,s+30)<.62:w.cen||hash(w.i,s+30)<.5));if(w.bel!=null&&w.bel<4){w.est=[[-1],[-1,1],[1],[-1,1]][w.bel];w.obl=[[-1],[-1],[],[-1,1]][w.bel]}});
+  // casi siempre de una sola mano: la derecha si es mano única; en doble mano, la misma a lo largo de toda la calle.
+  // Algunas cuadras tienen de los dos lados y otras ninguno. Belgrano e Italia quedan como en las fotos.
+  w.est=(()=>{if(w===TUN||w.paseo||w.t=='living_street'||w.len<=34)return[];const g=hash(w.i,30),L=w.mano||(hash([...w.name].reduce((s,c)=>(s*31+c.charCodeAt(0))%9973,7),5)<.5?1:-1);
+   if(w.ita)return[-1,1];if(w.gem)return g<.6?[w.mano]:[];if(w.bus)return[-w.mano];if(w.cen&&w.name=='Paunero')return[w.mano||L];
+   const dos=w.cen?.14:w.av?.16:.09,nada=w.cen?.04:w.av?.16:.24;return g<dos?[-1,1]:g>1-nada?[]:[L]})();if(w.bel!=null&&w.bel<4){w.est=[[-1],[-1,1],[1],[-1,1]][w.bel];w.obl=[[-1],[-1],[],[-1,1]][w.bel]}});
 // qué tan honda es la dársena: a 45 grados entra el auto casi entero
 const prof=(w,s)=>w.obl&&w.obl.includes(s)?4.1:BAHIA,fila=(w,s,v)=>w.obl&&w.obl.includes(s)?prof(w,s)+.8:v;
 const AUTOCOL=[[.62,.63,.63],[.62,.63,.63],[.4,.41,.42],[.4,.41,.42],[.07,.075,.08],[.07,.075,.08],[.16,.17,.19],[.36,.05,.045],[.07,.12,.28],[.3,.28,.24],[.1,.17,.13]];

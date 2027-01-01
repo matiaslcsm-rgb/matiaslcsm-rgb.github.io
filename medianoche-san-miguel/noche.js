@@ -22,12 +22,13 @@ Paraguas:pj('pr'),Banquina:pj('ar'),Peaje:pj('ci'),
 Zurda:pj('ar',{er:2}),Reloj:pj('pr'),Madruga:pj('es')};
 /* lo que hace cada estilo, encima del manejo de rival(). gap: metros que te lleva. Devuelve por cuánto multiplicar la velocidad */
 function estiloVel(a,G,gap,av,pv,dt){let k=1;if(G.e=='es'){a.nt??=G.j?8:6.5;a.niF=0;if(av<.73){if(gap>-7&&gap<70)k=.965}else if(pv>40&&a.nt>0&&a.v>22&&!(a.sus>0)){a.niF=1;a.nt-=dt;k=1.075;estAviso(a,'n',a.name+' larga el nitro que se guardó')}}return k}
-function estiloLado(a,G,gap,h,dt){if(G.e!='ci'||pl.lejos||a.done||mode!='race')return;a.cT=(a.cT||0)-dt;if(gap<5||gap>(G.j?30:24)||pl.v<a.v-4){a.cie=0;return}if(a.cie)a.to=a.cie.o;if(a.cT>0)return;const D=dif(),x=clamp(pl.off,-h,h);a.cT=(G.j?.36:.55)*(D.bl>1?.8:D.bl?1:1.7);a.cie={o:D.bl?x:x*.6};if(Math.abs(x-a.off)>1.1&&gap<16)estAviso(a,'c',a.name+' te cierra: amagá y pasalo por el otro lado')}
+function estiloLado(a,G,gap,h,dt){if(G.e!='ci'||pl.lejos||a.done||mode!='race'||time<4)return;a.cT=(a.cT||0)-dt;if(gap<5||gap>(G.j?30:24)||pl.v<a.v-4){a.cie=0;return}if(a.cie)a.to=a.cie.o;if(a.cT>0)return;const D=dif(),x=clamp(pl.off,-h,h);a.cT=(G.j?.36:.55)*(D.bl>1?.8:D.bl?1:1.7);a.cie={o:D.bl?x:x*.6};if(Math.abs(x-a.off)>1.1&&gap<16)estAviso(a,'c',a.name+' te cierra: amagá y pasalo por el otro lado')}
 const estPaso=a=>{if(perDe(a).e=='ar'&&Math.hypot(a.x-pl.x,a.z-pl.z)<80)estAviso(a,'p',a.name+' se pasó de largo')};
 function estAviso(a,k,s){if(mode!='race'||a['av'+k]||avisoT>0||a===(typeof DUE!='undefined'&&DUE.a))return;a['av'+k]=1;avisar(s,2.1)}
 /* quiénes corren: los de la zona, siempre los mismos y en el mismo auto. Cambia quién sale adelante */
 const ZCOR=z=>[5,6,7].map(i=>i+z*3);
-function zonaCorre(e,zAu){if(!e.rapida)return e.c||0;if(e.z!=null)return clamp(e.z,0,4);const m=/^r(\d)\./.exec(e.id||'');return m?+m[1]:zAu}
+const climaDe=e=>e.cl??save.rw;// una pista propia puede traer su clima
+function zonaCorre(e,zAu){if(e.mia)return e.cz!=null&&capAb(e.cz)?e.cz:zAu;if(!e.rapida)return e.c||0;if(e.z!=null)return clamp(e.z,0,4);const m=/^r(\d)\./.exec(e.id||'');return m?+m[1]:zAu}
 // mano a mano con cada uno: [le ganaste, te ganó]
 const manoA=n=>(save.riv||{})[n]||[0,0],manoTx=n=>{const[g,p]=manoA(n);return!(g+p)?'Primera vez':!g?(p>1?'Te ganó las '+p:'Te ganó la única'):!p&&g>1?'Le ganaste las '+g:'Le ganaste '+g+' de '+(g+p)};
 function manoAnota(Q){const i=Q.findIndex(q=>q.me),R=save.riv=save.riv||{};Q.forEach((q,j)=>{if(q.me||!PERS[q.n])return;const m=R[q.n]=[...manoA(q.n)];m[j>i?0:1]++});guardar()}
@@ -45,7 +46,7 @@ function jefeCam(dt){if(INT.fin)JEF.t+=dt||.016;const a=INT.fin?pl:ai[0],k=clamp
 
 /* ---------- FANTASMA ----------
    Guarda por dónde pasaste en tu récord de cada pista (diez puntos por segundo) y lo muestra como un auto de luz. */
-const FAN={L:null,R:[],t:0,c:null,j:0,d:null},claveP=e=>e.id+(e.rapida?save.rd+''+save.rw:''),FANM=new T.MeshBasicMaterial({color:0x37d6ff,transparent:true,opacity:.13,depthWrite:false,blending:T.AdditiveBlending});
+const FAN={L:null,R:[],t:0,c:null,j:0,d:null},claveP=e=>e.id+(e.rapida?save.rd+''+climaDe(e):''),FANM=new T.MeshBasicMaterial({color:0x37d6ff,transparent:true,opacity:.13,depthWrite:false,blending:T.AdditiveBlending});
 const fanUsa=e=>trk&&e.t!='picada'&&e.t!='derrape'&&!e.azar&&!e.dia&&!e.dos&&!e.edp;
 function fanIni(e){fanFin();FAN.R=[];FAN.t=0;FAN.j=0;FAN.L=null;if(!fanUsa(e)||save.fan===0)return;try{const s=localStorage.getItem('smuf.'+claveP(e));if(!s)return;const o=JSON.parse(s),V=o.d.split(' ').map(v=>parseInt(v,36)),P=[];let q=[0,0,0,0,0];for(let i=0;i+4<V.length;i+=5){q=q.map((v,k)=>v+V[i+k]);P.push([q[0]/20,q[1]/20,q[2]/20,q[3]/100,q[4]/5])}if(P.length<20||!CARS[o.k])return;FAN.L=P;
   FAN.c=makeCar(o.k,'#888888',NEON[save.n],{},true);FANM.color.set(NEON[save.n]);FAN.c.g.traverse(m=>{if(m.isMesh)m.material=FANM;else if(m.isSprite||m.isPoints)m.visible=false});for(const k of['bm','br'])if(FAN.c[k])FAN.c[k].visible=false;FAN.c.hal&&FAN.c.hal.forEach(h=>h.visible=false);FAN.c.fl&&FAN.c.fl.forEach(h=>h.visible=false);FAN.c.g.visible=false}catch(e){fanFin()}}
