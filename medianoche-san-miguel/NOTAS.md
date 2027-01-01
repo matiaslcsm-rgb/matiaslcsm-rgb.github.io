@@ -308,3 +308,10 @@
 - Manejo libre: dieciséis vehículos fijos (`TODOS`) y cada uno sale donde le corresponde (`vaPor`). Los camiones prefieren avenidas.
 - Sonido: murmullo en el centro, grillos y perros en los barrios, camiones lejos en la ruta, bocina de tren cerca de las vías. Va por el volumen de ciudad y baja con la velocidad y la lluvia.
 - No se encontraron datos del alumbrado por zona: las luces quedaron como estaban.
+
+## 4.9 · entregas y seguir al colectivo
+- Siete desafíos nuevos en libre.js (`DES`, siempre al final: el índice es la clave de `save.des`). Cuatro entregas (`envio`) y tres de seguir al colectivo (`bondi`).
+- Entregas: paradas como parte del recorrido (`p`), frenar a menos de 25 km/h a 9 m de la luz, +3 s por golpe. `og` es el tiempo de oro, medido con el piloto automático; plata 1,3 y bronce 1,75 veces.
+- Colectivo: va en `tran` con la marca `bo` (no usar `f`: es de los autos que vuelan). Recorre hasta 680 m, frena en paradas y por el tránsito. Cuenta el porcentaje del viaje entre 6 y 32 m.
+- Los puntos de desafío que caían encima de una carrera quedaban tapados: ahora se corren hasta un lugar libre.
+- Prueba: en.py.

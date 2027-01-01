@@ -112,6 +112,7 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] **Plata de las pistas propias:** pagan según los metros, sin piso (4.5)
 - [x] **Editor, segunda vuelta:** pasacalle, obra, puesto de feria y colectivo; clima y rivales por pista (4.7)
 - [ ] **Editor, más adelante:** pasar por adentro del shopping y la feria
+- [x] **Desafíos nuevos en el manejo libre:** entregas y seguir al colectivo (4.9)
 - [x] **Cada zona distinta:** tránsito, gente, persianas, camiones y sonido de ambiente (4.8)
 - [x] **Estacionados de una sola mano** en la mayoría de las calles (4.7). Falta que Matías diga qué calles van distinto
 - [x] **Rivales con personalidad:** tres por zona con auto y estilo fijos, mano a mano guardado (4.6)

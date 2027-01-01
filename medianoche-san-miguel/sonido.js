@@ -104,7 +104,7 @@ function nota(t,dur,type,fr,vol,to,dst){if(!AC)return;const g=AC.createGain();g.
 const tono=(f,d)=>{if(!AC)return;const t=AC.currentTime;nota(t,d+.06,'triangle',f,.16);nota(t,d*.6+.03,'sine',f*2,.07);nota(t,.02,'n',3000,.05)};
 // cambio de marcha: golpe de caja y contraexplosión
 const soplo=(k=0)=>{suena('cambio',.42);if(pl.rev>.7)suena('explo',.22+.13*k,rz(.9,1.15),0,.6)};
-let golT=-9;const golpe=(h,q,pan=0)=>{impacto(h);if(h>6&&mode=='race'&&reloj-golT>.6){golT=reloj;pl.gol=(pl.gol||0)+1}if(!AC)return;// el escalón lo da la velocidad del golpe; adentro de cada escalón también cambian el volumen y el tono
+let golT=-9;const golpe=(h,q,pan=0)=>{impacto(h);if(h>6&&(mode=='race'||mode=='free'&&DA.on)&&reloj-golT>.6){golT=reloj;pl.gol=(pl.gol||0)+1}if(!AC)return;// el escalón lo da la velocidad del golpe; adentro de cada escalón también cambian el volumen y el tono
  const N=h<4?0:h<8?1:h<14?2:h<22?3:4,u=clamp((h-[1.5,4,8,14,22][N])/[2.5,4,6,8,16][N],0,1),vol=[.28,.45,.68,.88,1][N]+[.17,.2,.18,.12,.1][N]*u,to=[1.12,1.08,1.04,1,.95][N]-.1*u;if(q=='arbol'&&N>0)suena('arbol',vol,to,pan,.4);suena('n'+N,q=='arbol'?vol*.55:vol,q=='auto'?to*.94:to,pan,[.12,.2,.35,.5,.65][N])
  // el golpe tapa la música un instante
  if(h>8){const t=AC.currentTime,g=au.pat.gain;g.cancelScheduledValues(t);g.setTargetAtTime(clamp(1-h*.03,.25,.8),t,.01);g.setTargetAtTime(1,t+.16,.35)}};
