@@ -104,3 +104,19 @@ for n,k in {'Corolla':dict(crp=1,tira=[9,.011,'cromo',None]),'Cruze':dict(crp=1,
   'Polo':dict(crp=1),'Yaris':dict(crp=1,tira=[.62,.013,'cromo',.40]),'Duster':dict(crp=1,tira=[.70,.020,'plastico',.36]),'Hilux':dict(crp=1),'Amarok':dict(crp=1),'Spin':dict(barrac=1,tira=[.62,.013,'cromo',.40]),
   "Cupé '98":dict(tira=[.73,.040,'rojov',None]),"Deportivo '99":dict(tira=[.75,.045,'negro',None]),'Uno':dict(tira=[.60,.014,'plastico',.16]),'Gol':dict(tira=[.60,.012,'plastico',.16]),
   'EcoSport':dict(tira=[.60,.020,'plastico',.30]),'Sandero':dict(tira=[.60,.013,'plastico',.32]),'Argo':dict(tira=[.62,.014,'plastico',.32]),'Fiesta':dict(crp=1,tira=[.60,.013,'plastico',.30]),'Partner':dict(tira=[.56,.016,'plastico',.30])}.items(): c(n,**k)
+
+# ---------- siluetas de los sedanes, medidas sobre fotos de costado (1/1/2027): dónde nace el parabrisas, caída del techo y largo de la cola ----------
+def sil(n,pa,h,cab,**k):
+    F[n]['MED'][4:6]=[F[n]['MED'][4],pa]; F[n].update(h=h,cab=cab,**k)
+sil("Cronos",.19,[.77,.95,1.05,.985,1.16,1.15],[.43,.96,.84],crown=.052,mar=.022,div=.17,cv=.27,vq=[.10,.06],nerv=[.84,.012])
+sil("Corolla",.31,[.755,.94,1.04,.965,1.12,1.075],[.40,1.12,.90],crown=.050,mar=.020,div=.20,cv=.26,vq=[.10,.10],nerv=[.80,.009])
+sil("Vento",.39,[.76,.88,.985,.955,1.105,1.095],[.53,1.17,.68],crown=.048,mar=.022,div=.19,cv=.19,vq=[.14,.04],nerv=[.84,.010])
+sil("Cruze",.33,[.76,.93,1.03,.985,1.13,1.135],[.28,1.36,1.02],crown=.058,mar=.020,div=.24,cv=.27,vq=[.10,.22],nerv=[.84,.016],vmin=.45)
+sil("Prisma",.24,[.80,.95,1.05,.985,1.12,1.10],[.40,.97,.72],crown=.050,mar=.024,div=.15,cv=.24,vq=[.12,.06],nerv=[.80,.010])
+sil("Bora",.37,[.75,.87,.965,.93,1.05,1.035],[.50,1.03,.64],crown=.048,mar=.026,div=.17,cv=.18,vq=[.16,.05])
+sil("Logan",.28,[.82,.94,1.03,.965,1.08,1.07],[.44,.86,.64],crown=.055,mar=.030,cv=.20,vq=[.16,.06])
+# al resto también le faltaba vidrio: techo menos abombado de costado y marco más fino
+for n,a in F.items():
+    if 'mar' in a or a.get('caja') or a.get('furgon'): continue
+    viejo=a.get('hom',1.)<.6
+    a['crown']=a.get('crown',.07)-(.010 if viejo or 'crown' in a else .016); a['mar']=.028 if viejo else .025; a['h'][3]-=.008 if viejo else .014

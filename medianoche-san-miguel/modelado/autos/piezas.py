@@ -39,7 +39,7 @@ def media(l,lado,y0=-.5,y1=3): # semiplano a un lado de la línea z=l(y)
 vq=A['vq']; zV0=zT+dl+.10+vq[0]; zV1=zT+dt+.10+vq[1]
 if SED: zV0=max(zC8+vq[0]*.55,zr-RA*A.get('vmin',9)); zV1=zC11+vq[1]*.5
 yV0,yV1=float(bel(zV0)),float(roj(zV1)); lV=lambda y:zV0+(zV1-zV0)*(y-yV0)/(yV1-yV0)
-DLO=REG.buffer(-.034)
+DLO=REG.buffer(-A.get('mar',.034))
 VID=DLO.intersection(media(lV,1)); sB=.030
 p5=A['p']==5; SB=(.030 if p5 else .034)
 vid_d=suaviza(VID.intersection(media(lambda y:lB(y)+SB,1)),.018); vid_2=suaviza(VID.intersection(media(lambda y:lB(y)-SB,-1)),.02)
@@ -217,6 +217,10 @@ for a,b,mt in ln:
     if alt and a==0: bb=box(X0-1,Y0-1,9,Y0+(Y1-Y0)*b-.002)
     q=cortar(cz,dentro(c_.intersection(bb),rg,m=0)); 
     if len(q.t): q=aliviar(correr(q,-.007),260); pon(mt,q,'faro_t',2)
+# ventanilla de atrás partida: el parante fino que separa el vidrio que baja del fijo
+if A.get('div') and vid_2 is not None and not LIV:
+    zd=zV0+A['div']; b=vid_2.intersection(Polygon([(zd,0),(zd+.026,0),(zd-.012,3),(zd-.038,3)])); q=cortar(C1,dentro(b,zy,m=0)) if not b.is_empty else None
+    if q is not None and len(q.t): pon('negro',con_pared(correr(q,.0005),.008,n=120),'puerta_t' if p5 else 'lateral',2)
 # ---------- terminaciones que distinguen a cada uno: tira entre luces, hueco de patente, cromados, reflectores ----------
 V_=A['patt']; yP=float(yvT(V_*.9 if V_<.5 else .45+(V_-.5)*1.1))-.040
 def banda(M,b,co,d,mat,pieza,n=300,h=.008): 
