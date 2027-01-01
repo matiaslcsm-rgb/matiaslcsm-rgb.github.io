@@ -8,12 +8,12 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 
 | Acción | Teclado | Celular |
 | --- | --- | --- |
-| Doblar | Flechas o A / D | Control izquierdo |
+| Doblar | Flechas o A / D | Inclinar el celular, o flechas |
 | Acelerar | Flecha arriba o W | Automático |
-| Frenar | Flecha abajo o S | Freno |
-| Derrapar | Espacio | Derrape |
+| Frenar | Flecha abajo o S | Pulgar izquierdo |
+| Derrapar | Espacio | Botón arriba del freno |
 | Pasar cambio (picadas) | Flecha arriba o Espacio | Cambio |
-| Nitro | Shift | Nitro |
+| Nitro | Shift | Pulgar derecho |
 | Cámara | C | Cámara |
 | Pasar de tema | M | Pausa → Pasar de tema |
 | Pausa | P o Escape | Pausa |

@@ -112,6 +112,7 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] **Plata de las pistas propias:** pagan según los metros, sin piso (4.5)
 - [x] **Editor, segunda vuelta:** pasacalle, obra, puesto de feria y colectivo; clima y rivales por pista (4.7)
 - [ ] **Editor, más adelante:** pasar por adentro del shopping y la feria
+- [x] **Celular acostado, doblando con inclinación** (5.1)
 - [x] **R12, Spin y Falcon** (5.0): son 41 autos
 - [x] **Desafíos nuevos en el manejo libre:** entregas y seguir al colectivo (4.9)
 - [x] **Cada zona distinta:** tránsito, gente, persianas, camiones y sonido de ambiente (4.8)
@@ -119,6 +120,7 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] **Rivales con personalidad:** tres por zona con auto y estilo fijos, mano a mano guardado (4.6)
 
 ## Necesita a Matías
+- [ ] Probar en su celular si dobla mucho o poco, y si va fluido
 - [ ] Probar los controles nuevos con un joystick de verdad (se probó con uno simulado)
 - [ ] Video caminando o en auto por Charlone y por Italia (de Alem a D'Elía), de día, celular horizontal
 - [ ] Qué temas de la radio nueva quedan y cuáles se sacan

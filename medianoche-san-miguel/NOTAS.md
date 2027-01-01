@@ -324,3 +324,12 @@
 - Son versiones de época mezcladas: R12 con paragolpes cromado y faro rectangular, Falcon con faro redondo y cola rectangular, Spin anterior al rediseño de 2018. Sin logos
 - `terc` en `fichas.py`: largo de la tercera ventanilla (por defecto .40; la Spin usa .56)
 - También aparecen estacionados en la calle (`PARADO` en `autos.js`)
+
+## 5.1 · celular
+
+- `celu.js`, cargado antes de `menu.js`. La pantalla acostada usa la clase `cel` y el sensor andando, `acel`; los estilos están al final de `index.html`
+- Doblar sale de la orientación (`deviceorientation`), no de la aceleración; `devicemotion` queda de respaldo. `celVuelco` recibe cuánto está volcada la pantalla y `celVolante` lo suaviza por cuadro
+- El centro se toma de cómo está el celular en los 2,6 segundos después de largar, hasta 14 grados
+- iPhone pide permiso para el sensor con un toque y no deja poner pantalla completa desde la página: para eso hay que agregarlo al inicio
+- Sin sensor o sin permiso quedan las flechas. Falta probarlo en celulares de verdad: se probó con sensor y toques simulados
+- `save.ac`, `save.acs` y `save.pc`: inclinar, cuánto y pantalla completa
