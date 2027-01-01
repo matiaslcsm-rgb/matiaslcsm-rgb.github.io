@@ -157,11 +157,11 @@ def malla(M0,Q,tipo,prof,n,pieza,off=0.):
         return a
     q=correr(cortar(b,f_,cerca=.02,veces=1),-prof+off); n='pintura' if tipo=='dientes' else 'plata' if tipo=='gruesa' else n; pon(n,aliviar(q,400) if LIV else con_pared(q,.010,n=1500),pieza,1)
     pon('oscuro',correr(cortar(M0,dentro(Q.buffer(.004),sh,m=0)),-.05+off),pieza,1)
-    k=cortar(cortar(M0,dentro(Q,sh,m=-.001)),afuera(Q.buffer(-.012),sh,m=0)); pon('cromo' if A.get('filete') and pieza=='frente' else 'negro',con_pared(correr(k,.003+off),.02,filtro=nocentro),pieza,1)
+    k=cortar(cortar(M0,dentro(Q,sh,m=-.001)),afuera(Q.buffer(-.012),sh,m=0)); pon('cromo' if (A.get('filete') or A.get('crp')) and pieza=='frente' else 'negro',con_pared(correr(k,.003+off),.02,filtro=nocentro),pieza,1)
 if parr is not None: malla(fren,parr,A.get('parrt') or (A['parr'][5] if A.get('parr') else 'barras'),.012,'negro','frente')
 if toma is not None: malla(fren,toma,A.get('tomat') or ('barras' if A['pbm']=='plastico' else 'panal'),.010,'negro','paragolpe_d',OFF*.8)
 if A.get('barra') and parr is not None:  # travesaño de color que parte la parrilla
-    b=parr.buffer(.004).intersection(box(-1,yvF(A['barra'])-.020,9,yvF(A['barra'])+.020)); q=cortar(fren,dentro(b,sh,m=0)); pon('pintura',con_pared(correr(q,.007),.03,filtro=nocentro,n=500),'frente',1)
+    b=parr.buffer(.004).intersection(box(-1,yvF(A['barra'])-.020,9,yvF(A['barra'])+.020)); q=cortar(fren,dentro(b,sh,m=0)); pon('cromo' if A.get('barrac') else 'pintura',con_pared(correr(q,.007),.03,filtro=nocentro,n=500),'frente',1)
 if A.get('parte') and parr is not None: b=parr.buffer(.004).intersection(box(-1,-1,A['parte'],9)); q=cortar(fren,dentro(b,sh,m=0)); pon('pintura',con_pared(correr(q,.004),.03,filtro=nocentro,n=260),'frente',1)
 if PBM!='cromo' and A.get('anti'):
     b_=correr(cortar(fren,dentro(an_s,sh,m=-.001)),-.016+OFF); pon('negro',unir([b_,pared(b_,-.018)]),'paragolpe_d',2)
@@ -217,6 +217,25 @@ for a,b,mt in ln:
     if alt and a==0: bb=box(X0-1,Y0-1,9,Y0+(Y1-Y0)*b-.002)
     q=cortar(cz,dentro(c_.intersection(bb),rg,m=0)); 
     if len(q.t): q=aliviar(correr(q,-.007),260); pon(mt,q,'faro_t',2)
+# ---------- terminaciones que distinguen a cada uno: tira entre luces, hueco de patente, cromados, reflectores ----------
+V_=A['patt']; yP=float(yvT(V_*.9 if V_<.5 else .45+(V_-.5)*1.1))-.040
+def banda(M,b,co,d,mat,pieza,n=300,h=.008): 
+    q=cortar(M,dentro(b,co,m=0)); pon(mat,con_pared(correr(q,d),h,filtro=nocentro,n=n),pieza,1) if len(q.t) else None
+if SED and not CAJA and V_>.5:   # la patente va hundida en la tapa del baúl
+    banda(tras,red(box(-1,yP-.078,.235,yP+.078),.02),rg,.0016,'plastico','porton'); banda(tras,box(-1,yP+.080,.20,yP+.092),rg,.014,'plastico','porton',160)
+TI=A.get('tira')
+if TI:
+    y_=float(yvT(TI[0])) if TI[0]<2 else yP+(.105 if A.get('mod') else .135); lx=X0-.012 if TI[3] is None else TI[3]*SR; b=box(-1,y_-TI[1],lx,y_+TI[1]).buffer(-.004).buffer(.004)
+    banda(tras,b,rg,.008 if TI[2]!='rojov' else .004,TI[2],'porton',420)
+if A.get('mod') and not CAJA:    # reflectores del paragolpes
+    yR=float(yvT(.235)); banda(tras,red(box(.64*SR,yR-.013,.86*SR,yR+.013),.008),rg,vo+.010,'rojov','paragolpe_t',120)
+if A.get('mod') and SED and not CAJA:   # tercera luz, arriba de la luneta
+    yL=LUNETA.p[:,1].max(); q=cortar(LUNETA,lambda M:np.maximum(np.abs(M.p[:,0])-.15,np.abs(M.p[:,1]-(yL-.052))-.009)); pon('rojov',correr(q,.004),'vidrio_porton',1) if len(q.t) else None
+if A.get('vcr') and not LIV:     # cromado al pie de las ventanillas
+    from shapely.affinity import translate
+    U_=unary_union([v.buffer(.03) for v in(vid_d,vid_2,vid_3) if v is not None]).buffer(-.03); b=U_.buffer(.017).difference(U_.buffer(.006)).difference(translate(U_.buffer(.022),0,.034))
+    q=cortar(C1,dentro(b,zy,m=0)) if not isinstance(b,MultiPolygon) else cortar(C1,dentro(max(b.geoms,key=lambda g:g.area),zy,m=0))
+    if len(q.t): pon('cromo',con_pared(correr(q,.005),.008,n=420),'lateral',2)
 # ---------- capó, techo, vidrios de arriba ----------
 pon('pintura',con_pared(CAPO,.02,filtro=nocentro,n=2400),'capo',1); pon('oscuro',correr(CAPO.copia(),-.022),'capo',1)
 def pano(PQ,MM,nom,marco):
@@ -245,7 +264,7 @@ for z_ in(zf,zr):
         q=cortar(COST,lambda M:np.maximum(pd_(M)-(RA+.018),RA-.002-pd_(M))); q=cortar(q,lambda M:np.where(M.p[:,2]<zr,piT+.01,piM+.01)-M.p[:,1]); e=lambda M:.007*np.sqrt(np.clip(1-((pd_(M)-(RA+.006))/.013)**2,0,1))+.0006
         q=correr(refinar(q,lambda M:pd_(M)-(RA+.008),.03,1),e); 
         if PBM=='plastico' : q=cortar(q,lambda M:np.where((M.p[:,2]>zf)&(M.a['h']<Yb)|(M.p[:,2]<zr)&(M.a['g']<Yt),1.,-1.),veces=0)
-        pon('pintura',con_pared(q,.07,hacia=(-1,0,0),filtro=lambda c:np.hypot(c[:,2]-z_,c[:,1]-RR)<RA+.004),'pasarrueda',2)
+        fi_=lambda c:np.hypot(c[:,2]-z_,c[:,1]-RR)<RA+.004; pon('pintura',con_pared(q,.020,hacia=(-1,0,0),filtro=fi_),'pasarrueda',2); o_=pared(correr(q,-.0015),.085,hacia=(-1,0,0),filtro=fi_); pon('oscuro',o_,'pasarrueda',2)
     a=np.linspace(-.35,np.pi+.35,30); R_=RA-.012; xa=W-.07; T_=np.array([[(x,RR+R_*np.sin(t),z_+R_*np.cos(t)) for x in(xa,xa-.28)] for t in a]); T_=np.concatenate([T_,np.array([[(xa-.28,RR,z_)]]*30)],1); pon('oscuro',grilla(T_),'piso',2)
 # ---------- cáscara negra de atrás ----------
 vids=[v for v in(vid_d,vid_2,vid_3) if v is not None]

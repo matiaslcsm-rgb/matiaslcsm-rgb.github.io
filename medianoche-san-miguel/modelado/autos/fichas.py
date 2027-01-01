@@ -95,3 +95,12 @@ f("Falcon",MED=[4.65,1.80,1.40,2.78,.82,.63,.318],h=[.80,.875,.925,.91,.925,.88]
   pf=[.10,.055,.02,.012,.02,.012,.004,.010,.032],faro=[.51,.58,.51,.90,.85,.90,.85,.58,14],redondo=1,giro=None,parr=[.49,.49,.59,.89,12,'barras'],toma=None,top=.50,cola=[.42,.90,.63,.84],cn=11,gate=.56,lun=[.62,.55],mold=None,pbm='cromo',nerv=[.76,.014],patt=.62,crown=.055,hom=.35,filete=1)
 mk("Spin",[4.36,1.735,1.684,2.62,.86,.13,.325],[.84,1.0,1.11,1.08,1.12,1.10],[.05,.22,.98],[.16,.12],[.78,3.2,.16,.06,.05],[.80,.012],faro=[.4]*9,giro=[.86,1],luz='doble',nr=4.8,terc=.56,top=.56,cola=[.5]*4,tercera=1,barras=1,alet=1,lun=[.62,.56],gate=.62,pi=[.22,.24,.31],patt=.42,cn=5,anti=[.78,.24,.032],crown=.065,pbs=1,mod=1)
 c("Spin",pf=PFM,fP=[(.44,.68),(.44,.80),(.60,.90),(.86,1.0),(.965,.985),(.95,.85),(.84,.71),(.62,.655)],pP=[(0,.88),(.37,.87),(.41,.80),(.35,.56),(.28,.52),(0,.515)],barra=.70,parrt='panal',tP=[(0,.32),(.48,.32),(.58,.27),(.52,.14),(0,.13)],cP=[(.60,.72),(.60,.92),(.72,1.02),(.98,1.04),(1.04,.94),(.98,.76),(.80,.70)])
+
+# ---------- terminaciones: crp marco de parrilla cromado, barrac travesaño cromado, vcr cromo al pie de las ventanillas,
+# tira [altura (9 = arriba de la patente), medio alto, material, hasta dónde (None = hasta las luces)] ----------
+for n,k in {'Corolla':dict(crp=1,tira=[9,.011,'cromo',None]),'Cruze':dict(crp=1,barrac=1,vcr=1,tira=[9,.013,'cromo',.42]),'Vento':dict(crp=1,parrt='gruesa',vcr=1),'Bora':dict(crp=1,vcr=1),
+  'Prisma':dict(barrac=1,tira=[9,.013,'cromo',.40]),'Cronos':dict(tira=[9,.012,'plastico',.38]),'Logan':dict(tira=[9,.016,'plastico',.40]),"Sedán '95":dict(tira=[9,.013,'plastico',.42]),
+  'Falcon':dict(vcr=1,tira=[9,.012,'cromo',None]),'R12':dict(vcr=1),"Cuadrado '88":dict(vcr=1,tira=[.655,.010,'cromo',None]),'308':dict(crp=1,vcr=1,tira=[.60,.010,'cromo',.34]),'Focus':dict(crp=1),
+  'Polo':dict(crp=1),'Yaris':dict(crp=1,tira=[.62,.013,'cromo',.40]),'Duster':dict(crp=1,tira=[.70,.020,'plastico',.36]),'Hilux':dict(crp=1),'Amarok':dict(crp=1),'Spin':dict(barrac=1,tira=[.62,.013,'cromo',.40]),
+  "Cupé '98":dict(tira=[.73,.040,'rojov',None]),"Deportivo '99":dict(tira=[.75,.045,'negro',None]),'Uno':dict(tira=[.60,.014,'plastico',.16]),'Gol':dict(tira=[.60,.012,'plastico',.16]),
+  'EcoSport':dict(tira=[.60,.020,'plastico',.30]),'Sandero':dict(tira=[.60,.013,'plastico',.32]),'Argo':dict(tira=[.62,.014,'plastico',.32]),'Fiesta':dict(crp=1,tira=[.60,.013,'plastico',.30]),'Partner':dict(tira=[.56,.016,'plastico',.30])}.items(): c(n,**k)

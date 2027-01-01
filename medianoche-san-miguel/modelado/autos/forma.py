@@ -80,7 +80,7 @@ def rasgos(G):
     for zz in(zf,zr): d=np.hypot(z-zz,y-RR); dx+=FL*np.exp(-((d-RR*1.25)/.07)**2)*(y>.2)*c
     n=A.get('nerv')
     if n:
-        t=(y-n[0]-.018*(-z)/1.5)/.022; k=ss(zf+.35,zf-.05,z)*ss(zT+.32,zr-.15,z); dx+=k*n[1]*(np.exp(-np.minimum(t,0)**2/5)*(t<0)+np.exp(-t*t*1.6)*(t>=0))
+        t=(y-n[0]-.018*(-z)/1.5)/.022; k=ss(zf+.35,zf-.05,z)*ss(zT+.32,zr-.15,z); dx+=k*n[1]*(1.45 if A.get('mod') else 1)*(np.exp(-np.minimum(t,0)**2/5)*(t<0)+np.exp(-t*t*1.6)*(t>=0))
     if A.get('mod') and A.get('pf') is not None and hom>.6: # nervio bajo que sube hacia atrás
         l=.335+.06*(.7-z)/1.6; t=(y-l)/.045; k=ss(zf-.42,zf-.66,z)*ss(zr+.34,zr+.55,z); dx+=k*(-.017*np.exp(-np.minimum(t,0)**2/3)*(t<0)-.017*np.exp(-t*1.2)*(t>=0))*(y<.66)
     y0=.36; t=(y-y0)/.05; k=ss(zf-.40,zf-.6,z)*ss(zr+.40,zr+.6,z); dx-=k*.010*np.exp(-t*t)
