@@ -348,3 +348,11 @@
 - El primer triunfo entrega el Falcon (`save.hecho.copa`); si ya lo tiene, paga $5.000. Siempre en el mismo sentido
 - Rivales 20, 21 y 22 de `CORR`: Tito (Falcon), Mirta (R12) y Cacho (Cuadrado '88). Tito además entra en la zona 3 (`ZCOR`), que ahora tiene cuatro
 - El diseño acostado (`cel`) ahora también toma las tablets, hasta 900 px de alto
+
+## 5.4 · Autos de la calle, texturas y terminaciones
+- Estacionados y tránsito, en compu y celu, son los mismos modelos del juego: `calle.js` trae 27 mallas livianas (920 caras de cerca, 210 de lejos) y una lámina con costado, techo, frente y cola de cada uno. `autoReal` en `ciudad.js` los arma; `FLOTA` dice qué modelos salen por tipo; material `brilla`
+- Para rehacerla (si cambia un auto): `modelado/autos/calle_saca.py` saca las vistas del juego y `calle_arma.py` hace el volumen, lo simplifica (pymeshlab) y escribe `calle.js`
+- Piso y paredes: `texturas.js`, escaneos de Poly Haven (CC0): asphalt_02, concrete_floor_worn_001, brick_wall_001, bark_brown_02. La vereda de vainillas es propia. Rojo y verde son relieve, azul es tono. `grano` (piso), `muro`/`REVO` (paredes y medianeras), `conCorteza` (troncos)
+- Las hojas de los árboles ahora también van en el celu, con menos ramitos (`HOJL`)
+- Chapa: `tira`, `crp`, `barrac`, `vcr` al final de `fichas.py`; hueco de patente, reflectores y tercera luz en `piezas.py`. Patente negra o Mercosur según el modelo: `PNUE` en `carro.js`
+- Peso medido (celu, triángulos por cuadro): 5.3 entre 1,20 y 2,01 millones; 5.4 entre 1,23 y 2,13. Falta probarlo en un teléfono de verdad
