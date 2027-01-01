@@ -111,7 +111,7 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] **Editor atado a la carrera:** sólo se arma por zonas abiertas, y los objetos se habilitan con su zona y se compran una vez (4.4)
 - [x] **Plata de las pistas propias:** pagan según los metros, sin piso (4.5)
 - [ ] **Editor, segunda vuelta:** clima y hora por pista, rivales elegidos, pasar por adentro del shopping y la feria, más objetos según lo que pida Matías
-- [ ] **Rivales con más personalidad:** el que te cierra, el que arriesga en la curva, el que guarda el nitro
+- [x] **Rivales con personalidad:** tres por zona con auto y estilo fijos, mano a mano guardado (4.6)
 
 ## Necesita a Matías
 - [ ] Probar los controles nuevos con un joystick de verdad (se probó con uno simulado)

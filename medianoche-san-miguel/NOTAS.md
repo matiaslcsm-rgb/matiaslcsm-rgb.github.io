@@ -287,3 +287,10 @@
 - **Dibujo:** `carro.js` lee los números con `kitK` y `kitKi`; lo que no es paragolpes ni pollera (faros de rally, toma de techo, defensas, barra antivuelco, parrilla de techo) lo pone `kitExtras`
 - El armado típico (`C.R.t`) usa las piezas del modelo, y los rivales las llevan en algo más de la mitad de los casos
 - **Plata:** una pista propia paga 11 centavos por metro recorrido (una de 1,7 km a dos vueltas, unos $370 contra $1.320 de antes), y da menos reputación
+
+## 4.6 · rivales con personalidad
+- Quince corredores nuevos o rearmados, tres por zona, siempre en el mismo auto y color (`CORR` en carrera.js, del 5 en adelante; `ZCOR(zona)`), más los cinco jefes (0 a 4). `zonaCorre` decide la zona: la del evento, la del lugar o, en Libre, el nivel de tu auto.
+- Estilos en noche.js (`ESTI`, `PBA`, `PERS`): ci cierra (sigue tu posición con demora de .55 s, .36 el jefe; no lo hace si está esquivando algo), ar arriesga, es especula (tanque de 6,5 s desde el 73 % de la carrera), pr prolijo (la mitad de la ayuda por distancia, para los dos lados), fo fondo.
+- Un especulador sin nada de nitro antes del final no puede seguir a un auto de Leyenda: conserva el de alcance si lo dejás a más de 32 m.
+- `save.riv` guarda el mano a mano. Se ve en el cartel de largada y en Guía, Corredores.
+- Pruebas: rv.py (estilos), rvz.py (distancias en la zona 5), /tmp/balj.py (dificultad contra la versión anterior).
