@@ -356,3 +356,10 @@
 - Las hojas de los árboles ahora también van en el celu, con menos ramitos (`HOJL`)
 - Chapa: `tira`, `crp`, `barrac`, `vcr` al final de `fichas.py`; hueco de patente, reflectores y tercera luz en `piezas.py`. Patente negra o Mercosur según el modelo: `PNUE` en `carro.js`
 - Peso medido (celu, triángulos por cuadro): 5.3 entre 1,20 y 2,01 millones; 5.4 entre 1,23 y 2,13. Falta probarlo en un teléfono de verdad
+
+## 5.5 · Siluetas de los sedanes y luces
+- Cronos, Corolla, Vento, Cruze, Prisma, Bora y Logan: `sil` en `fichas.py`. Cronos, Corolla y Vento medidos sobre fotos de costado (Wikimedia Commons y carsized.com); Cruze mirando una foto de tres cuartos; Prisma, Bora y Logan ajustados a ojo
+- Todos tenían poco vidrio: `mar` (marco de ventanilla) y `crown` (techo) corregidos al final de `fichas.py`. `div`: parante fino de la ventanilla trasera
+- Luces de atrás: vidrio propio (`lentet`, `cristalt` en `chapa.js`), el resplandor sale de donde está cada luz (`col`) y el rojo sube al frenar (`roj`)
+- Reflejo en gráficos Ultra: `quitar` sacaba de la lista materiales compartidos y desde la tercera carrera quedaban mal; corregido
+- Detalle fino en postes, cordones, cornisas, portones y persianas: `LISO_`, `conGrano`, `muro`. `SIMPLE` los apaga en el celu y en Liviano; pasados los 55 m no se calculan. Peso en la compu igual a la 5.4

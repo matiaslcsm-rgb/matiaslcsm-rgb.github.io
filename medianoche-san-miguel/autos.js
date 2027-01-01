@@ -144,7 +144,7 @@ function afinado(C,tu={}){const o={...C,grip:C.gb||1,cap:1,fre:C.fre||1,nf:1,llu
 const potencia=(k,tu)=>{const c=afinado(CARS[k],tu);return Math.round((c.top-54)*13+(c.acc-14)*28+(c.turn-.9)*330+(c.grip-1)*420+(c.cap-1)*40+(c.fre-1)*260+(c.nf-1)*40+c.ni*15+c.llu*10+100)};
 const estilo=tu=>Math.min(10,Object.keys(PARTS).filter(k=>PARTS[k].g).reduce((s,k)=>s+(tu[k]?.35+.65*(PARTS[k].ex&&PARTS[k].ex[tu[k]]?5:PARTS[k].ti[tu[k]]||(PARTS[k].es?3:1))/5:0),0)/11*10);
 const beamT=tex(cv(128,256,(g,w,h)=>{const im=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const d=(h-y)/h,s=.1+d*.36,u=Math.abs(x/w-.5)/s,a=Math.max(0,1-u*u)*Math.pow(1-d,1.3)*Math.min(1,d*8),i=(y*w+x)*4;im.data[i]=im.data[i+1]=im.data[i+2]=255;im.data[i+3]=a*255}g.putImageData(im,0,0)}));
-function quitar(c){c.g.traverse(o=>{if(o.isMesh)LACAS.delete(o.material)});c.g.parent&&c.g.parent.remove(c.g);c.g.traverse(o=>{if(o.isMesh&&!o.geometry.userData.fija)o.geometry.dispose()});c.hoja.dispose()}
+function quitar(c){const sale=new Set;c.g.traverse(o=>{if(o.isMesh&&LACAS.delete(o.material))sale.add(o.material)});c.g.parent&&c.g.parent.remove(c.g);/* los materiales compartidos siguen en uso en otros autos: esos vuelven a la lista del reflejo */if(sale.size)sc.traverse(o=>{if(o.isMesh&&sale.has(o.material))LACAS.add(o.material)});c.g.traverse(o=>{if(o.isMesh&&!o.geometry.userData.fija)o.geometry.dispose()});c.hoja.dispose()}
 
 /* ---------- TRÁNSITO ---------- */
 const TT={auto:{l:4.2,w:1.7},chata:{l:4.6,w:1.8},taxi:{l:4.3,w:1.7},bondi:{l:11.5,w:2.5},furgon:{l:5.4,w:2}},TCOL=[[.5,.5,.5],[.28,.05,.05],[.09,.14,.26],[.62,.62,.6],[.1,.1,.11],[.32,.3,.2],[.08,.2,.14]],TGEO={};

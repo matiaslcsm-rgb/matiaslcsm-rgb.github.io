@@ -114,6 +114,7 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [ ] **Editor, más adelante:** pasar por adentro del shopping y la feria
 - [x] **Copa de Clásicos, Tito y el Falcon de premio** (5.3)
 - [x] **Autos de la calle con los modelos del juego, texturas reales de piso y paredes, terminaciones por auto** (5.4)
+- [x] **Siluetas propias de los sedanes, más vidrio en todos, luces de freno y detalle en postes y portones** (5.5)
 - [x] **Sonido propio de cada auto** (5.2)
 - [x] **Celular acostado, doblando con inclinación** (5.1)
 - [x] **R12, Spin y Falcon** (5.0): son 41 autos
