@@ -43,7 +43,10 @@ EcoSport:E_('1.6 8v',4,1.6,8,98,5900,'n',5,1,['2.0 16v',4,2,16,170,6800,'n'],['2
 Duster:E_('2.0 16v',4,2,16,138,6400,'n',6,1,['2.0 16v deportivo',4,2,16,205,7300,'n'],['2.0 16v turbo',4,2,16,320,6900,'t']),
 Renegade:E_('1.8 16v',4,1.8,16,130,6500,'n',5,0,['1.3 16v turbo',4,1.3,16,220,6400,'t'],['2.0 16v turbo',4,2,16,330,6700,'t']),
 Partner:E_('1.6 turbodiésel',4,1.6,16,92,4700,'d',5,1,['2.0 turbodiésel',4,2,16,190,4800,'d'],['2.0 16v turbo naftero',4,2,16,300,6700,'t']),
-Escort:E_('1.8 16v',4,1.8,16,115,6600,'n',5,1,['2.0 16v',4,2,16,175,7100,'n'],['2.0 16v turbo de rally',4,2,16,340,7000,'t'])};
+Escort:E_('1.8 16v',4,1.8,16,115,6600,'n',5,1,['2.0 16v',4,2,16,175,7100,'n'],['2.0 16v turbo de rally',4,2,16,340,7000,'t']),
+R12:E_('1.4 8v',4,1.4,8,74,5800,'n',4,1,['1.6 armado, 8v',4,1.6,8,145,7000,'n'],['2.0 16v turbo',4,2,16,290,6800,'t'],{B1:'Carburador de dos bocas',B3:'Dos carburadores dobles',A2:'1.6 8v'}),
+Spin:E_('1.8 8v',4,1.8,8,105,5900,'n',5,1,['2.0 16v',4,2,16,180,6900,'n'],['2.0 16v turbo',4,2,16,310,6800,'t']),
+Falcon:E_('3.6 seis en línea',6,3.6,12,140,5200,'n',4,1,['3.6 de pista, tres carburadores',6,3.6,12,270,6600,'n'],['4.0 seis en línea turbo',6,4,12,540,6200,'t'],{B1:'Carburador de dos bocas',B2:'Leva brava y múltiple abierto',B3:'Tres carburadores dobles'})};
 const DIESEL=a=>a=='d'||a=='g',baseM=C=>MTR[C.n]||MTR.Gol;
 /* Nombres de las mejoras de motor cuando se trabaja el que trae. Líneas: A parejo, B más arranque, C más final. */
 const RECETA={

@@ -315,3 +315,12 @@
 - Colectivo: va en `tran` con la marca `bo` (no usar `f`: es de los autos que vuelan). Recorre hasta 680 m, frena en paradas y por el tránsito. Cuenta el porcentaje del viaje entre 6 y 32 m.
 - Los puntos de desafío que caían encima de una carrera quedaban tapados: ahora se corren hasta un lugar libre.
 - Prueba: en.py.
+
+## 5.0 · R12, Spin y Falcon
+
+- Índices 38, 39 y 40, siempre al final de `CARS`: el guardado usa la posición
+- Niveles: R12 en Barrio ($2.300), Spin en Calle ($5.600), Falcon en Picante ($10.500)
+- **Real:** largo, ancho, alto y distancia entre ejes del R12 y la Spin; motores de serie. **Aproximado:** ancho, largo y distancia entre ejes del Falcon (las fuentes no coinciden), voladizos y curvas de la chapa, sacados a ojo de fotos de Wikimedia Commons. **Inventado:** los motores de cambio, los kits y los precios
+- Son versiones de época mezcladas: R12 con paragolpes cromado y faro rectangular, Falcon con faro redondo y cola rectangular, Spin anterior al rediseño de 2018. Sin logos
+- `terc` en `fichas.py`: largo de la tercera ventanilla (por defecto .40; la Spin usa .56)
+- También aparecen estacionados en la calle (`PARADO` en `autos.js`)

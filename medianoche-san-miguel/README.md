@@ -33,7 +33,7 @@ Juego de carreras callejeras nocturnas en 3D por San Miguel, Buenos Aires. Corre
 - **Perón cuadra por cuadra:** de Rodríguez Peña a España, según fotos de noche, con el arbolado, las garitas de las esquinas, el carril de colectivos y los coches parados en las paradas
 - **Cuatro lugares modelados aparte:** el castillo de colores de la Feria Persa, el frente y la guardia del Hospital Larcade, el shopping Terrazas de Mayo con su estacionamiento y la estación General Lemos con andenes y trenes
 - **Mano real de las calles:** el sentido de circulación sale de OpenStreetMap (754 tramos de una sola mano). Las pistas lo respetan y el tránsito también; al revés puede quedar algún tramo a contramano
-- **38 autos, cada uno con su manejo:** tracción delantera, trasera o en las cuatro, motor turbo, aspirado o gasolero, peso, frenos y dirección propios
+- **41 autos, cada uno con su manejo:** tracción delantera, trasera o en las cuatro, motor turbo, aspirado o gasolero, peso, frenos y dirección propios
 - **Dificultad por carrera:** antes de cada una elegís rivales tranquilos, normales o picantes. Cambia cuánto corren, cuánto se equivocan, si te cierran el paso y cuánto pagan
 - **Sponsors:** un contrato por zona, con adelanto y premio al cumplir
 - **Tapas de revista:** cuando el auto llega a cierto estilo, te piden la foto; se cobra y se puede guardar
