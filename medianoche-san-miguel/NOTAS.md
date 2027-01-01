@@ -301,3 +301,10 @@
 - **Huecos:** cada objeto guarda también su medio largo (`m`), porque el colectivo y la fila de puestos ocupan más de un auto.
 - **Clima y rivales por pista:** `p.w` (sin definir: se elige antes de correr) y `p.ri` (zona de los corredores). Viajan en el código; los códigos viejos siguen andando. `climaDe(e)` reemplaza a `save.rw` en récords y fantasma.
 - El aviso de "te cierra" ya no sale en la largada.
+
+## 4.8 · cada zona con su carácter
+- `w.amb` (ciudad.js): c centro, r ruta 8 (a menos de 150 m de Illia), v al costado de las vías, b barrio.
+- zonas.js: `PESO` (mezcla de tránsito), `GENTE` (cuántos caminan), `camion(ci)` (tres cajas) y los sonidos. `CERRADO` (persianas bajas) está en ciudad.js, porque algunas manzanas se arman al cargar.
+- Manejo libre: dieciséis vehículos fijos (`TODOS`) y cada uno sale donde le corresponde (`vaPor`). Los camiones prefieren avenidas.
+- Sonido: murmullo en el centro, grillos y perros en los barrios, camiones lejos en la ruta, bocina de tren cerca de las vías. Va por el volumen de ciudad y baja con la velocidad y la lluvia.
+- No se encontraron datos del alumbrado por zona: las luces quedaron como estaban.

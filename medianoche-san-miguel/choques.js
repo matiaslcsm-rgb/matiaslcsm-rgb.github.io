@@ -20,7 +20,7 @@ function faroRoto(c,h,e){if(h<13||e<0||c.car.md)return;const l=c.car.hal[Math.ra
 
 /* ---------- CONTRA OTRO VEHÍCULO ----------
    L y A ya traen sumado el tamaño del jugador. m=1: rival. m=0: tránsito o estacionado. */
-const MASA=a=>a.car&&a.car.C?a.car.C.pe||1:a.bon||a.m&&a.m.tipo=='bondi'?8:a.m&&(a.m.tipo=='furgon'||a.m.l>5)?1.7:a.m&&a.m.tipo=='chata'?1.4:1;
+const MASA=a=>a.car&&a.car.C?a.car.C.pe||1:a.bon||a.m&&(a.m.tipo=='bondi'||a.m.tipo=='camion')?8:a.m&&(a.m.tipo=='furgon'||a.m.l>5)?1.7:a.m&&a.m.tipo=='chata'?1.4:1;
 function chocarAuto(a,av,L,A,dt,m){const dx=pl.x-a.x,dz=pl.z-a.z;if(dx*dx+dz*dz>(L+2)*(L+2)||Math.abs((a.y||0)-pl.y)>2.4)return 0;const s=Math.sin(a.h),c=Math.cos(a.h),lz=dx*s+dz*c,lx=dx*c-dz*s;if(Math.abs(lz)>=L||Math.abs(lx)>=A)return 0;
  const ox=A-Math.abs(lx),oz=L-Math.abs(lz),la=ox<oz,g=Math.sign(la?lx:lz)||1,nx=la?c*g:s*g,nz=la?-s*g:c*g,suel=!m&&(a.f||puedeVolar(a)),M1=pl.car.C.pe||1,M2=m||suel?MASA(a):1e4,q=la?ox:oz,re=M2/(M1+M2);pl.x+=nx*q*re;pl.z+=nz*q*re;
  if(a.f){a.f.em=.15;a.x-=nx*q*(1-re);a.z-=nz*q*(1-re)}else if(m){const d=-q*(1-re),hb=a.hb??a.h;a.off+=d*(-nx*Math.cos(hb)+nz*Math.sin(hb))}
