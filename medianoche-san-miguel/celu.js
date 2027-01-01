@@ -23,7 +23,7 @@ function celPedir(){if(!touch)return;
   const D=window.DeviceOrientationEvent;if(D&&D.requestPermission&&!CLU.pedido&&save.ac!==0){CLU.pedido=true;D.requestPermission().then(r=>{CLU.neg=r!='granted';celClase()}).catch(()=>{CLU.pedido=false})}
   const E=document.documentElement;if(save.pc!==0&&!document.fullscreenElement&&E.requestFullscreen&&Math.min(screen.width,screen.height)<600){const q=E.requestFullscreen({navigationUI:'hide'});q&&q.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}}
 addEventListener('click',e=>{if(!touch||window.__noloop)return;if(mode=='menu'||!$('pau').hidden||e.target.closest('#gira'))celPedir()},true);
-function celClase(){const b=document.body.classList,w=innerWidth,h=innerHeight,c=touch&&w>h&&h<=560;b.toggle('cel',c);b.toggle('acel',touch&&inclina()&&CLU.vivo);
+function celClase(){const b=document.body.classList,w=innerWidth,h=innerHeight,c=touch&&w>h&&h<=900;b.toggle('cel',c);b.toggle('acel',touch&&inclina()&&CLU.vivo);
   const par=touch&&w<h&&Math.min(w,h)<600&&!CLU.seguir&&!window.__sinperfil;if(par&&$('gira').hidden&&!pausa)pausar(true);$('gira').hidden=!par;
   if(CLU.on!=c){CLU.on=c;$('pbt').textContent=c?'II':'Pausa';$('pbt').setAttribute('aria-label','Pausa');$('cam').textContent='Cámara'}}
 addEventListener('resize',()=>setTimeout(()=>{tam();celClase()},60));addEventListener('orientationchange',()=>setTimeout(()=>{tam();celClase()},250));

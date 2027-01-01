@@ -19,21 +19,23 @@ Cebolla:pj('ci',{ri:.015}),Tuerca:pj('ar'),Pestillo:pj('es'),
 Manija:pj('ar'),Termo:pj('pr'),Candado:pj('ci'),
 Barrera:pj('ci'),Boleto:pj('es'),Ruleta:pj('ar',{er:2.9,cu:1.055}),
 Paraguas:pj('pr'),Banquina:pj('ar'),Peaje:pj('ci'),
-Zurda:pj('ar',{er:2}),Reloj:pj('pr'),Madruga:pj('es')};
+Zurda:pj('ar',{er:2}),Reloj:pj('pr'),Madruga:pj('es'),
+// los clásicos
+Tito:pj('fo',{re:1.05}),Mirta:pj('pr'),Cacho:pj('ar')};
 /* lo que hace cada estilo, encima del manejo de rival(). gap: metros que te lleva. Devuelve por cuánto multiplicar la velocidad */
 function estiloVel(a,G,gap,av,pv,dt){let k=1;if(G.e=='es'){a.nt??=G.j?8:6.5;a.niF=0;if(av<.73){if(gap>-7&&gap<70)k=.965}else if(pv>40&&a.nt>0&&a.v>22&&!(a.sus>0)){a.niF=1;a.nt-=dt;k=1.075;estAviso(a,'n',a.name+' larga el nitro que se guardó')}}return k}
 function estiloLado(a,G,gap,h,dt){if(G.e!='ci'||pl.lejos||a.done||mode!='race'||time<4)return;a.cT=(a.cT||0)-dt;if(gap<5||gap>(G.j?30:24)||pl.v<a.v-4){a.cie=0;return}if(a.cie)a.to=a.cie.o;if(a.cT>0)return;const D=dif(),x=clamp(pl.off,-h,h);a.cT=(G.j?.36:.55)*(D.bl>1?.8:D.bl?1:1.7);a.cie={o:D.bl?x:x*.6};if(Math.abs(x-a.off)>1.1&&gap<16)estAviso(a,'c',a.name+' te cierra: amagá y pasalo por el otro lado')}
 const estPaso=a=>{if(perDe(a).e=='ar'&&Math.hypot(a.x-pl.x,a.z-pl.z)<80)estAviso(a,'p',a.name+' se pasó de largo')};
 function estAviso(a,k,s){if(mode!='race'||a['av'+k]||avisoT>0||a===(typeof DUE!='undefined'&&DUE.a))return;a['av'+k]=1;avisar(s,2.1)}
 /* quiénes corren: los de la zona, siempre los mismos y en el mismo auto. Cambia quién sale adelante */
-const ZCOR=z=>[5,6,7].map(i=>i+z*3);
+const ZCOR=z=>[5,6,7].map(i=>i+z*3).concat(z==2?[20]:[]);
 const climaDe=e=>e.cl??save.rw;// una pista propia puede traer su clima
 function zonaCorre(e,zAu){if(e.mia)return e.cz!=null&&capAb(e.cz)?e.cz:zAu;if(!e.rapida)return e.c||0;if(e.z!=null)return clamp(e.z,0,4);const m=/^r(\d)\./.exec(e.id||'');return m?+m[1]:zAu}
 // mano a mano con cada uno: [le ganaste, te ganó]
 const manoA=n=>(save.riv||{})[n]||[0,0],manoTx=n=>{const[g,p]=manoA(n);return!(g+p)?'Primera vez':!g?(p>1?'Te ganó las '+p:'Te ganó la única'):!p&&g>1?'Le ganaste las '+g:'Le ganaste '+g+' de '+(g+p)};
 function manoAnota(Q){const i=Q.findIndex(q=>q.me),R=save.riv=save.riv||{};Q.forEach((q,j)=>{if(q.me||!PERS[q.n])return;const m=R[q.n]=[...manoA(q.n)];m[j>i?0:1]++});guardar()}
 function cartelRivales(){const o=document.createElement('div');o.className='rvs';ai.forEach(a=>{const P=PERS[a.name],p=document.createElement('p'),f=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;p.append(e)};f('b',a.name);f('small',a.car.C.n);f('em',P&&ev.t!='picada'?ESTI[P.e][0]:'',P?P.e:'');f('small',manoTx(a.name));o.append(p)});return o}
-const guiaCorre=()=>'<p>En cada zona corren siempre los mismos tres, cada uno con su auto y su forma de manejar. El jefe hace lo mismo que los de su estilo, pero te deja menos margen.</p><dl>'+Object.values(ESTI).map(([n,t])=>'<dt>'+n+'</dt><dd>'+t+'</dd>').join('')+'</dl><dl>'+CAP.map((c,z)=>'<dt>'+c.n+'</dt><dd>'+(capAb(z)?[...ZCOR(z),z].map(i=>{const d=CORR[i];return'<b>'+d[0]+'</b>'+(i==z?' (jefe)':'')+', '+CARS[d[1]].n+'. '+ESTI[PERS[d[0]].e][0]+'. '+manoTx(d[0])+'.'}).join('<br>'):'Abrí la zona para conocerlos.')+'</dd>').join('')+'</dl>';
+const guiaCorre=()=>'<p>En cada zona corren siempre los mismos, cada uno con su auto y su forma de manejar. El jefe hace lo mismo que los de su estilo, pero te deja menos margen.</p><dl>'+Object.values(ESTI).map(([n,t])=>'<dt>'+n+'</dt><dd>'+t+'</dd>').join('')+'</dl><dl>'+CAP.map((c,z)=>'<dt>'+c.n+'</dt><dd>'+(capAb(z)?[...ZCOR(z),z].map(i=>{const d=CORR[i];return'<b>'+d[0]+'</b>'+(i==z?' (jefe)':'')+', '+CARS[d[1]].n+'. '+ESTI[PERS[d[0]].e][0]+'. '+manoTx(d[0])+'.'}).join('<br>'):'Abrí la zona para conocerlos.')+'</dd>').join('')+'<dt>Copa de Clásicos</dt><dd>'+(capAb(1)?[20,21,22].map(i=>{const d=CORR[i];return'<b>'+d[0]+'</b>, '+CARS[d[1]].n+'. '+ESTI[PERS[d[0]].e][0]+'. '+manoTx(d[0])+'.'}).join('<br>'):'Abrí la zona 2 para conocerlos.')+'</dd></dl>';
 const perDe=a=>PERS[a.name]||PER0;
 
 /* ---------- PRESENTACIÓN DEL JEFE ---------- */

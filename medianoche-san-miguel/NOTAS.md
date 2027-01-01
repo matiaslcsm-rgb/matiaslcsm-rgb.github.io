@@ -341,3 +341,10 @@
 - Nuevo en la síntesis: botadores (tac-tac de los viejos), segunda voz arriba de 5.300 en los de alto giro, silbido de turbo más fuerte en los gasoleros, tono de la caja por auto y burro de arranque (viejo, moderno, gasolero) al escuchar el motor en el taller
 - `voces.py` no está en el repo: mide la distancia entre los 41. El par más parecido pasó de 1,5 a 3,3
 - 5.2.1: la versión de los archivos se cambia en un solo lugar (`VV` en `index.html`) y en `sw.js`. En la 5.2 había quedado una parte con el número viejo. Si un archivo no baja, reintenta tres veces
+
+## 5.3 · Copa de Clásicos
+
+- `COPA` en `carrera.js`, segunda en Libre; se abre en la zona 2. Corre con R12, Falcon o Cuadrado '88 (`CLA`); si el auto en uso no es clásico, `prest` da un R12 armado (`COPAT`)
+- El primer triunfo entrega el Falcon (`save.hecho.copa`); si ya lo tiene, paga $5.000. Siempre en el mismo sentido
+- Rivales 20, 21 y 22 de `CORR`: Tito (Falcon), Mirta (R12) y Cacho (Cuadrado '88). Tito además entra en la zona 3 (`ZCOR`), que ahora tiene cuatro
+- El diseño acostado (`cel`) ahora también toma las tablets, hasta 900 px de alto

@@ -112,6 +112,7 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] **Plata de las pistas propias:** pagan según los metros, sin piso (4.5)
 - [x] **Editor, segunda vuelta:** pasacalle, obra, puesto de feria y colectivo; clima y rivales por pista (4.7)
 - [ ] **Editor, más adelante:** pasar por adentro del shopping y la feria
+- [x] **Copa de Clásicos, Tito y el Falcon de premio** (5.3)
 - [x] **Sonido propio de cada auto** (5.2)
 - [x] **Celular acostado, doblando con inclinación** (5.1)
 - [x] **R12, Spin y Falcon** (5.0): son 41 autos
