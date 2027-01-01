@@ -333,3 +333,10 @@
 - iPhone pide permiso para el sensor con un toque y no deja poner pantalla completa desde la página: para eso hay que agregarlo al inicio
 - Sin sensor o sin permiso quedan las flechas. Falta probarlo en celulares de verdad: se probó con sensor y toques simulados
 - `save.ac`, `save.acs` y `save.pc`: inclinar, cuánto y pantalla completa
+
+## 5.2 · la voz de cada auto
+
+- `VOZ` en `motores.js`: once números por modelo, puestos a mano (grave, caño, brillo, aspereza, admisión, nota propia, botadores, pulso y caja). Antes salían de una cuenta con el índice. No son grabaciones ni mediciones de los autos reales
+- Si se le cambia el motor, pesa más el motor nuevo que el auto
+- Nuevo en la síntesis: botadores (tac-tac de los viejos), segunda voz arriba de 5.300 en los de alto giro, silbido de turbo más fuerte en los gasoleros, tono de la caja por auto y burro de arranque (viejo, moderno, gasolero) al escuchar el motor en el taller
+- `voces.py` no está en el repo: mide la distancia entre los 41. El par más parecido pasó de 1,5 a 3,3
