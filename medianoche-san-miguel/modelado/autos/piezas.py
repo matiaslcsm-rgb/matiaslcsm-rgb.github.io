@@ -43,9 +43,9 @@ DLO=REG.buffer(-.034)
 VID=DLO.intersection(media(lV,1)); sB=.030
 p5=A['p']==5; SB=(.030 if p5 else .034)
 vid_d=suaviza(VID.intersection(media(lambda y:lB(y)+SB,1)),.018); vid_2=suaviza(VID.intersection(media(lambda y:lB(y)-SB,-1)),.02)
-vid_3=None
+vid_3=None; T3=A.get('terc',.40)   # dónde empieza la ventanilla de atrás de todo
 if A.get('tercera'):
-    z3=lV; vid_2=suaviza(VID.intersection(media(lambda y:lB(y)-SB,-1)).intersection(media(lambda y:lV(y)+.44-.10*(y-yV0),1)),.02); vid_3=suaviza(VID.intersection(media(lambda y:lV(y)+.365-.10*(y-yV0),-1)),.02)
+    z3=lV; vid_2=suaviza(VID.intersection(media(lambda y:lB(y)-SB,-1)).intersection(media(lambda y:lV(y)+T3+.04-.10*(y-yV0),1)),.02); vid_3=suaviza(VID.intersection(media(lambda y:lV(y)+T3-.035-.10*(y-yV0),-1)),.02)
 if A.get('furgon') or A.get('simple'): vid_2=None
 zD=zf-RA-.085; y0=.265 if piM<.25 else piM+.06
 bajoD=Polygon([(zD-.015,y0),(zD+.01,.50),(zD-.005,.72),(min(zD-.02,zA8+.06),yb0+.0),(zA8-.03,yb0+.05),(-3,yb0+.05),(-3,y0)])
@@ -54,7 +54,7 @@ ENT=unary_union([sup_,bajoD.intersection(box(-4,0,4,yb0+.02))]).buffer(.012).buf
 pta_d=suaviza(ENT.intersection(media(lB,1)),.022)
 pta_t=None
 if p5:
-    ar=Point(zr,RR).buffer(RA+.045,quad_segs=40); fin=(lambda y:lV(y)-.045) if not A.get('tercera') else (lambda y:lV(y)+.40-.10*(y-yV0))
+    ar=Point(zr,RR).buffer(RA+.045,quad_segs=40); fin=(lambda y:lV(y)-.045) if not A.get('tercera') else (lambda y:lV(y)+T3-.10*(y-yV0))
     zq=max(zr+RA*.30,0*fin(yV0)+fin(yV0)); lF=Polygon([(6,0),(6,al+.1),(fin(al+.1),al+.1),(fin(yb0),yb0)]+([(fin(yb0)+.03,y0+.2),(fin(yb0)+.05,0)] if CAJA else [(fin(yb0)+.0,yb0-.12),(zr+RA*.62,.70),(zr+RA+.05,.42),(zr+RA+.06,0)]))
     pta_t=suaviza(ENT.intersection(media(lB,-1)).intersection(lF).difference(ar),.022)
 pts=[('puerta_d',pta_d,vid_d)]+([('puerta_t',pta_t,vid_2)] if p5 else [])
