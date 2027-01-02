@@ -1,7 +1,7 @@
 /* SMU — la carrera de introducción y los desafíos del modo libre. Se carga antes que carrera.js y sólo define cosas. */
 
 /* ---------- LA PRIMERA NOCHE ----------
-   La primera vez, el juego arranca corriendo: el auto de La Sombra, a tope, en una vuelta grande que pasa por la plaza, la
+   La primera vez, el juego arranca corriendo: el auto de Alucard, a tope, en una vuelta grande que pasa por la plaza, la
    catedral, Belgrano, Balbín, Lemos, el shopping, Perón, la estación y los dos pasos a nivel. Mientras corrés aparecen los
    comandos, uno por vez. Al final te lo saca y elegís tu primer auto. */
 const INT={on:false,i:0,t:0,a:0,fin:0,g:-1},INICIALES=[6,11,1];
@@ -27,7 +27,7 @@ function introPaso(dt){if(!INT.on)return;if(mode=='menu'||ev!==INTRO){INT.on=fal
  if(INT.f>0){INT.f-=dt;if(INT.f<=0){$('lec').hidden=true;INT.i++;INT.v=0;INT.a=0;INT.t=0;INT.g=-1}return}
  if(!INT.v){if(INT.i==0||p[2]()){INT.v=1;INT.t=0;INT.g=INT.p??-1;if(!JEF.on)introMostrar(p)}else if(INT.i==4&&intVa()>.5){INT.i++}return}
  INT.t+=dt;$('lec').lastChild.style.width=Math.min(100,INT.t/p[4]*100)+'%';const bien=p[3](dt);if(bien||INT.t>p[4]){INT.f=bien?.7:.05;if(bien){$('lec').classList.add('ok');tono(880,.08);setTimeout(()=>tono(1175,.12),90)}}}
-function introFin(){INT.on=false;INT.fin=1;$('lec').hidden=true;$('end').hidden=true;decir('');avisar('');const g=pl.ok&&pl.pos==1;JEF.on=true;JEF.t=0;JEF.a=pl;document.body.classList.add('jefe');$('jef').hidden=false;$('jez').textContent=g?'Ganaste':'Llegaste '+pl.pos+'º';$('jen').textContent='La Sombra';$('jea').textContent='Dueño del auto que acabás de manejar';$('jef1').textContent='“'+(save.nom?save.nom+'. ':'')+(g?'Manejás bien. Pero ese auto es mío. Armate uno, ganate la calle zona por zona y vení a buscarme.':'Ni con mi auto. Armate uno tuyo, aprendé la calle zona por zona y vení a buscarme.')+'”';$('jes').textContent=touch?'Tocá para seguir':PAD.on?'A para seguir':'Enter para seguir'}
+function introFin(){INT.on=false;INT.fin=1;$('lec').hidden=true;$('end').hidden=true;decir('');avisar('');const g=pl.ok&&pl.pos==1;JEF.on=true;JEF.t=0;JEF.a=pl;document.body.classList.add('jefe');$('jef').hidden=false;$('jez').textContent=g?'Ganaste':'Llegaste '+pl.pos+'º';$('jen').textContent='Alucard';$('jea').textContent='Dueño del auto que acabás de manejar';$('jef1').textContent='“'+(save.nom?save.nom+'. ':'')+(g?'Manejás bien. Pero ese auto es mío. Armate uno, ganate la calle zona por zona y vení a buscarme.':'Ni con mi auto. Armate uno tuyo, aprendé la calle zona por zona y vení a buscarme.')+'”';$('jes').textContent=touch?'Tocá para seguir':PAD.on?'A para seguir':'Enter para seguir'}
 const empezo=()=>Object.keys(save.hecho).length||(save.xp||0)>0||save.cars.length>2;
 function introSalir(){INT.on=false;INT.fin=0;JEF.on=false;JEF.a=null;$('lec').hidden=true;$('jef').hidden=true;document.body.classList.remove('jefe');const nuevo_=!save.tut;save.tut=1;if(nuevo_&&!empezo()){elegirPrimero();return}aMenu();menu();foco()}
 /* elegir el primer auto, en el taller */
@@ -66,9 +66,9 @@ const DES=[
  {t:'duelo',n:'Duelo a la ruta 8',r:['Bel×Sar','Bel×Mun','Bal×Mun','Bal×Ill'],q:[7,5,0]},
  {t:'duelo',n:'Duelo de Muñiz',r:['Cab×Mun','Mun×SJo','SJo×Pau','Pau×Cab'],q:[6,1,3]},
  {t:'duelo',n:'Duelo del otro lado',r:['Esp×Per','Per×Bal','Bal×Zuv'],q:[5,2,4]},
- {t:'caza',n:'Que no se escape Nafta',r:['Per×Con','Per×Tri','Tri×Sar','Sar×Con'],q:[1,1,1],m:[1,.7,.45]},
- {t:'caza',n:'Atrapar a Chispa',r:['Per×Bal','Bal×Urq','Urq×Con'],q:[2,2,2],m:[1,.7,.45]},
- {t:'caza',n:'Atrapar a Bujía',r:['Ita×Sar','Ita×Mun','Bal×Mun','Bal×Ros'],q:[3,3,3],m:[1,.7,.45]},
+ {t:'caza',n:'Que no se escape Ryoga',r:['Per×Con','Per×Tri','Tri×Sar','Sar×Con'],q:[1,1,1],m:[1,.7,.45]},
+ {t:'caza',n:'Atrapar a Spike',r:['Per×Bal','Bal×Urq','Urq×Con'],q:[2,2,2],m:[1,.7,.45]},
+ {t:'caza',n:'Atrapar a Takumi',r:['Ita×Sar','Ita×Mun','Bal×Mun','Bal×Ros'],q:[3,3,3],m:[1,.7,.45]},
  // entregas: r es el recorrido sugerido, p las paradas (parte del recorrido), og el tiempo de oro. Los nuevos van siempre al final: el número es la clave de lo guardado
  {t:'envio',n:'Pizzas en Muñiz',q:'las pizzas',r:['Cab×Mun','Mun×SJo','SJo×Pau','Bal×Pau','Bal×Ros'],p:[.3,.65,1],og:76},
  {t:'envio',n:'Empanadas del otro lado',q:'las empanadas',r:['Per×Ita','Per×Tri','Tri×Paz','Bal×Paz','Bal×Gel'],p:[.3,.65,1],og:56},

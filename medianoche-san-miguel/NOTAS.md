@@ -364,6 +364,13 @@
 - Reflejo en gráficos Ultra: `quitar` sacaba de la lista materiales compartidos y desde la tercera carrera quedaban mal; corregido
 - Detalle fino en postes, cordones, cornisas, portones y persianas: `LISO_`, `conGrano`, `muro`. `SIMPLE` los apaga en el celu y en Liviano; pasados los 55 m no se calculan. Peso en la compu igual a la 5.4
 
+## 5.8 · Atajos, Serena nueva y corredores con nombre de animé
+
+- Atajos (final de `pista.js`): cada variante que acorta más de 25 m lleva cartel dorado en la entrada, flechas en el piso y línea dorada en el mapa chico. `e.ata` (lista de puntos) elige uno a mano; así va el de Vuelta a la plaza, por Perón (216 m menos). `variantes` ya no acepta caminos que acorten más de 210 m, porque regalaban la carrera. No todas las carreras tienen.
+- Primera carrera: Serena muestra el atajo, avisa cuándo frenar al salir y lo repite en la segunda vuelta. Ahí los rivales van un 5,5 % más lentos, y 3 % más por cada derrota. Con piloto de prueba flojo: con atajo gana, sin atajo llega cuarto (`ata.py`).
+- Serena tiene retrato nuevo, estilo animé, dibujo propio.
+- Corredores con nombres que son guiños a animé de los 80, 90 y 2000. `nombresNuevos()` pasa el mano a mano guardado de los nombres de antes (`NOMV`).
+
 ## 5.7 · Serena y el menú nuevo
 
 - `serena.js` va último y es el que llama a `arrancarJuego()`: recién ahí se dibuja el menú, con todo cargado.

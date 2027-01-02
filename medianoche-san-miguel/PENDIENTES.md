@@ -138,3 +138,5 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] **Menú nuevo:** menos información por pantalla y más estética (5.7)
 - [x] **Tutorial en las primeras carreras:** cada una presenta un sistema del juego, con Serena (5.7)
 - [ ] **Sonidos reales** para todo el juego (CC0)
+- [x] **Atajos señalizados** y el de Perón en la primera carrera, explicado por Serena (5.8)
+- [x] **Nombres de animé** para los corredores y Serena con dibujo nuevo (5.8)

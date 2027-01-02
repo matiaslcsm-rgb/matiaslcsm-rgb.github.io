@@ -36,7 +36,7 @@ function dibujarMuros(o,g){const a=new Geo,b=new Geo;let u=0,ant=-9;for(const m 
     // la flecha apunta para donde sigue la calle
     b.quad(B(.04,0),B(.04,1),B(.78,1),B(.78,0),[u,0,v,1],[.8,.77,.72]);const f=[G?-u:u,0,G?-v:v,1];a.quad(B(.86,0),B(.86,1),B(1.62,1),B(1.62,0),f,[1.5,1.5,1.5]);u=v}
   // flechas en el piso donde arranca cada variante
-  const fl=new Geo;for(const v of o.vari||[]){const w=v.w[0],ini=w.a==v.de,s=ini?1:-1;for(let k=0;k<4;k++){const u=Math.min(w.len*.8,N[v.de].r+5+k*3.4),q=sobre(w,ini?u:w.len-u),dx=q.dx*s,dz=q.dz*s,A=(f,l)=>[q.x+dx*f-dz*l,.06,q.z+dz*f+dx*l];for(const m of[-1,1])fl.flat(A(1.5,0),A(0,1.7*m),A(-.7,1.7*m),A(.8,0),null,[1.4,.75,.12])}}if(fl.i.length){const m=fl.mesh(MAT.pint);m.renderOrder=3;g.add(m)}
+  const fl=new Geo;for(const v of o.vari||[]){if(v.fijo)continue;const w=v.w[0],ini=w.a==v.de,s=ini?1:-1;for(let k=0;k<4;k++){const u=Math.min(w.len*.8,N[v.de].r+5+k*3.4),q=sobre(w,ini?u:w.len-u),dx=q.dx*s,dz=q.dz*s,A=(f,l)=>[q.x+dx*f-dz*l,.06,q.z+dz*f+dx*l];for(const m of[-1,1])fl.flat(A(1.5,0),A(0,1.7*m),A(-.7,1.7*m),A(.8,0),null,[1.4,.75,.12])}}if(fl.i.length){const m=fl.mesh(MAT.pint);m.renderOrder=3;g.add(m)}
   const post=new Geo;o.mur.forEach((m,i)=>{if(i%2==0)post.box(m.x-m.nx*.12,m.z-m.nz*.12,0,.1,1.7,.1,0,[.16,.17,.17])});if(a.i.length)g.add(a.mesh(MFLE));if(b.i.length)g.add(b.mesh(MVAL));if(post.i.length)g.add(post.mesh(MAT.liso))}
 
 /* ---------- DONDE TERMINA EL MAPA: calle cortada por obra ---------- */
@@ -116,3 +116,24 @@ function cierres(o,g){const G=new Geo,no=s=>!!s.w&&!s.w.paseo&&s.w!==TUN&&!s.on,
   const k0=[.5,.52,.54],k1=[.3,.31,.33];C.forEach(c=>{for(let i=1;i<c.length;i++){const[a,b]=[c[i-1],c[i]],q=(p,y,d)=>[p[0]+p[2]*d,y,p[1]+p[3]*d];for(const[y0,y1,d0,d1,e]of[[.42,.55,0,.05,k0],[.55,.63,.05,.05,k1],[.63,.76,.05,0,k0]]){G.quad(q(a,y0,d0),q(b,y0,d0),q(b,y1,d1),q(a,y1,d1),null,e);G.quad(q(b,y0,d0),q(a,y0,d0),q(a,y1,d1),q(b,y1,d1),null,e.map(v=>v*.8))}if(i%2){G.box(a[0]+a[2]*.12,a[1]+a[3]*.12,0,.09,.78,.09,Math.atan2(a[2],a[3]),k1);const z=q(a,.6,-.02),w=.1,tx=-a[3],tz=a[2];G.quad([z[0]-tx*w,.55,z[2]-tz*w],[z[0]+tx*w,.55,z[2]+tz*w],[z[0]+tx*w,.63,z[2]+tz*w],[z[0]-tx*w,.63,z[2]-tz*w],null,[1.5,.35,.08]);G.quad([z[0]+tx*w,.55,z[2]+tz*w],[z[0]-tx*w,.55,z[2]-tz*w],[z[0]-tx*w,.63,z[2]-tz*w],[z[0]+tx*w,.63,z[2]+tz*w],null,[1.5,.35,.08])}}});
   o.cim=C.flatMap(c=>c.slice(1).map((b,i)=>{const a=c[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;return{x:a[0],z:a[1],dx:dx/l,dz:dz/l,l}}));
   if(G.i.length)g.add(G.mesh(MAT.liso));o.cie=C.length}
+
+/* ---------- ATAJOS: los caminos abiertos que acortan de verdad llevan cartel dorado, flechas en el piso y línea en el mapa ----------
+   e.ata: [desde, hasta] elige el atajo a mano (puntos del mapa); si no, valen las variantes que acorten más de 25 m.
+   De cada uno se guarda dónde se entra (i0), la mitad del camino (m) y cuánto acorta (g). */
+const ATJ={m:null,hit:null,ok:0};
+function atajosDe(e,o){if(e.ata&&!o.ab){const P=e.ata.map(q=>({x:q[0],z:q[1]})),n=P.length,A=i=>i<0?{x:2*P[0].x-P[1].x,z:2*P[0].z-P[1].z}:i>=n?{x:2*P[n-1].x-P[n-2].x,z:2*P[n-1].z-P[n-2].z}:P[i],p=[];
+  for(let i=0;i<n-1;i++){const[a,b,c,d]=[A(i-1),A(i),A(i+1),A(i+2)],m=Math.max(1,Math.round(Math.hypot(c.x-b.x,c.z-b.z)/4)),f=(k,u)=>.5*(2*b[k]+(c[k]-a[k])*u+(2*a[k]-5*b[k]+4*c[k]-d[k])*u*u+(3*b[k]-a[k]-3*c[k]+d[k])*u*u*u);for(let t=0;t<m;t++)p.push({x:f('x',t/m),z:f('z',t/m)})}p.push({...P[n-1]});
+  let L=0;p.forEach((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)],l=Math.hypot(b.x-a.x,b.z-a.z)||1;q.dx=(b.x-a.x)/l;q.dz=(b.z-a.z)/l;if(i)L+=Math.hypot(q.x-a.x,q.z-a.z)});o.vari=[{w:[{hw:3.3}],p,L,fijo:1}]}
+ for(const v of o.vari){let u=v.de,L=v.L||0;if(!v.fijo){v.p=[];for(const w of v.w){const ini=w.a==u,n=Math.max(1,Math.round(w.len/4));for(let k=0;k<n;k++){const q=sobre(w,ini?k*w.len/n:w.len-k*w.len/n);v.p.push({x:q.x,z:q.z,dx:ini?q.dx:-q.dx,dz:ini?q.dz:-q.dz})}L+=w.len;u=ini?w.b:w.a}}
+  const pg=q=>{let d=1e9,k=0;o.S.forEach((p,i)=>{const e=(p.x-q.x)**2+(p.z-q.z)**2;if(e<d){d=e;k=i}});return k};v.i0=pg(v.fijo?v.p[0]:N[v.de]);v.i1=pg(v.fijo?v.p[v.p.length-1]:N[u]);let d=v.i1-v.i0;if(!o.ab&&d<0)d+=o.K;v.g=Math.round(d*o.ds-L);v.m=v.p[v.p.length>>1];v.at=v.g>25}}
+function atajoCartel(o,g){if(!ATJ.m)ATJ.m=[0,1].map(z=>new T.MeshBasicMaterial({map:tex(cv(512,128,(c,w,h)=>{c.fillStyle='#ffc23c';c.fillRect(0,0,w,h);c.fillStyle='#14100a';c.fillRect(8,8,w-16,h-16);c.fillStyle='#ffc23c';c.font='italic 800 78px '+TIP;c.textAlign='center';c.textBaseline='middle';c.fillText('ATAJO',w/2,h/2+5);for(const s of[-1,1])for(let i=0;i<2;i++){const x=w/2+s*(150+i*38);c.beginPath();c.moveTo(x-22,38);c.lineTo(x,88);c.lineTo(x+22,38);c.lineTo(x+22,58);c.lineTo(x,108);c.lineTo(x-22,58);c.fill()}}))}));
+ const fl=new Geo;for(const v of o.vari){if(!v.at)continue;const q=v.p.find((p,i)=>i>1&&o.S.every((r,k)=>k%2||Math.hypot(r.x-p.x,r.z-p.z)>r.hw+4.5))||v.p[2]||v.p[0],H=v.w[0].hw+.9,Y=altura(q.x,q.z),n=lam(0x2a2410,0x1a1404),b=new T.Mesh(new T.BoxGeometry(H*2,1.7,.3),[n,n,n,n,ATJ.m[0],ATJ.m[0]]);b.position.set(q.x,5.3+Y,q.z);b.rotation.y=Math.atan2(q.dx,q.dz);g.add(b);for(const s of[-1,1])caja(.24,6.1,.24,lam(0xffc23c,0x8a5a08),q.x-q.dz*H*s,3+Y,q.z+q.dx*H*s,g);
+  // en un atajo elegido a mano las flechas acompañan todo el camino
+  if(v.fijo)for(let i=5;i<v.p.length-3;i+=5){const p=v.p[i],A=(f,l)=>[p.x+p.dx*f-p.dz*l,.07,p.z+p.dz*f+p.dx*l];for(const m of[-1,1])fl.flat(A(1.5,0),A(0,1.5*m),A(-.7,1.5*m),A(.8,0),null,[1.5,.85,.14])}}
+ if(fl.i.length){const m=fl.mesh(MAT.pint);m.renderOrder=3;g.add(m)}}
+// metros que faltan para la entrada del próximo atajo
+const atajoCerca=()=>{let m=1e9,r=null;if(trk&&trk.vari)for(const v of trk.vari){if(!v.at)continue;let d=v.i0-pl.idx;if(!trk.ab&&d<0)d+=trk.K;d*=trk.ds;if(d>=0&&d<m){m=d;r=v}}ATJ.v=r;return m};
+// metros que le faltan al atajo por el que vas
+const atajoFalta=()=>{let m=1e9,r=1e9;for(const v of trk.vari)if(v.at)v.p.forEach((p,i)=>{const d=(p.x-pl.x)**2+(p.z-pl.z)**2;if(d<m){m=d;r=(v.p.length-1-i)*4}});return m<400?r:1e9};
+function atajo(){if(mode!='race'||!trk||!trk.vari||ev.t=='picada')return;if(!pl.lejos){if(ATJ.hit){const v=ATJ.hit;ATJ.hit=null;let d=pl.idx-v.i0;if(!trk.ab&&d<0)d+=trk.K;if(d*trk.ds>v.g){ATJ.ok++;avisar('¡Atajo! '+v.g+' metros menos',2);suena('elige',.4,1.2,0,.25)}}return}
+ for(const v of trk.vari)if(v.at&&(pl.x-v.m.x)**2+(pl.z-v.m.z)**2<400)ATJ.hit=v}

@@ -9,19 +9,19 @@
 const ESTI={ci:['Cierra','Te tapa el lado por donde venís. Amagá para un lado, esperá que se mueva y pasalo por el otro.'],ar:['Arriesga','Frena tarde y dobla más rápido, pero cada tanto se pasa de largo. Apuralo y aprovechá el error.'],es:['Especula','Te sigue de cerca y se guarda el nitro para el último cuarto de carrera. Sacale ventaja antes.'],pr:['Prolijo','Casi no se equivoca y no te espera. Se le gana con ritmo: buenas frenadas y nada de golpes.'],fo:['Vuela','Gana en la recta y dobla mal. Pasalo en las esquinas.']};
 const PER0={cu:1,re:1,er:1,bl:1,ri:0},PBA={ci:{bl:0,er:.8,cu:.995},ar:{cu:1.045,re:.99,er:2.4,bl:.6},es:{re:.995,er:.7,bl:.5},pr:{cu:1.012,er:.1,bl:0},fo:{cu:.965,re:1.045}},pj=(e,o)=>({...PER0,...PBA[e],e,...o});
 const PERS={
-Rulo:pj('ci',{j:1,q:'te cierra el paso apenas te siente cerca',a:'Esta manzana la doblo con los ojos cerrados. Vos seguime, si podés.',g:'Ni me despeiné. Volvé cuando sepas doblar.',p:'Bueno, la próxima traigo el otro auto. Ah, no. Te lo llevaste.'}),
-Nafta:pj('fo',{j:1,q:'en la recta no lo ves más, pero dobla mal',a:'En la recta no me ves más. Aprovechá ahora para mirarme.',g:'¿Viste? Todo era cuestión de pisarlo.',p:'Me pasaste en las esquinas. En la recta no me pasabas nunca.'}),
-Chispa:pj('ar',{j:1,er:1.9,q:'dobla como nadie y se equivoca seguido',a:'De este lado de las vías se maneja distinto. Ojo con los lomos.',g:'Te avisé lo de los lomos.',p:'Me apuré. Siempre me apuro.'}),
-'Bujía':pj('pr',{j:1,er:.06,q:'no se equivoca nunca: hay que ganarle manejando',a:'Yo no me equivoco. Es aburrido, pero gano.',g:'Lo de siempre.',p:'Una vez me equivoqué. Fue hoy.'}),
-'La Sombra':pj('es',{j:1,er:.4,bl:1.2,q:'guarda el nitro para el final',a:'Nadie me vio llegar. A vos te vi desde la primera carrera.',g:'La noche sigue siendo mía.',p:'Ahora la noche es tuya. Cuidala.'}),
+Kaneda:pj('ci',{j:1,q:'te cierra el paso apenas te siente cerca',a:'Lindo auto. Cuando seas grande, capaz te presto el mío.',g:'Ni me despeiné. Volvé cuando sepas doblar.',p:'Bueno, la próxima traigo el otro auto. Ah, no. Te lo llevaste.'}),
+Ryoga:pj('fo',{j:1,q:'en la recta no lo ves más, pero dobla mal',a:'En la recta no me agarra nadie. En las esquinas… bueno, a veces me pierdo.',g:'¿Viste? Esta vez encontré la meta.',p:'Doblé para cualquier lado. Otra vez.'}),
+Spike:pj('ar',{j:1,er:1.9,q:'dobla como nadie y se equivoca seguido',a:'De este lado de las vías se maneja distinto. Ojo con los lomos.',g:'Te avisé lo de los lomos.',p:'Me apuré. Y encima tengo hambre.'}),
+Takumi:pj('pr',{j:1,er:.06,q:'no se equivoca nunca: hay que ganarle manejando',a:'Estas calles las hago todas las madrugadas, repartiendo. No me equivoco nunca.',g:'Lo de siempre.',p:'Una vez me equivoqué. Fue hoy.'}),
+Alucard:pj('es',{j:1,er:.4,bl:1.2,q:'guarda el nitro para el final',a:'Nadie me vio llegar. A vos te vi desde la primera carrera.',g:'La noche sigue siendo mía.',p:'Ahora la noche es tuya. Cuidala.'}),
 // los tres de cada zona
-Cebolla:pj('ci',{ri:.015}),Tuerca:pj('ar'),Pestillo:pj('es'),
-Manija:pj('ar'),Termo:pj('pr'),Candado:pj('ci'),
-Barrera:pj('ci'),Boleto:pj('es'),Ruleta:pj('ar',{er:2.9,cu:1.055}),
-Paraguas:pj('pr'),Banquina:pj('ar'),Peaje:pj('ci'),
-Zurda:pj('ar',{er:2}),Reloj:pj('pr'),Madruga:pj('es'),
+Krilin:pj('ci',{ri:.015}),Yusuke:pj('ar'),Light:pj('es'),
+Tetsuo:pj('ar'),Rei:pj('pr'),Ryo:pj('ci'),
+Benji:pj('ci'),Faye:pj('es'),Vash:pj('ar',{er:2.9,cu:1.055}),
+Amuro:pj('pr'),Naruto:pj('ar'),Zoro:pj('ci'),
+Motoko:pj('ar',{er:2}),Kenshin:pj('pr'),Hiei:pj('es'),
 // los clásicos
-Tito:pj('fo',{re:1.05}),Mirta:pj('pr'),Cacho:pj('ar')};
+Roshi:pj('fo',{re:1.05}),Bulma:pj('pr'),Seiya:pj('ar')};
 /* lo que hace cada estilo, encima del manejo de rival(). gap: metros que te lleva. Devuelve por cuánto multiplicar la velocidad */
 function estiloVel(a,G,gap,av,pv,dt){let k=1;if(G.e=='es'){a.nt??=G.j?8:6.5;a.niF=0;if(av<.73){if(gap>-7&&gap<70)k=.965}else if(pv>40&&a.nt>0&&a.v>22&&!(a.sus>0)){a.niF=1;a.nt-=dt;k=1.075;estAviso(a,'n',a.name+' larga el nitro que se guardó')}}return k}
 function estiloLado(a,G,gap,h,dt){if(G.e!='ci'||pl.lejos||a.done||mode!='race'||time<4)return;a.cT=(a.cT||0)-dt;if(gap<5||gap>(G.j?30:24)||pl.v<a.v-4){a.cie=0;return}if(a.cie)a.to=a.cie.o;if(a.cT>0)return;const D=dif(),x=clamp(pl.off,-h,h);a.cT=(G.j?.36:.55)*(D.bl>1?.8:D.bl?1:1.7);a.cie={o:D.bl?x:x*.6};if(Math.abs(x-a.off)>1.1&&gap<16)estAviso(a,'c',a.name+' te cierra: amagá y pasalo por el otro lado')}
@@ -32,6 +32,8 @@ const ZCOR=z=>[5,6,7].map(i=>i+z*3).concat(z==2?[20]:[]);
 const climaDe=e=>e.cl??save.rw;// una pista propia puede traer su clima
 function zonaCorre(e,zAu){if(e.mia)return e.cz!=null&&capAb(e.cz)?e.cz:zAu;if(!e.rapida)return e.c||0;if(e.z!=null)return clamp(e.z,0,4);const m=/^r(\d)\./.exec(e.id||'');return m?+m[1]:zAu}
 // mano a mano con cada uno: [le ganaste, te ganó]
+// nombres de antes: el mano a mano que ya tenías pasa al corredor nuevo
+const NOMV={'Rulo': 'Kaneda', 'Nafta': 'Ryoga', 'Chispa': 'Spike', 'Bujía': 'Takumi', 'La Sombra': 'Alucard', 'Cebolla': 'Krilin', 'Tuerca': 'Yusuke', 'Pestillo': 'Light', 'Manija': 'Tetsuo', 'Termo': 'Rei', 'Candado': 'Ryo', 'Barrera': 'Benji', 'Boleto': 'Faye', 'Ruleta': 'Vash', 'Paraguas': 'Amuro', 'Banquina': 'Naruto', 'Peaje': 'Zoro', 'Zurda': 'Motoko', 'Reloj': 'Kenshin', 'Madruga': 'Hiei', 'Tito': 'Roshi', 'Mirta': 'Bulma', 'Cacho': 'Seiya'};function nombresNuevos(){const R=save.riv;if(!R)return;for(const k in NOMV)if(R[k]){R[NOMV[k]]=R[NOMV[k]]||R[k];delete R[k]}}
 const manoA=n=>(save.riv||{})[n]||[0,0],manoTx=n=>{const[g,p]=manoA(n);return!(g+p)?'Primera vez':!g?(p>1?'Te ganó las '+p:'Te ganó la única'):!p&&g>1?'Le ganaste las '+g:'Le ganaste '+g+' de '+(g+p)};
 function manoAnota(Q){const i=Q.findIndex(q=>q.me),R=save.riv=save.riv||{};Q.forEach((q,j)=>{if(q.me||!PERS[q.n])return;const m=R[q.n]=[...manoA(q.n)];m[j>i?0:1]++});guardar()}
 function cartelRivales(){const o=document.createElement('div');o.className='rvs';ai.forEach(a=>{const P=PERS[a.name],p=document.createElement('p'),f=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;p.append(e)};f('b',a.name);f('small',a.car.C.n);f('em',P&&ev.t!='picada'?ESTI[P.e][0]:'',P?P.e:'');f('small',manoTx(a.name));o.append(p)});return o}
