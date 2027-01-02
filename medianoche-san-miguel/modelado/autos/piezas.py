@@ -62,6 +62,7 @@ pts=[('puerta_d',pta_d,vid_d)]+([('puerta_t',pta_t,vid_2)] if p5 else [])
 polF=lambda L,S,yv,r=.012:red([(x*S,float(yv(y))) for x,y in L],r)
 simP=lambda L:red([(x*SM,float(yvF(y))) for x,y in L]+[(-x*SM,float(yvF(y))) for x,y in L[::-1] if x>0],.014)
 faro=polF(A['fP'],SM,yvF) if A.get('fP') else quad(A['faro'][:8],A['faro'][8],SM,yvF); parr=simP(A['pP']) if A.get('pP') else simq(A['parr']) if A.get('parr') else None; toma=simP(A['tP']) if A.get('tP') else simq(A['toma']) if A.get('toma') else None
+POZ=[polF(Q,SM,yvF,.012) for Q in A.get('pozo',[])]
 vb=A['top']; Yb=yvF(vb); par_d=box(-1,-1,9,Yb); Yt=yvT(.56 if A['top']>.52 else .50); par_t=box(-1,-1,9,Yt)
 if A.get('caja'): A['cola']=[(W-.205)/SR,(W-.005)/SR]+A['cola'][2:]; par_t=box(-1,-1,W+.13,Yt)
 q=A['cola']; cola=polF(A['cP'],SR,yvT,.016) if A.get('cP') else quad([q[0],q[2],q[0],q[3],q[1],q[3],q[1],q[2]],A['cn'],SR,yvT)
@@ -136,6 +137,7 @@ else:
     pd=refinar(pd,lambda M:M.a['h']-Yb+.02,.03,1); pd=correr(pd,env(sh,Yb,vo)); 
     AN=A.get('anti'); an_s=Point(AN[0]*SM,yvF(AN[1])).buffer(AN[2]*1.5) if AN else None
     if AN: pd=cortar(pd,afuera(an_s,sh,m=0))
+    for Z in POZ: pd=cortar(pd,afuera(Z,sh,m=0))
     FA=A.get('falda')
     if FA: pon('plastico',con_pared(cortar(pd,lambda M:M.a['h']-yvF(FA[0])),.03,filtro=nocentro),'paragolpe_d',1); pd=cortar(pd,lambda M:yvF(FA[0])-M.a['h'])
     pon(PBM,con_pared(pd,.035,filtro=nocentro),'paragolpe_d',1)
@@ -171,6 +173,20 @@ def disco(c,n,P,mat,pieza):
     n=n/np.linalg.norm(n); u=np.cross([0,1,0],n);u/=np.linalg.norm(u);w=np.cross(n,u); a=np.linspace(0,2*np.pi,25); m=grilla(np.array([[c+(u*np.cos(t)+w*np.sin(t))*rr+n*d for t in a] for rr,d in P])); pon(mat,orientar(m,c-n*.2),pieza,2)
 def pto(s0,h0,k='h',co=None): 
     i=np.argsort((COST.a['s']-s0)**2+(COST.a[k]-h0)**2)[:4]; return COST.p[i].mean(0),COST.n[i].mean(0)
+for Z in POZ:   # nichos del paragolpes, con su antiniebla
+    z_=cortar(fren,dentro(Z,sh,m=0)); pon('negro',pared(correr(z_,OFF),.055),'paragolpe_d',2); pon('oscuro',correr(z_.copia(),-.048),'paragolpe_d',2)
+    k=cortar(z_,afuera(Z.buffer(-.009),sh,m=0)); pon('negro',con_pared(correr(k,OFF+.002),.012,n=200),'paragolpe_d',2)
+if A.get('niebla'):
+    c,n=pto(A['niebla'][0]*SM,float(yvF(A['niebla'][1]))); n=n*[.5,.2,1]; r_=A['niebla'][2]; c=c-n/np.linalg.norm(n)*.022
+    disco(c,n,[(r_*1.25,-.03),(r_*1.25,.008),(r_*1.06,.011),(r_*1.0,-.002)],'plata','paragolpe_d'); disco(c,n,[(r_,-.0),(r_*.6,.008),(.0001,.011)],'cristal','paragolpe_d')
+from shapely.geometry import LineString
+def filos(L,M,co,S,yv,pz):  # tiras finas de cromo o de plástico que siguen una línea
+    for pts_,w,mat,d in L:
+        b=LineString([(x*S,float(yv(y))) for x,y in pts_]).buffer(w/2,cap_style=2,join_style=1); en=pts_[0][0]<=0
+        q=cortar(M,dentro(b,co,m=0)); pz_=pz[0] if pts_[0][1]>pz[2] else pz[1]
+        if len(q.t): pon(mat,con_pared(correr(q,d+(OFF if pz_==pz[1] else 0)),.010,filtro=nocentro,n=500),pz_,1)
+filos(A.get('filoF',[]),fren,sh,SM,yvF,('frente','paragolpe_d',A['top']))
+filos(A.get('filoT',[]),tras,rg,SR,yvT,('porton','paragolpe_t',.56))
 x0,y0_,x1,y1_=faro.bounds
 if A.get('redondo'):
     fa_=cortar(fren,dentro(faro,sh,m=0)); pon('oscuro',correr(fa_,-.012),'optica',2)
@@ -232,7 +248,7 @@ if TI:
     y_=float(yvT(TI[0])) if TI[0]<2 else yP+(.105 if A.get('mod') else .135); lx=X0-.012 if TI[3] is None else TI[3]*SR; b=box(-1,y_-TI[1],lx,y_+TI[1]).buffer(-.004).buffer(.004)
     banda(tras,b,rg,.008 if TI[2]!='rojov' else .004,TI[2],'porton',420)
 if A.get('mod') and not CAJA:    # reflectores del paragolpes
-    yR=float(yvT(.235)); banda(tras,red(box(.64*SR,yR-.013,.86*SR,yR+.013),.008),rg,vo+.010,'rojov','paragolpe_t',120)
+    RF=A.get('refl',[.64,.86,.235]); yR=float(yvT(RF[2])); banda(tras,red(box(RF[0]*SR,yR-.013,RF[1]*SR,yR+.013),.008),rg,vo+.010,'rojov','paragolpe_t',120)
 if A.get('mod') and SED and not CAJA:   # tercera luz, arriba de la luneta
     yL=LUNETA.p[:,1].max(); q=cortar(LUNETA,lambda M:np.maximum(np.abs(M.p[:,0])-.15,np.abs(M.p[:,1]-(yL-.052))-.009)); pon('rojov',correr(q,.004),'vidrio_porton',1) if len(q.t) else None
 if A.get('vcr') and not LIV:     # cromado al pie de las ventanillas
@@ -272,7 +288,7 @@ for z_ in(zf,zr):
     a=np.linspace(-.35,np.pi+.35,30); R_=RA-.012; xa=W-.07; T_=np.array([[(x,RR+R_*np.sin(t),z_+R_*np.cos(t)) for x in(xa,xa-.28)] for t in a]); T_=np.concatenate([T_,np.array([[(xa-.28,RR,z_)]]*30)],1); pon('oscuro',grilla(T_),'piso',2)
 # ---------- cáscara negra de atrás ----------
 vids=[v for v in(vid_d,vid_2,vid_3) if v is not None]
-hue=lambda M:np.maximum.reduce([-dist(v,*zy(M))-.012 for v in vids]+[np.where(TRA(M),-dist(vent,*xy(M))-.01,-9) if vent is not None else np.full(len(M.p),-9.)]+[np.where(M.a['s']<SM+.2,-dist(P,*sh(M)),-9) for P in(faro,parr,toma) if P is not None]+[np.where(LARGO-M.a['s']<SR+.2,-dist(cola,*rg(M)),-9)])
+hue=lambda M:np.maximum.reduce([-dist(v,*zy(M))-.012 for v in vids]+[np.where(TRA(M),-dist(vent,*xy(M))-.01,-9) if vent is not None else np.full(len(M.p),-9.)]+[np.where(M.a['s']<SM+.2,-dist(P,*sh(M)),-9) for P in(faro,parr,toma,*POZ) if P is not None]+[np.where(LARGO-M.a['s']<SR+.2,-dist(cola,*rg(M)),-9)])
 pon('oscuro',correr(cortar(C0,hue),-.024),'piso',1)
 PISO=piT+.30
 if SED and not CAJA: pon('oscuro',correr(BAUL.copia(),-.022),'porton',1)
