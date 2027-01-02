@@ -3,7 +3,7 @@
 const DOS={on:false,q:false,k:null,i:{l:0,r:0,g:0,b:0,h:0,n:0,s:0},C:[null,null],h:0},KEY2={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'g',ArrowDown:'b',ShiftRight:'n',ControlRight:'h',Numpad0:'h',Enter:'h'};
 const dosPuede=e=>e&&(e.t=='circuito'||e.t=='sprint')&&!e.dia&&!e.tren,dosAuto=()=>save.cars.includes(DOS.k)?DOS.k:save.cars.find(k=>k!=save.k)??save.k;
 function dosArmar(){// después de largar: saca a los rivales y pone al segundo jugador al lado
- ai.forEach(a=>quitar(a.car));ai=[];const k=dosAuto(),a=nuevo(makeCar(k,PAINT[(save.p+3)%8],NEON[(save.n+2)%NEON.length],{...tuDe(k),...mejorPara(cfPara(ev))}));a.name=otroNom();a.hum=1;ubicar(pl,trk,trk.sx-2,-2.2);ubicar(a,trk,trk.sx-2,2.2);apoyar(a);a.nit=.5;ai.push(a);
+ ai.forEach(a=>quitar(a.car));ai=[];const k=dosAuto(),a=nuevo(makeCar(k,PAINT[(save.p+3)%8],NEON[(save.n+2)%NEON.length],{...tuDe(k),...mejorPara(cfPara(ev),k)}));a.name=otroNom();a.hum=1;ubicar(pl,trk,trk.sx-2,-2.2);ubicar(a,trk,trk.sx-2,2.2);apoyar(a);a.nit=.5;ai.push(a);
  tran.forEach(t=>sc.remove(t.m.g));tran=[];DOS.on=true;DOS.C=[null,null];for(const k in DOS.i)DOS.i[k]=0;DOS.fx=[FX.on,REFL];FX.on=false;REFL=false;document.body.classList.add('dos');$('fx').style.opacity=0;$('d1').hidden=$('d2').hidden=false}
 function dosFin(){if(!DOS.on)return;DOS.on=false;document.body.classList.remove('dos');$('d1').hidden=$('d2').hidden=true;ren.setScissorTest(false);[FX.on,REFL]=DOS.fx;tam();camIni=true}
 // le presta la escena a uno de los dos

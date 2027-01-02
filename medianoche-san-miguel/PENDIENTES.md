@@ -2,6 +2,13 @@
 
 Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final está lo que falta, en orden.
 
+
+## Para después de la Alpha
+- [ ] Casilla de mail para **Opiná** (`BUZON` en `buzon.js`) y confirmarla una vez
+- [ ] Historia, segunda parte: zonas 4 y 5
+- [ ] En línea: más de dos, y probarlo entre casas y redes distintas
+- [ ] Sumar los lugares que propongan los que jueguen
+
 ## Pistas y lugares
 - [x] **Feria persa:** poder pasar por adentro, como atajo o como parte de la pista, con puestos de feria a los lados
 - [x] **Shopping:** entrar por un lado, cruzarlo por adentro, pasar al estacionamiento, subir un piso y saltar de vuelta a la calle
