@@ -140,3 +140,5 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [ ] **Sonidos reales** para todo el juego (CC0)
 - [x] **Atajos señalizados** y el de Perón en la primera carrera, explicado por Serena (5.8)
 - [x] **Nombres de animé** para los corredores y Serena con dibujo nuevo (5.8)
+- [x] **Mapas con foto aérea** de la ciudad y bajada desde el cielo en modo libre (5.9)
+- [x] **Si la página se recarga, seguís donde estabas** (5.9)

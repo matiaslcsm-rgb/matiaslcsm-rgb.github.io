@@ -1,7 +1,7 @@
 /* ---------- PORTADA, MENÚ, GUÍA Y PRÁCTICA ----------
    La portada recorre la ciudad de verdad, con dos autos del barrio adelante. El menú se maneja con mouse, dedo,
    teclado (flechas, Enter, Q y E, Esc) o joystick. */
-const VERSION='5.8',TIT={on:false,s:0,u:0,L:0,t:0,cars:[]};
+const VERSION='5.9',TIT={on:false,s:0,u:0,L:0,t:0,cars:[]};
 const TOMAS=[['Domingo Perón','Rodríguez Peña','Tribulato',[9,15],2.6],['Paunero','Rodríguez Peña','Tribulato',[6,24],1.3],['Faustino Sarmiento','Rodríguez Peña','Tribulato',[20,29],-2.2],['Balbín','José María Paz','Domingo Perón',[31,12],2.4]];
 function toma(i){const[c,a,b,ks,of]=TOMAS[i%TOMAS.length],A=cruce(c,a),B=cruce(c,b);TIT.cars.forEach(q=>quitar(q));TIT.cars=[];if(!A||!B)return;TIT.i=i;TIT.L=Math.hypot(B.x-A.x,B.z-A.z);TIT.a=A;TIT.fx=(B.x-A.x)/TIT.L;TIT.fz=(B.z-A.z)/TIT.L;TIT.u=18;TIT.of=of;TIT.t=0;for(const k of ks){const R=CARS[k].R,q=makeCar(k,PAINT[R.p],NEON[R.ne],R.t,save.cal==2||touch);q.b.position.y=-q.low;TIT.cars.push(q)}TIT.esp=1}
 // la toma no arranca hasta que la cuadra está armada: mientras tanto sigue la pantalla en negro, y la próxima se prepara de a poco
@@ -101,6 +101,6 @@ if('serviceWorker'in navigator&&location.protocol=='https:'&&/github\.io$/.test(
 // arranca cuando ya cargó todo: lo llama serena.js, que es el último archivo
 function arrancarJuego(){menu();
 // los modelos de la calle se arman antes de abrir, así la portada y las carreras no se cortan
-if(!window.__noloop||window.__portada)(function arma(){PSIG=0;const n=PMOD.size;prepararParados(1);if(PMOD.size>n&&PMOD.size<30){$('iniT').textContent='Estacionando autos… '+PMOD.size;setTimeout(arma,0)}else{$('iniT').textContent='Afinando motores…';setTimeout(()=>{try{preparar_sonidos();rugido();motor(tipoMotor(save.k,save.put[save.k]||{}))}catch(e){}$('iniT').textContent='Prendiendo las luces…';setTimeout(()=>{calentar();abrirPortada()},30)},20)}})()}
+if(!window.__noloop||window.__portada)(function arma(){PSIG=0;const n=PMOD.size;prepararParados(1);if(PMOD.size>n&&PMOD.size<30){$('iniT').textContent='Estacionando autos… '+PMOD.size;setTimeout(arma,0)}else{$('iniT').textContent='Afinando motores…';setTimeout(()=>{try{preparar_sonidos();rugido();motor(tipoMotor(save.k,save.put[save.k]||{}))}catch(e){}$('iniT').textContent='Prendiendo las luces…';setTimeout(()=>{calentar();typeof vueSigue=='function'&&!window.__noloop&&vueSigue()||abrirPortada();typeof aereaPide=='function'&&setTimeout(aereaPide,1500)},30)},20)}})()}
 // a quien ya tenía las tapas cobradas de antes se le dan los vinilos
 if((save.tap||0)>2){regalo(TAPR[2]);if(save.tap>4)regalo(TAPR[4])}

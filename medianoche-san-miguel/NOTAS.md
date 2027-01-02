@@ -364,6 +364,14 @@
 - Reflejo en gráficos Ultra: `quitar` sacaba de la lista materiales compartidos y desde la tercera carrera quedaban mal; corregido
 - Detalle fino en postes, cordones, cornisas, portones y persianas: `LISO_`, `conGrano`, `muro`. `SIMPLE` los apaga en el celu y en Liviano; pasados los 55 m no se calculan. Peso en la compu igual a la 5.4
 
+## 5.9 · La ciudad desde el cielo y seguir donde estabas
+
+- `aerea.js`: foto aérea de noche de toda la ciudad del juego (4096 x 3218, 1,1 MB). Se saca con `herramientas/aerea.py todo` (154 cuadros de 360 m mirando la ciudad desde arriba) y se une con `herramientas/aereajunta.py`. Si cambian las calles o los edificios, hay que volver a sacarla y subir el `?v=` en `aereaPide()`.
+- `cielo.js`, mapas del menú: `vista()` dibuja la foto con la pista encendida, y `vistaAnima()` hace correr una luz por el recorrido.
+- `cielo.js`, la bajada: al salir en modo libre, tres saltos hacia arriba, paneo hasta la pista y tres saltos hacia abajo (`CIE.S`). Los de cerca son la ciudad de verdad; los de lejos, la foto. La carrera se arma durante el paneo. Espacio la saltea.
+- `cielo.js`, recargas: el juego no se recarga solo, pero la página puede hacerlo (versión nueva del artifact, poca memoria, F5). Cada 2 s se anota qué estabas haciendo y, si vuelve a abrir antes de 25 s, sigue ahí sin pasar por la portada. Si se cae la placa de video, recarga y sigue.
+- Pruebas: `baja.py` (fotos de cada paso) y `sigue.py` (recargas con el juego andando).
+
 ## 5.8 · Atajos, Serena nueva y corredores con nombre de animé
 
 - Atajos (final de `pista.js`): cada variante que acorta más de 25 m lleva cartel dorado en la entrada, flechas en el piso y línea dorada en el mapa chico. `e.ata` (lista de puntos) elige uno a mano; así va el de Vuelta a la plaza, por Perón (216 m menos). `variantes` ya no acepta caminos que acorten más de 210 m, porque regalaban la carrera. No todas las carreras tienen.
