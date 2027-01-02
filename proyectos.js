@@ -20,7 +20,7 @@ const PROYECTOS = [
     seccion: "juegos",
     emoji: "🏁",
     color: "#0891b2",
-    estado: "Alpha 1.0 · gratis · mejor en PC",
+    estado: "Alpha 1.1 · gratis · mejor en PC",
     portada: true,
     destacado: true,
     imagen: "medianoche-san-miguel/tarjeta.jpg",
