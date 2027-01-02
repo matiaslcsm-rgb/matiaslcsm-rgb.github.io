@@ -13,13 +13,16 @@ function pedirChapa(n){const o=window.CHAPAS&&CHAPAS[n];if(!o||o.c||CHPED.has(n)
 const CHD=new Map;
 function chapaDatos(n){let d=CHD.get(n);if(d!==undefined)return d;const o=window.CHAPAS&&CHAPAS[n];if(!o){CHD.set(n,null);return null}const M=o.m?{dy:0,...o.m}:M208,{q:CHQ,dy:CHDY,dz:CHDZ}=M,CHESC=(M.e||2.3)/32767*CHQ;
  const bin=(s,C)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new C(u.buffer)},
-  geo=([p,mat,P,N,I])=>{const a=bin(P,Int16Array),n=bin(N,Int16Array),m=a.length/3,V=new Float32Array(m*3),U=new Float32Array(m*2),fr=2.4,vid=mat=='vidrio'||mat=='vidriofaro',top=p=='capo'||p=='techo';
+  geo=([p,mat,P,N,I])=>{const a=bin(P,Int16Array);let n=bin(N,Int16Array),J=bin(I,Uint16Array),V,U;const m=a.length/3;V=new Float32Array(m*3);U=new Float32Array(m*2);const fr=2.4,vid=mat=='vidrio'||mat=='vidriofaro',top=p=='capo'||p=='techo',cl=new Uint8Array(m),uvEn=(i,k)=>{const x=V[i*3],y=V[i*3+1],z=V[i*3+2];if(!k){U[i*2]=(z+fr)*PXM/1024;U[i*2+1]=1-(768+x*PXM)/1024}else{U[i*2]=(k==1?fr-z:z+fr)*PXM/1024;U[i*2+1]=1-((k==1?256:512)-Math.min(y,1.19)*PXM)/1024}};
    for(let i=0;i<m;i++){const x=V[i*3]=a[i*3]*CHESC,y=V[i*3+1]=a[i*3+1]*CHESC+CHDY*CHQ,z=V[i*3+2]=a[i*3+2]*CHESC+CHDZ*CHQ;
     if(vid){U[i*2]=z*.9+x*.75;U[i*2+1]=y*.9}
-    else if(top||p=='todo'&&n[i*3+1]>19000&&y>.72){U[i*2]=(z+fr)*PXM/1024;U[i*2+1]=1-(768+x*PXM)/1024}
-    else{U[i*2]=(x>0?fr-z:z+fr)*PXM/1024;U[i*2+1]=1-((x>0?256:512)-Math.min(y,1.19)*PXM)/1024}}
+    else uvEn(i,cl[i]=top||p=='todo'&&n[i*3+1]>19000&&y>.72?0:x>0?1:2)}
+   /* la pintura tiene tres hojas: techo, lado derecho y lado izquierdo. Un triángulo que pisa dos hojas estiraba el dibujo de una a
+      otra y se veía roto en el medio del baúl: cada triángulo usa una sola, y el vértice que comparte se repite con la otra hoja */
+   if(!vid){const X=[],M=new Map;for(let t=0;t<J.length;t+=3){const q=[J[t],J[t+1],J[t+2]],c=q.map(i=>cl[i]);if(c[0]==c[1]&&c[1]==c[2])continue;const ar=c.filter(k=>!k).length,k=ar>1?0:V[q[0]*3]+V[q[1]*3]+V[q[2]*3]>0?1:2;for(let j=0;j<3;j++)if(c[j]!=k){const h=q[j]*3+k;let d=M.get(h);if(d==null){d=m+X.length;M.set(h,d);X.push([q[j],k])}J[t+j]=d}}
+    if(X.length&&m+X.length<65536){const V2=new Float32Array((m+X.length)*3),U2=new Float32Array((m+X.length)*2),n2=new Int16Array((m+X.length)*3);V2.set(V);U2.set(U);n2.set(n);X.forEach(([i,k],e)=>{const d=m+e;for(let j=0;j<3;j++){V2[d*3+j]=V[i*3+j];n2[d*3+j]=n[i*3+j]}});V=V2;U=U2;n=n2;X.forEach(([i,k],e)=>uvEn(m+e,k))}else if(X.length)J=bin(I,Uint16Array)}
    let col=null;if(mat=='rojo'){let c=0,X=0,Y=0,Z=0,a=9,b=-9;for(let i=0;i<m;i++)if(V[i*3+2]<-1){const x=Math.abs(V[i*3]);c++;X+=x;Y+=V[i*3+1];Z+=V[i*3+2];a=Math.min(a,x);b=Math.max(b,x)}if(c)col=[X/c,Y/c,Z/c,b-a]}
-   const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(V,3));g.setAttribute('normal',new T.BufferAttribute(n,3,true));g.setAttribute('uv',new T.BufferAttribute(U,2));g.setIndex(new T.BufferAttribute(bin(I,Uint16Array),1));return{p,mat,g:fija(g),col}};
+   const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(V,3));g.setAttribute('normal',new T.BufferAttribute(n,3,true));g.setAttribute('uv',new T.BufferAttribute(U,2));g.setIndex(new T.BufferAttribute(J,1));return{p,mat,g:fija(g),col}};
  const m2=(q)=>q.map(r=>r.map(([x,y,z])=>[x*CHQ,(y+CHDY)*CHQ,(z+CHDZ)*CHQ]));
  d={o,M,FR:m2(o.FR),TR:m2(o.TR),_c:null,_l:null,get c(){return this._c||(o.c?this._c=o.c.map(geo):null)},get l(){return this._l||(this._l=o.l.map(geo))}};
  CHD.set(n,d);return d}
@@ -117,7 +120,7 @@ function danoNivel(D){return D?clamp(D.z[0]*.4+(D.z[1]+D.z[2])*.2+D.z[3]*.2,0,1)
 function danoSuma(c,G,f){const k=c.car.k,s=save.dan||(save.dan={}),D=s[k]||(s[k]={z:[0,0,0,0],g:[]}),[px,,pz_,,,,H]=G,v=Math.max(0,f-6)*.0088;if(Math.abs(pz_)>1.25||Math.abs(px)<.6)D.z[pz_>0?0:3]=Math.min(1,D.z[pz_>0?0:3]+v);if(Math.abs(px)>.45)D.z[px>0?1:2]=Math.min(1,D.z[px>0?1:2]+v*.8);
  // muchos golpes chicos en el mismo lugar cuentan como uno
  const i=D.g.findIndex(q=>Math.hypot(q[0]-px,q[2]-pz_)<.22&&q[6]<=H+.01);if(i>=0&&D.g.length>12)D.g.splice(i,1);D.g.push(G);if(D.g.length>DAN_MAX){let m=0;D.g.forEach((q,j)=>{if(q[6]<D.g[m][6])m=j});D.g.splice(m,1)}}
-/* arreglar es gratis; correr con el auto chocado resta reputación, sin bajar nunca de nivel */
+/* el auto se arregla solo al terminar: largar() y aMenu() llaman a arreglar(). Correr con el auto chocado resta reputación, sin bajar nunca de nivel */
 const danoHay=k=>{const D=danoOn()&&danoDe(k);return!!(D&&D.g.length)},danoPct=k=>danoHay(k)?Math.round(danoNivel(danoDe(k))*100):0,autoSano=k=>danoPct(k)<6;
 const danoResta=k=>danoHay(k)?Math.max(danoPct(k)<1?0:10,Math.round(danoNivel(danoDe(k))*90)*5):0;
 function restaRep(v){const N=nivelDe(save.xp),t=Math.min(v,N.n>=NMAX?v:Math.floor(N.r*pide(N.n)+.5));save.xp-=t;return t}

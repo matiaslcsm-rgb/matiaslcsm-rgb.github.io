@@ -137,8 +137,12 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] Asfalto mojado con charcos; trompas y colas de Cronos, Corolla y Vento (5.6)
 - [x] **Menú nuevo:** menos información por pantalla y más estética (5.7)
 - [x] **Tutorial en las primeras carreras:** cada una presenta un sistema del juego, con Serena (5.7)
-- [ ] **Sonidos reales** para todo el juego (CC0)
+- [x] **Sonidos nuevos** de motor, arranque, gomas y golpes (6.0)
+- [ ] **Palanca y freno de mano grabados** (CC0, falta bajarlos)
 - [x] **Atajos señalizados** y el de Perón en la primera carrera, explicado por Serena (5.8)
 - [x] **Nombres de animé** para los corredores y Serena con dibujo nuevo (5.8)
 - [x] **Mapas con foto aérea** de la ciudad y bajada desde el cielo en modo libre (5.9)
 - [x] **Si la página se recarga, seguís donde estabas** (5.9)
+- [x] **Tránsito parejo** y con choques, rivales que chocan postes, nitro sin trampa, auto sano al terminar (6.0)
+- [x] **Rivales en los derrapes**, con choques y puntos (6.0)
+- [ ] **Imagen más cerca de la segunda época del género:** piso mojado con reflejos, luces con más halo, más profundidad de noche

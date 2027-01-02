@@ -1,6 +1,7 @@
 /* ---------- SONIDO ----------
-   Todo se fabrica acá, sin grabaciones ajenas. El motor se calcula explosión por explosión: cada cilindro empuja un
-   pulso por el caño, que resuena según el largo y el silenciador. Se arman vueltas cerradas a varias revoluciones,
+   La base de los motores, el arranque, las gomas y parte de los golpes salen de muestras.js (uso libre). Cada auto le pone su
+   caño, su brillo y sus ruidos a la base de cuatro, seis u ocho cilindros. Si falta el banco, el motor se calcula explosión por
+   explosión. Se arman vueltas cerradas a varias revoluciones,
    con carga y sin carga, y en carrera se mezclan las dos más cercanas. Los golpes salen de modos de chapa, vidrio y plástico. */
 const SR=44100,buf=(n,sr)=>new AudioBuffer({length:n,sampleRate:sr,numberOfChannels:1});let AC=null,au={};
 const SON={listo:false,mot:new Map,b:{},riv:[]};
@@ -14,7 +15,29 @@ const RPMS=[850,1500,2300,3200,4200,5300,6500,7800];
 // un filtro resonante que da dos vueltas al bucle: la segunda ya viene estable y cierra sin salto
 function reson(x,sr,f,q,g,y){const w=TAU*Math.min(f,sr*.45)/sr,a=Math.sin(w)/(2*q),b0=a,a0=1+a,a1=-2*Math.cos(w),a2=1-a,n=x.length;let x1=0,x2=0,y1=0,y2=0;for(let k=0;k<2;k++)for(let i=0;i<n;i++){const v=(b0*x[i]-b0*x2-a1*y1-a2*y2)/a0;x2=x1;x1=x[i];y2=y1;y1=v;if(k)y[i]+=v*g}}
 function reson1(x,sr,f,q,g,y){const w=TAU*Math.min(f,sr*.45)/sr,a=Math.sin(w)/(2*q),a0=1+a,a1=-2*Math.cos(w),a2=1-a;let x1=0,x2=0,y1=0,y2=0;for(let i=0;i<x.length;i++){const v=(a*x[i]-a*x2-a1*y1-a2*y2)/a0;x2=x1;x1=x[i];y2=y1;y1=v;y[i]+=v*g*3}}
-function vuelta(M,rpm,carga,sr){const ciclo=120/rpm,N=Math.max(2,Math.round(.9/ciclo)),n=Math.round(ciclo*N*sr),x=new Float32Array(n),y=new Float32Array(n);let q=rpm*7+carga*13|1;const az=()=>(q=q*16807%2147483647)/2147483647*2-1;
+/* El banco: 8 bits logarítmicos en base64. mue(n) devuelve las muestras de ese nombre ya abiertas */
+const MUE={};function mue(n){if(MUE[n])return MUE[n];if(typeof MUE_I=='undefined')return[];if(!MUE.b){const s=atob(MUE_D),b=MUE.b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);MUE.t=Float32Array.from({length:256},(_,i)=>{const q=(i-128)/127;return Math.sign(q)*(Math.pow(256,Math.abs(q))-1)/255})}
+ return MUE[n]=MUE_I.filter(q=>q.n==n).map(q=>{const d=new Float32Array(q.l);for(let i=0;i<q.l;i++)d[i]=MUE.t[MUE.b[q.i+i]];return{...q,d}})}
+const mueBuf=q=>{const B=buf(q.d.length,22050);B.getChannelData(0).set(q.d);return B};
+/* Una vuelta cerrada hecha con el banco. Tres cilindros usan la base de seis a la mitad de vueltas y cinco la de cuatro un poco más
+   arriba: así la cantidad de explosiones por segundo es la que corresponde. */
+function vueltaM(M,rpm,carga,sr){const n_=M.c>6?'v8':M.c==6||M.c==3?'i6':'i4',L=mue(n_).filter(q=>q.c==(carga?1:0));if(!L.length)return null;const cb=n_=='v8'?8:n_=='i6'?6:4,re=rpm*M.c/cb;/* el timbre se corre según el auto: se parte de una vuelta grabada más abajo o más arriba y se la lleva al tono justo */const rf=re/clamp(Math.pow(M.cu[0][0]/105,1.5)*(.8+.4*((M.cu[6]?M.cu[6][0]:400)*.0137%1)),.62,1.6);let b=L[0];for(const q of L)if(Math.abs(Math.log(q.r/rf))<Math.abs(Math.log(b.r/rf)))b=q;
+ const S=b.d,sl=S.length,n=Math.round(sl*b.r/re*sr/22050),x=new Float32Array(n),y=new Float32Array(n),K=Math.round(b.v*cb),P=n/K;let q=rpm*7+carga*13|1;const az=()=>(q=q*16807%2147483647)/2147483647*2-1;
+ // paso a las vueltas justas, con interpolación de cuatro puntos sobre el bucle
+ for(let i=0;i<n;i++){const f=i*sl/n,k=f|0,t=f-k,a=S[(k-1+sl)%sl],c=S[k%sl],d=S[(k+1)%sl],e=S[(k+2)%sl];x[i]=c+.5*t*(d-a+t*(2*a-5*c+4*d-e+t*(3*(c-d)+e-a)))}
+ // reparto desparejo entre cilindros y ralentí de leva brava: cada explosión con su fuerza
+ {const le=(M.le||0)*clamp((3000-rpm)/2000,0,1),G=Array.from({length:K},(_,k)=>1+(M.v[k%M.c]-.93)*(carga?.9:.6)+az()*(.03+le*.42));for(let i=0;i<n;i++){const u=i/P,k=u|0,t=u-k,g=.5-.5*Math.cos(Math.PI*t);x[i]*=G[k%K]*(1-g)+G[(k+1)%K]*g}}
+ const vt=M.vt&&rpm>=M.vt?1:0;let m=0,r0=0;for(let i=0;i<n;i++)r0+=x[i]*x[i];r0=Math.sqrt(r0/n);
+ // el caño propio de cada auto, por encima de la base
+ const D=Math.max(8,Math.round(M.l/1000*sr*2)),z=new Float32Array(n);let lp=0;for(let k=0;k<2;k++)for(let i=0;i<n;i++){const r=z[(i-D+n*2)%n];lp+=(r-lp)*.42;z[i]=x[i]-lp*(carga?.3:.36)}
+ for(const[f,Q,g]of M.cu)reson(z,sr,f,Q*.7,g*(f>300?1.5:.8),y);let r1=0;for(let i=0;i<n;i++)r1+=y[i]*y[i];r1=Math.sqrt(r1/n)||1;for(let i=0;i<n;i++)y[i]=x[i]*.5+y[i]*r0/r1*1.05;
+ if(M.di){const g=new Float32Array(n),w=new Float32Array(n),L=Math.min(P*.3,sr*.004)|0,gd=(carga?.8:1.15)*clamp(1.5-rpm/4200,.45,1.2);for(let k=0;k<K;k++){const i0=k*P+P*.04|0,a=gd*(.75+.35*Math.abs(az()));for(let i=0;i<L;i++)g[(i0+i)%n]+=az()*a*(1-i/L)}reson(g,sr,980,3,1.5,w);reson(g,sr,1750,3.4,1.2,w);reson(g,sr,2900,3,.7,w);let e=0;for(let i=0;i<n;i++)e+=w[i]*w[i];e=Math.sqrt(e/n)||1;for(let i=0;i<n;i++)y[i]+=w[i]/e*r0*.5*M.di}
+ if(carga){const r=new Float32Array(n),w=new Float32Array(n);for(let i=0;i<n;i++)r[i]=az()*(.5+.5*Math.sin(i/P*TAU));reson(r,sr,(420+rpm*.05)*(M.fa||1),1.6,.5,w);reson(r,sr,1500+rpm*.12,2.2,.2,w);let e=0;for(let i=0;i<n;i++)e+=w[i]*w[i];e=Math.sqrt(e/n)||1;for(let i=0;i<n;i++)y[i]+=w[i]/e*r0*.16*(M.ad||1)*(vt?1.7:1)}
+ const c=(carga?M.ag*1.5*(vt?1.4:1)*(.55+rpm/9000):M.ag*.62),al=1-Math.exp(-TAU*c/sr);let s=0;for(let k=0;k<2;k++)for(let i=0;i<n;i++){s+=(y[i]-s)*al;if(k)x[i]=s}
+ for(let i=0;i<n;i++)m=Math.max(m,Math.abs(x[i]));
+ if(M.tq){const g=new Float32Array(n),t=new Float32Array(n),L=sr*.0016|0,K2=K*2,a0=M.tq*(carga?.35:.8)*clamp(1.35-rpm/4600,.12,1);for(let k=0;k<K2;k++){const i0=(k+.3)*n/K2|0,a=a0*(.6+.4*Math.abs(az()))*(k%2?.7:1);for(let i=0;i<L;i++)g[(i0+i)%n]+=az()*a*(1-i/L)}reson(g,sr,2300,5,1,t);reson(g,sr,3900,5,.7,t);let w=0;for(let i=0;i<n;i++)w=Math.max(w,Math.abs(t[i]));if(w)for(let i=0;i<n;i++)x[i]+=t[i]/w*m*.4*a0}
+ let e=0;for(let i=0;i<n;i++){x[i]=Math.tanh(x[i]/m*(carga?1.7:1.15));e+=x[i]*x[i]}e=.3/Math.sqrt(e/n);const B=buf(n,sr),d=B.getChannelData(0);for(let i=0;i<n;i++)d[i]=x[i]*e;return B}
+function vuelta(M,rpm,carga,sr){const mu=window.__sinmue?null:vueltaM(M,rpm,carga,sr);if(mu)return mu;const ciclo=120/rpm,N=Math.max(2,Math.round(.9/ciclo)),n=Math.round(ciclo*N*sr),x=new Float32Array(n),y=new Float32Array(n);let q=rpm*7+carga*13|1;const az=()=>(q=q*16807%2147483647)/2147483647*2-1;
  const le=(M.le||0)*clamp((3000-rpm)/2000,0,1),P=n/N/M.c,vt=M.vt&&rpm>=M.vt?1:0,an=P*(carga?.34:.2)*(M.pu||1)*(vt?.8:1),fu=carga?1:.34;for(let k=0;k<N*M.c;k++){const i0=k*P+az()*P*(.012+le*.09)+(k%2?P*(M.ds||0):0),f=M.v[k%M.c]*fu*(1+az()*((carga?.07:.28)+le*.45));const L=P*.95|0;for(let i=0;i<L;i++){const t=i/an,e=t<.12?t/.12:Math.exp(-(t-.12)*2.4),ru=az()*M.as*e*(carga?.55:.35);x[(i0+i+n|0)%n]+=f*(e*1.25-.42*Math.exp(-(((i-an*1.7)/(an*.8))**2)))+ru*f}}
  // ida y vuelta por el caño
  const D=Math.max(8,Math.round(M.l/1000*sr*2)),z=new Float32Array(n);let lp=0;for(let k=0;k<3;k++)for(let i=0;i<n;i++){const r=z[(i-D+n*2)%n];lp+=(r-lp)*.42;z[i]=x[i]-lp*(carga?.58:.66)}
@@ -87,7 +110,11 @@ function preparar_sonidos(){const b=SON.b,V=(k,f)=>Array.from({length:k},f);
  b.rueda=lazo(1.8,(d,s)=>filtra(d,s,[[85,1,1],[190,1.4,.7],[480,1.2,.28],[1300,1,.1]]));
  b.aire=lazo(1.6,(d,s)=>filtra(d,s,[[95,1.4,.9],[1900,.7,.8],[5200,.8,.7]]));
  b.agua=lazo(2.6,(d,s,n)=>{filtra(d,s,[[1800,.5,.5],[5200,.5,1]]);for(let k=0;k<240;k++)modos(d,s,[[rz(1500,5200),rz(.05,.35),rz(.004,.012)]],rz(0,n/s-.05))});
- b.ciudad=lazo(5,(d,s,n)=>{filtra(d,s,[[60,.8,1],[130,1,.8],[340,.9,.2]]);for(let i=0;i<n;i++)d[i]*=.8+.2*Math.sin(TAU*i/n*3)});sonidosZona(b,lazo,filtra)}
+ b.ciudad=lazo(5,(d,s,n)=>{filtra(d,s,[[60,.8,1],[130,1,.8],[340,.9,.2]]);for(let i=0;i<n;i++)d[i]*=.8+.2*Math.sin(TAU*i/n*3)});sonidosZona(b,lazo,filtra);
+ // las grabaciones reemplazan o refuerzan a lo fabricado
+ if(!window.__sinmue)for(const k of['arV','arN','arD','goma','chilla2'])if(mue(k).length)b[k]=mue(k).map(mueBuf);if(!window.__sinmue&&mue('chilla').length)b.chilla=mueBuf(mue('chilla')[0]);
+ const pega=(k,m,g,to)=>{const M_=mue(m);if(window.__sinmue||!M_.length)return;b[k].forEach((B,i)=>{const d=B.getChannelData(0),S=M_[i%M_.length].d,v=to*(.92+.05*(i%4))*22050/SR;let p=0;for(let j=0;j<d.length;j++){const f=j*v,a=f|0;if(a>=S.length-1)break;d[j]=d[j]*.82+(S[a]+(S[a+1]-S[a])*(f-a))*g}for(let j=0;j<d.length;j++)p=Math.max(p,Math.abs(d[j]));if(p>.95)for(let j=0;j<d.length;j++)d[j]*=.95/p})};
+ pega('n1','k_l',.25,1);pega('n2','k_m',.42,.86);pega('n3','k_m',.5,.68);pega('n4','k_h',.6,.6)}
 // eco de calle angosta: rebotes cortos en los frentes y cola suave. En el bajonivel, una cueva.
 function eco(dur,co,n){const sr=AC.sampleRate,L=dur*sr|0,B=AC.createBuffer(2,L,sr);for(let c=0;c<2;c++){const d=B.getChannelData(c);let a=0;for(let i=0;i<L;i++){const t=i/L;a+=((Math.random()*2-1)-a)*lerp(.55,.12,t);d[i]=a*(1-t)**co*.35}for(let k=0;k<n;k++){const i=(.018+k*.019+Math.random()*.012)*sr|0;for(let j=0;j<70&&i+j<L;j++)d[i+j]+=(Math.random()*2-1)*.9/(1+k*.7)*(1-j/70)}}const v=AC.createConvolver();v.buffer=B;return v}
 

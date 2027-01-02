@@ -565,6 +565,8 @@ function semaforo(P,x,z,ux,uz,br,cd){const K=[.075,.13,.105],B=Q=>[x+ux*Q[0],Q[1
   tubo(P,[x+ux*br,5.76,z+uz*br],[x+ux*br,5.8,z+uz*br],.05,.05,K,K,6)}
 // en las avenidas de dos calzadas, lo de una vereda no puede caer sobre el asfalto de la otra
 const enCalzada=(x,z,m=.4)=>{const n=cerca(x,z,s=>!!s.w&&!s.w.paseo&&s.w!==TUN);return n.d<m};
+// apoya un vehículo largo sobre la cuesta: se inclina según lo que hay debajo de sus cuatro ruedas. L y A: medio entre ejes y medio ancho
+function enCuesta(m,x,z,h,L,A){const s=Math.sin(h),c=Math.cos(h),f=altura(x+s*L,z+c*L),b=altura(x-s*L,z-c*L),d=altura(x+c*A,z-s*A),i=altura(x-c*A,z+s*A);m.rotation.order='YXZ';m.position.set(x,(f+b)/2,z);m.rotation.set(-Math.atan2(f-b,2*L),h,Math.atan2(d-i,2*A))}
 function armar(Z){let sd=seed;seed=Math.abs(Z.k*7919+13)%2147483646||1;const G={},gl=[],sa=[],sb=[],cab=[];Z.est=RESERVA.filter(q=>zk(q.x,q.z)==Z.k);Z.bon=null;Z.arb=arbZ=[];Z.sol=[];const pal=Z.pal=[],poste=(x,z,r,t)=>pal.push({x,z,r,t});for(const k of['p0','p1','p2','p3','p4','p5','liso','med','mur','graf','cac','cesp','loc','neo','avi','av','a1','ca','ho','ad','mask','pint','bus','sen','ver','cha','prop','luz','piso','tun','hoja','auc','aul'])G[k]=new Geo;
   Z.b.forEach(b=>b.nada||edificio(b,G,gl));GARITA.forEach(o=>zk(o.x,o.z)==Z.k&&garita(G.prop,G.liso,o));
   Z.w.forEach(w=>{if(w.paseo){w.adn||senda(w,G,gl);return}const adoq=w.adoq,h=w.hw,M=adoq?G.ad:w.horm?G.ho:w.av?(w.mano?G.a1:G.av):G.ca,pts=[],a=w.t0,b=w.len-w.t1,L=b-a,res=!w.av&&w.t!='tertiary',B0=a+7,B1=b-7,est=L>30?w.est:[];
@@ -648,7 +650,7 @@ function armar(Z){let sd=seed;seed=Math.abs(Z.k*7919+13)%2147483646||1;const G={
   if(gl.length){const a=puntos(gl,GL);a.renderOrder=6;Z.g.add(a);const b=new T.Points(a.geometry,GE);b.renderOrder=0;Z.e.add(b)}if(sa.length){const a=puntos(sa,SA);a.renderOrder=6;Z.g.add(a)}if(sb.length){const a=puntos(sb,SB);a.renderOrder=6;Z.g.add(a)}
   // cables: cintas finas en cruz, así tienen cuerpo de cerca y no desaparecen contra el cielo
   if(cab.length){const g=new Geo,c=[.33,.315,.28],d=[.5,.48,.42];for(let i=0;i<cab.length;i+=6){const a=cab.slice(i,i+3),b=cab.slice(i+3,i+6),l=Math.hypot(b[0]-a[0],b[2]-a[2])||1,w=.026,x=-(b[2]-a[2])/l*w,z=(b[0]-a[0])/l*w;g.quad([a[0],a[1]-w,a[2]],[b[0],b[1]-w,b[2]],[b[0],b[1]+w,b[2]],[a[0],a[1]+w,a[2]],null,d,c);g.quad([a[0]-x,a[1],a[2]-z],[a[0]+x,a[1],a[2]+z],[b[0]+x,b[1],b[2]+z],[b[0]-x,b[1],b[2]-z],null,d)}Z.g.add(g.mesh(MAT.tun))}
-  if(Z.bon)Z.bon.forEach(o=>{const m=armarTransito('bondi',1).g;m.position.set(o.x,altura(o.x,o.z),o.z);m.rotation.y=o.h;m.traverse(q=>q.updateMatrix());m.userData.bon=1;Z.g.add(m)});
+  if(Z.bon)Z.bon.forEach(o=>{const m=armarTransito('bondi',1).g;enCuesta(m,o.x,o.z,o.h,4.3,1.05);m.traverse(q=>q.updateMatrix());m.userData.bon=1;Z.g.add(m)});
   Z.g.traverse(o=>{o.matrixAutoUpdate=false});Z.e.traverse(o=>{o.matrixAutoUpdate=false});mundo.add(Z.g);refl.add(Z.e);Z.on=true;seed=sd;arbZ=null}
 // caño entre dos puntos cualquiera, y piel entre anillos de puntos
 function tubo(P,A,B,r0,r1,k0,k1=k0,n=5){let dx=B[0]-A[0],dy=B[1]-A[1],dz=B[2]-A[2];const l=Math.hypot(dx,dy,dz)||1;dx/=l;dy/=l;dz/=l;let ux,uy,uz;if(Math.abs(dy)>.9){ux=1;uy=0;uz=0}else{ux=0;uy=1;uz=0}const e=ux*dx+uy*dy+uz*dz;ux-=e*dx;uy-=e*dy;uz-=e*dz;const m=Math.hypot(ux,uy,uz);ux/=m;uy/=m;uz/=m;const vx=dy*uz-dz*uy,vy=dz*ux-dx*uz,vz=dx*uy-dy*ux,p=(C,r,i)=>{const t=i/n*TAU,c=Math.cos(t)*r,q=Math.sin(t)*r;return[C[0]+ux*c+vx*q,C[1]+uy*c+vy*q,C[2]+uz*c+vz*q]};for(let i=0;i<n;i++)P.quad(p(A,r0,i),p(A,r0,i+1),p(B,r1,i+1),p(B,r1,i),null,k0,k1)}

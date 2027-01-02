@@ -364,6 +364,23 @@
 - Reflejo en gráficos Ultra: `quitar` sacaba de la lista materiales compartidos y desde la tercera carrera quedaban mal; corregido
 - Detalle fino en postes, cordones, cornisas, portones y persianas: `LISO_`, `conGrano`, `muro`. `SIMPLE` los apaga en el celu y en Liviano; pasados los 55 m no se calculan. Peso en la compu igual a la 5.4
 
+## 6.0 · Sonidos nuevos, tránsito y arreglos
+
+- `muestras.js` (2,1 MB, lo arma `herramientas/muestras.py`): bucles de motor de 4, 6 y 8 cilindros a varias vueltas, con y sin el pie, y grabaciones de arranque, gomas y golpes. `vueltaM()` en `sonido.js` toma el bucle más parecido, lo lleva a las vueltas justas y le pone el caño, el brillo y los ruidos de cada auto (`VOZ`). Si falta el archivo, suena lo fabricado de antes. `oido.py` mide los 41 motores.
+  - Base de motores: renders de engine-sim (Ange Yaghi, MIT) publicados en tesla-pi (BSD-3, Copyright 2022 Marc Dubois y 2026 Tesla-Pi contributors). No son grabaciones: es un motor simulado.
+  - Grabaciones CC0, tomadas de theworker02/car-engine-sound-library: Freesound 737642 (Kraftaggregat), 32416 (KRAFTWERK2K1) y 815853 (Mihacappy); derrapes de BigSoundBank. Golpes: Kenney, Impact Sounds (CC0).
+  - Falta: palanca de cambios y freno de mano grabados (paquete "Some sounds" de OpenGameArt, CC0).
+- Pintura: cada triángulo usa una sola hoja de la textura. Antes, los que cruzaban el medio mezclaban dos y el vinilo se veía roto en baúl y trompa (`uvEn` en `chapa.js`). `baul.py` lo muestra.
+- Tránsito: se interpola entre puntos de la pista (avanzaba de a dos metros), mantiene distancia (`filaTransito`), choca entre sí y con los rivales (`entreTransito`) y hay menos: 1 más uno cada 800 m, con un solo colectivo o camión por carrera.
+- Rivales: chocan contra postes, carteles, semáforos y árboles (`rivalPalos`) y ya no se suben a la vereda.
+- Nitro: en carrera no se junta solo, y si se vacía hay que soltar el botón y juntar un poco (`nitT`).
+- Fuego del nitro: sale de cada caño real (`BOC` en `carro.js`).
+- Daño: se ve durante la carrera y el auto vuelve sano al terminar. Se sacó el botón de arreglar.
+- Atajos: señal vial chica en la esquina en vez del cartel grande.
+- Colectivos parados y en marcha se inclinan con la cuesta (`enCuesta`).
+- Derrape: ahora corren tres rivales que se cruzan en las curvas, chocan con vos y suman puntos (`a.pd` es su puntaje final, apenas abajo de cada medalla; `a.sum` lo que llevan). La tabla va por puntos. Se gana igual que antes, llegando a la meta de puntos. En la playa del shopping y de a dos no hay rivales. `drif.py` y `drif2.py` sacan fotos.
+- Serena dejó de ser un personaje dibujado: es un asistente de a bordo, una flecha verde de navegador (`SERI`).
+
 ## 5.9 · La ciudad desde el cielo y seguir donde estabas
 
 - `aerea.js`: foto aérea de noche de toda la ciudad del juego (4096 x 3218, 1,1 MB). Se saca con `herramientas/aerea.py todo` (154 cuadros de 360 m mirando la ciudad desde arriba) y se une con `herramientas/aereajunta.py`. Si cambian las calles o los edificios, hay que volver a sacarla y subir el `?v=` en `aereaPide()`.
