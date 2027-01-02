@@ -135,6 +135,6 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 ## Después de la 5.6 (lo que pidió Matías el 1/1/2027)
 - [x] Portada sin titileo, rivales sin parpadeo, auto con peso, cambio con ruido, saltos (5.6)
 - [x] Asfalto mojado con charcos; trompas y colas de Cronos, Corolla y Vento (5.6)
-- [ ] **Menú nuevo:** menos información por pantalla y más estética
-- [ ] **Tutorial en las primeras carreras:** cada una presenta un sistema del juego
+- [x] **Menú nuevo:** menos información por pantalla y más estética (5.7)
+- [x] **Tutorial en las primeras carreras:** cada una presenta un sistema del juego, con Serena (5.7)
 - [ ] **Sonidos reales** para todo el juego (CC0)

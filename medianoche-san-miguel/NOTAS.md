@@ -364,6 +364,15 @@
 - Reflejo en gráficos Ultra: `quitar` sacaba de la lista materiales compartidos y desde la tercera carrera quedaban mal; corregido
 - Detalle fino en postes, cordones, cornisas, portones y persianas: `LISO_`, `conGrano`, `muro`. `SIMPLE` los apaga en el celu y en Liviano; pasados los 55 m no se calculan. Peso en la compu igual a la 5.4
 
+## 5.7 · Serena y el menú nuevo
+
+- `serena.js` va último y es el que llama a `arrancarJuego()`: recién ahí se dibuja el menú, con todo cargado.
+- Serena acompaña las cinco carreras de la zona 1. `save.ser` es el paso (0 a 4; 5 = recorrido terminado; sin definir = partida vieja, pregunta). `SERL` son los avisos de cada carrera (`si` cuándo aparece, `ok` cuándo se da por aprendido) y `SERM` lo que dice en el menú. Cada paso abre un sistema: plata y gomas, motor y caja, nitro y estética, sponsors, y al final concesionaria, calle libre y zona 2.
+- Perder dos veces deja seguir, pero Rulo pide las otras cuatro ganadas: `serDebe()` dice cuál falta y Correr va a esa.
+- En Ajustes, Juego: saltear o repetir el recorrido, y nivel de los rivales.
+- Menú de inicio: lista corta (`inicioLista`), una cosa grande (Correr) y las secciones sin cajas. El sponsor ya no corta el paso: es una fila que se abre si querés (`SPV`).
+- Pruebas: `guiada.py` juega el recorrido entero con piloto automático; `guiab.py` prueba el final, la partida vieja, el teclado y el celular; `menus.py` saca fotos de cada sección.
+
 ## 5.6 · Manejo con peso, charcos y autos
 Pedido de Matías el 1/1/2027, después de probar la 5.5: portada que titila, rivales que parpadean, auto liviano, cambio sin ruido, saltos que rebotan.
 - **Portada:** `toma` deja `TIT.esp` y `titulo` no muestra nada hasta que `faltaCiudad` dice que la cuadra está armada
