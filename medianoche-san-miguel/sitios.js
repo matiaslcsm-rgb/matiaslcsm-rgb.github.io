@@ -260,4 +260,4 @@ SITIOS.forEach(s=>{s.g=new T.Group;s.e=new T.Group;for(const k in MS){if(!s[k].i
   s.g.traverse(o=>{o.matrixAutoUpdate=false});s.e.traverse(o=>{o.matrixAutoUpdate=false});mundo.add(s.g);refl.add(s.e)});
 }
 // sólo se dibujan cuando se llega a verlos
-function sitios(x,z){for(const s of SITIOS){const d=Math.hypot(s.x-x,s.z-z)-s.r;s.g.visible=d<VER;s.e.visible=REFL&&d<120;if(s.bal&&s.g.visible){const t=performance.now()/260|0;s.bal.forEach((b,i)=>b.visible=(t+i)%2==0)}}}
+function sitios(x,z){for(const s of SITIOS){const d=Math.hypot(s.x-x,s.z-z)-s.r;s.g.visible=d<VER;s.e.visible=REFL&&AGUA.value>0&&d<120;if(s.bal&&s.g.visible){const t=performance.now()/260|0;s.bal.forEach((b,i)=>b.visible=(t+i)%2==0)}}}

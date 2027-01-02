@@ -363,3 +363,15 @@
 - Luces de atrás: vidrio propio (`lentet`, `cristalt` en `chapa.js`), el resplandor sale de donde está cada luz (`col`) y el rojo sube al frenar (`roj`)
 - Reflejo en gráficos Ultra: `quitar` sacaba de la lista materiales compartidos y desde la tercera carrera quedaban mal; corregido
 - Detalle fino en postes, cordones, cornisas, portones y persianas: `LISO_`, `conGrano`, `muro`. `SIMPLE` los apaga en el celu y en Liviano; pasados los 55 m no se calculan. Peso en la compu igual a la 5.4
+
+## 5.6 · Manejo con peso, charcos y autos
+Pedido de Matías el 1/1/2027, después de probar la 5.5: portada que titila, rivales que parpadean, auto liviano, cambio sin ruido, saltos que rebotan.
+- **Portada:** `toma` deja `TIT.esp` y `titulo` no muestra nada hasta que `faltaCiudad` dice que la cuadra está armada
+- **Rivales:** `tapaCamara` los esconde sólo si la cámara quedó adentro de la carrocería. Al tocarse se separan en varios cuadros (`qs` en `choques.js`, `sv` en `entreRivales`) y ya no giran por un roce
+- **Peso:** `EMPUJE` .43 y `RIVAC` 6.9 (antes .54 y 8.4; el Uno pasa de 6,6 a 8 s de 0 a 100), resortes más lentos en `posar`, dirección que tarda más a alta velocidad, `bache` es el ruido del piso
+- **Saltos:** `GRAV` 17 (antes 13), `asentar` hunde la suspensión y la vuelta está muy frenada
+- **Picada:** el cambio suena, corta y tira; el premio por cambiar perfecto es empuje durante .55 s (`emp`), no velocidad de golpe. Sonidos `cambio` y `chilla2` en `sonido.js`
+- **Lluvia:** `AGUA` prende el modo mojado en `grano`. Los charcos salen de `agh` (manchas), la foto del asfalto y la cuneta. La ciudad espejada se dibuja sólo cuando llueve; en la compu también refleja árboles y postes
+- **Cronos, Corolla y Vento:** trompas y colas mirando fotos de Wikimedia Commons. En `piezas.py`: `pozo` (nichos), `niebla`, `filoF`/`filoT` (cromados), `refl`, `pr` (perfil de la cola)
+- **Autos estacionados:** `calle_arma.py` con tres niveles (1700, 920 y 210 triángulos; el celu usa los dos últimos). Cada cara toma sólo la vista desde la que se la ve
+- Pruebas nuevas en la carpeta de trabajo: `acel.py`, `salto.py`, `porta.py`, `moja.py`, `cerca.py`

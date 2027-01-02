@@ -64,7 +64,7 @@ function preparar_sonidos(){const b=SON.b,V=(k,f)=>Array.from({length:k},f);
  b.arbol=V(3,()=>hornea(.9,(d,s)=>{bum(d,s,95,40,.1,2);arruga(d,s,0,.16,1.6,[[120,3,1],[210,3.5,1],[340,4,.7]],1300,20);for(let k=0;k<5;k++)polvo(d,s,rz(.01,.12),rz(.01,.03),.8,300,1900,1.2);polvo(d,s,.1,.6,.3,700,3800,1.3)}));
  b.plas=V(4,()=>hornea(.24,(d,s)=>{bum(d,s,190,120,.02,.6);arruga(d,s,0,.07,1.1,[[240,3,1],[430,3,.8],[760,2.5,.5]],2200,8)}));
  b.vid=V(3,()=>hornea(.6,(d,s)=>crac(d,s,0,.9)));
- b.cambio=V(3,()=>hornea(.2,(d,s)=>{modos(d,s,[[rz(95,120),1,.03],[rz(620,760),.32,.02],[rz(1500,1900),.2,.012]]);polvo(d,s,0,.02,.5,800,5000);modos(d,s,[[rz(140,170),.5,.03]],.055)}));
+ /* la palanca sale de una marcha (clac), entra en la otra (cloc) y la transmisión engancha con un golpe sordo */b.cambio=V(4,()=>hornea(.36,(d,s)=>{const t=rz(.07,.085);polvo(d,s,0,.014,.8,1400,7000);modos(d,s,[[rz(880,1020),.42,.014],[rz(2100,2500),.28,.008],[rz(210,250),.35,.02]]);polvo(d,s,t,.018,1,900,5200);modos(d,s,[[rz(520,620),.6,.02],[rz(1500,1750),.34,.011],[rz(150,175),.8,.035]],t);modos(d,s,[[rz(58,68),1.5,.06],[rz(112,128),.9,.045]],t+.028);polvo(d,s,t+.03,.12,.22,120,900)}));b.chilla2=V(3,()=>hornea(.26,(d,s)=>{const f=rz(820,980);let p=0,q=0;for(let i=0;i<d.length;i++){const t=i/s,e=Math.min(1,t*60)*Math.exp(-t*15);p+=TAU*(f-900*t+rz(-60,60))/s;q+=TAU*(f*1.49-1300*t)/s;d[i]+=(Math.sin(p)+.5*Math.sin(q)+.35*(Math.random()*2-1))*e}modos(d,s,[[rz(70,85),.9,.05]])}));
  b.explo=V(4,()=>hornea(.34,(d,s)=>{modos(d,s,[[rz(70,95),1.3,.04],[rz(180,240),.8,.03]]);polvo(d,s,0,.09,1.4,140,3400,2.2);polvo(d,s,rz(.05,.09),.08,.7,160,2600,2)}));
  b.valv=[hornea(.5,(d,s,n)=>{let a=0;for(let i=0;i<n;i++){const t=i/s,e=Math.exp(-t*8)*(1-Math.exp(-t*220)),h=(Math.random()*2-1);a+=(h-a)*.62;d[i]=(h-a)*e*(1+.55*Math.sin(TAU*(34-t*30)*t))}})];
  b.alete=[hornea(.42,(d,s,n)=>{let a=0;for(let i=0;i<n;i++){const t=i/s,f=26-t*22,p=(t*f)%1,h=Math.random()*2-1;a+=(h-a)*.5;d[i]=(h-a*.6)*Math.exp(-p*7)*Math.exp(-t*4.5)}})];
@@ -108,7 +108,7 @@ function nota(t,dur,type,fr,vol,to,dst){if(!AC)return;const g=AC.createGain();g.
 // avisos del juego: dos armónicos y un golpecito, en vez del pitido
 const tono=(f,d)=>{if(!AC)return;const t=AC.currentTime;nota(t,d+.06,'triangle',f,.16);nota(t,d*.6+.03,'sine',f*2,.07);nota(t,.02,'n',3000,.05)};
 // cambio de marcha: golpe de caja y contraexplosión
-const cajaT=()=>au.vz&&au.vz.m.M.cj||1,soplo=(k=0)=>{suena('cambio',.42,cajaT());if(pl.rev>.7)suena('explo',.22+.13*k,rz(.9,1.15),0,.6)};
+const cajaT=()=>au.vz&&au.vz.m.M.cj||1,soplo=(k=0,v=1)=>{suena('cambio',.85*v,cajaT(),0,.3);if(pl.rev>.7)suena('explo',.22+.13*k,rz(.9,1.15),0,.6)};
 let golT=-9;const golpe=(h,q,pan=0)=>{impacto(h);if(h>6&&(mode=='race'||mode=='free'&&DA.on)&&reloj-golT>.6){golT=reloj;pl.gol=(pl.gol||0)+1}if(!AC)return;// el escalón lo da la velocidad del golpe; adentro de cada escalón también cambian el volumen y el tono
  const N=h<4?0:h<8?1:h<14?2:h<22?3:4,u=clamp((h-[1.5,4,8,14,22][N])/[2.5,4,6,8,16][N],0,1),vol=[.28,.45,.68,.88,1][N]+[.17,.2,.18,.12,.1][N]*u,to=[1.12,1.08,1.04,1,.95][N]-.1*u;if(q=='arbol'&&N>0)suena('arbol',vol,to,pan,.4);suena('n'+N,q=='arbol'?vol*.55:vol,q=='auto'?to*.94:to,pan,[.12,.2,.35,.5,.65][N])
  // el golpe tapa la música un instante

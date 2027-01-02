@@ -131,3 +131,10 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [ ] Qué temas de la radio nueva quedan y cuáles se sacan
 - [ ] Fotos de adentro de la plaza, el shopping y el hospital
 - [ ] Confirmar el original de los seis genéricos. Hoy: Hatch '92 = Civic, Cuadrado '88 = Fiat 125, Sedán '95 = Polo Classic, Pick-up '94 = Hilux vieja, Cupé '98 = 200SX, Deportivo '99 = Skyline
+
+## Después de la 5.6 (lo que pidió Matías el 1/1/2027)
+- [x] Portada sin titileo, rivales sin parpadeo, auto con peso, cambio con ruido, saltos (5.6)
+- [x] Asfalto mojado con charcos; trompas y colas de Cronos, Corolla y Vento (5.6)
+- [ ] **Menú nuevo:** menos información por pantalla y más estética
+- [ ] **Tutorial en las primeras carreras:** cada una presenta un sistema del juego
+- [ ] **Sonidos reales** para todo el juego (CC0)
