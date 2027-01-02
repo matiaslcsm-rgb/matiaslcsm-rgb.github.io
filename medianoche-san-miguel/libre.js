@@ -4,7 +4,7 @@
    La primera vez, el juego arranca corriendo: el auto de Alucard, a tope, en una vuelta grande que pasa por la plaza, la
    catedral, Belgrano, Balbín, Lemos, el shopping, Perón, la estación y los dos pasos a nivel. Mientras corrés aparecen los
    comandos, uno por vez. Al final te lo saca y elegís tu primer auto. */
-const INT={on:false,i:0,t:0,a:0,fin:0,g:-1},INICIALES=[6,11,1];
+const INT={on:false,i:0,t:0,a:0,fin:0,g:-1},INICIALES=[6,1,12,36,11];
 const INTRO={id:'intro',t:'circuito',n:'La primera noche',r:['Bel×Sar','Bel×Mun','Bal×Mun','Bal×Ill','@873,-1205','Roc×Ill','Per×Roc','Per×Tri','Tri×Paz','Bal×Paz','Bal×Sar'],v:1,ini:[150,-95],w:0,c:0,i:0,ab:false,rapida:1,dia:'intro',intro:1,fi:1,$:0,get prest(){const[,k,c,n,t]=CORR[4];return{k,c,n,t:{...t,mo:4,cj:4,ni:9,go:4,fr:4,su:4}}}};
 const intPasos=()=>[
  ['Acelerá cuando diga ¡Ya!',touch?'El auto acelera solo':PAD.on?'Gatillo derecho':'↑ o W',()=>mode!='count',()=>mode=='race'&&pl.v>14,14],
@@ -32,9 +32,19 @@ const empezo=()=>Object.keys(save.hecho).length||(save.xp||0)>0||save.cars.lengt
 function introSalir(){INT.on=false;INT.fin=0;JEF.on=false;JEF.a=null;$('lec').hidden=true;$('jef').hidden=true;document.body.classList.remove('jefe');const nuevo_=!save.tut;save.tut=1;if(nuevo_&&!empezo()){elegirPrimero();return}aMenu();menu();foco()}
 /* elegir el primer auto, en el taller */
 const ELE={on:false,k:0};
-function elegirPrimero(){save.k=INICIALES[0];save.cars=[...INICIALES];save.put={};save.own={};save.cf={};save.tab=3;CASA=false;aMenu();ELE.on=true;$('menu').hidden=true;$('ele').hidden=false;elegirVer()}
-function elegirVer(){botones('elb',INICIALES,k=>save.k==k,(b,k)=>doble(b,CARS[k].n,potencia(k,{})+' de potencia'),k=>{save.k=k;ponerAuto(true);elegirVer()});const C=CARS[save.k];$('eln').textContent=C.n;$('elt').textContent=fichaAuto(C)+'. '+C.d;$('elo').textContent='Empezar con el '+C.n;const b=$('elb').querySelector('[aria-pressed=true]');b&&!touch&&b.focus()}
-$('elo').onclick=()=>{save.cars=[save.k];save.put={};save.own={};save.cf={};save.cash+=500;save.tab=0;ELE.on=false;$('ele').hidden=true;caja_();aMenu();CASA=grande();$('menu').hidden=false;menu();guardar();foco()};
+// cinco formas de empezar. t: en qué se destaca; d: qué significa al manejar; o: lo que cuesta; p: la pieza que ya trae puesta; b: la barra que resalta
+const INIC={
+6:{t:'El más veloz',d:'En las avenidas no lo alcanza nadie.',o:'Tarda un poco en arrancar.',p:['mo11'],b:0,i:'<path d="M5 25a13 13 0 1126 0M18 25l6-9M9 15l2 1M18 9v3"/>'},
+1:{t:'El que mejor arranca',d:'Sale primero en cada esquina y derrapa fácil.',o:'Se le va la cola: pide mano firme.',p:['cj6'],b:1,i:'<path d="M20 4L9 20h8l-2 12L27 15h-9z"/>'},
+12:{t:'El que más dobla',d:'Entra en cualquier esquina sin abrirse.',o:'En las rectas largas lo pasan.',p:['su6'],b:2,i:'<path d="M8 31V18a8 8 0 018-8h12M22 4l6 6-6 6"/>'},
+36:{t:'La más fuerte',d:'Pesa el doble: en los choques, el que se mueve es el otro. Y frena muy bien.',o:'En las curvas se va ancha.',p:['fr11'],b:3,i:'<path d="M18 4l12 5v8c0 8-5 13-12 15C11 30 6 25 6 17V9z"/>'},
+11:{t:'El que más cobra',d:'Viene con llantas, vinilo y neón: con más estilo, cada carrera paga más.',o:'Es el menos potente de los cinco.',p:['ll1','vi1','ne1'],b:4,i:'<path d="M18 4l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/>'}};
+function elegirPrimero(){save.k=INICIALES[0];save.cars=[...INICIALES];save.put={};save.own={};save.cf={};save.col={};save.sep=1;INICIALES.forEach((k,i)=>{save.own[k]=[...INIC[k].p];save.put[k]={ne:0};for(const q of INIC[k].p)save.put[k][q.slice(0,2)]=+q.slice(2);save.col[k]=[[2,0,5,3,7][i],[0,3,1,0,2][i],2]});[save.p,save.n,save.n2]=save.col[save.k];save.tab=3;CASA=false;aMenu();ELE.on=true;$('menu').hidden=true;$('ele').hidden=false;elegirVer();typeof serDice=='function'&&serDice('Ninguno es malo. Fijate qué dice en amarillo y elegí el que va con vos.','',null,'men ch')}
+function elegirVer(){const mide=k=>{const c=afinado(CARS[k],tuDe(k));return[...BARR.map(b=>b[1](c)),estilo(tuDe(k))/3.2]},T=INICIALES.map(mide);
+ botones('elb',INICIALES,k=>save.k==k,(b,k)=>{b.innerHTML='<svg viewBox="0 0 36 36" aria-hidden="true">'+INIC[k].i+'</svg><span><b></b><small></small></span>';b.querySelector('b').textContent=CARS[k].n;b.querySelector('small').textContent=INIC[k].t},k=>{if(k!=save.k)usar(k);ponerAuto(true);elegirVer()});
+ const k=save.k,I=INIC[k],m=mide(k);$('eln').textContent=CARS[k].n;$('elt').textContent=I.d;$('elq').innerHTML='';['Velocidad','Arranque','Agarre','Frenos','Estilo'].forEach((n,j)=>{const L=T.map(t=>t[j]),a=Math.min(...L),z=Math.max(...L),v=j==I.b?5:Math.round(1+3*(m[j]-a)/Math.max(.001,z-a)),d=document.createElement('div');d.innerHTML='<span>'+n+'</span><b>'+[1,2,3,4,5].map(i=>'<i'+(i<=v?' class="si"':'')+'></i>').join('')+'</b>';if(j==I.b)d.className='top';$('elq').append(d)});
+ enfocar(null);$('elx').textContent='Ojo: '+I.o[0].toLowerCase()+I.o.slice(1);$('elo').textContent='Empezar con '+(k==36?'la ':'el ')+CARS[k].n;const b=$('elb').querySelector('[aria-pressed=true]');b&&!touch&&b.focus()}
+$('elo').onclick=()=>{const k=save.k;save.cars=[k];for(const q of['put','own','cf','col'])for(const c in save[q])if(c!=k)delete save[q][c];anota();save.cash+=500;save.tab=0;ELE.on=false;$('ele').hidden=true;caja_();aMenu();CASA=grande();$('menu').hidden=false;menu();guardar();foco()};
 
 /* ---------- DESAFÍOS DEL MODO LIBRE ----------
    Sueltos por la ciudad, sin pantalla de carga. Cada uno tiene bronce, plata y oro, y pagan plata y reputación. */

@@ -1,5 +1,19 @@
 # Notas
 
+
+## Alpha 1.0 · la versión para probar entre todos
+Pedido de Matías el 2/1/2027. Por dentro es la 7.0 (el zip y los respaldos); lo que se ve es `VERSION` en `menu.js`.
+- **Garaje y Concesionaria** (`garaje.js`) son dos secciones: los comprados quedan en cocheras, cada uno con sus piezas, colores y ajustes (`save.put[auto]`, `save.own[auto]`, `save.col[auto]`). Sólo los vinilos ganados sirven para todos. `separar()` pasa las partidas viejas una vez (`save.sep`). Los autos de los jefes vienen con piezas de su zona.
+- **Taller**: Rendimiento, Estética y Avanzado. Cada pieza de rendimiento es una escalera del 1 al 5, con un color por nivel (`NCOL`); cada zona abre un nivel. Saltearse niveles sale 40 % menos en los que ya quedaron atrás.
+- **Primer auto**: cinco (`INICIALES`, `INIC` en `libre.js`), cada uno con lo suyo y una pieza ya puesta.
+- **Serena** no se va después de la quinta carrera: `serConsejo` (qué conviene hacer), `SERT` (primera visita a cada sección) y `SERV` (avisos en carrera). Se apaga en Ajustes.
+- **Historia** (`historia.js`): primera parte, tres capítulos y catorce escenas. `HIS['zona.carrera']` va antes de correr; con `f`, después de ganar. Para seguirla alcanza con agregar entradas.
+- **Tapas** (`revista.js`): cinco diseños distintos. **Portada**: `portada.jpg`; `tarjeta.jpg` es la que se ve al compartir el link.
+- **Con un amigo** (`enlinea.js`): dos compus conectadas directo con PeerJS (MIT, `peerjs.min.js`, se baja recién al entrar). El servidor público gratuito de PeerJS sólo las presenta. Link `?sala=CODIGO`. Cada uno simula su auto y manda 20 posiciones por segundo; lo que llega se revisa en `linLimpia`, `linOps` y `linEstado`. Algunas redes no dejan conectarse directo.
+- **Opiná** (`buzon.js`): comentarios, lugares y pistas, con foto achicada y sin datos ocultos. `BUZON` es la casilla de FormSubmit; vacío, abre un aviso en GitHub.
+- La pantalla de resultado se cortaba en ventanas de menos de 1000 px de ancho: corregido.
+- Pruebas: `linea.py` (dos jugadores, carrera entera; necesita `node /home/claude/red/srv.js`), `invit.py` (alguien nuevo entra por el link), `histt.py` (todas las escenas), `vistas.py` (una foto de cada pantalla), `gar.py`, `rev.py`.
+
 ## Qué es real y qué no
 
 - **Real:** relieve (acentuado 1,5 veces, `EXA` en `ciudad.js`), trazado y nombre de las calles, contorno y altura de los edificios, plazas, vías, rubro de los comercios que figuran en el mapa

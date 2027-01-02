@@ -51,7 +51,7 @@ function jefeCam(dt){if(INT.fin)JEF.t+=dt||.016;const a=INT.fin?pl:ai[0],k=clamp
 /* ---------- FANTASMA ----------
    Guarda por dónde pasaste en tu récord de cada pista (diez puntos por segundo) y lo muestra como un auto de luz. */
 const FAN={L:null,R:[],t:0,c:null,j:0,d:null},claveP=e=>e.id+(e.rapida?save.rd+''+climaDe(e):''),FANM=new T.MeshBasicMaterial({color:0x37d6ff,transparent:true,opacity:.13,depthWrite:false,blending:T.AdditiveBlending});
-const fanUsa=e=>trk&&e.t!='picada'&&e.t!='derrape'&&!e.azar&&!e.dia&&!e.dos&&!e.edp;
+const fanUsa=e=>trk&&e.t!='picada'&&e.t!='derrape'&&!e.azar&&!e.dia&&!e.dos&&!e.edp&&!e.online;
 function fanIni(e){fanFin();FAN.R=[];FAN.t=0;FAN.j=0;FAN.L=null;if(!fanUsa(e)||save.fan===0)return;try{const s=localStorage.getItem('smuf.'+claveP(e));if(!s)return;const o=JSON.parse(s),V=o.d.split(' ').map(v=>parseInt(v,36)),P=[];let q=[0,0,0,0,0];for(let i=0;i+4<V.length;i+=5){q=q.map((v,k)=>v+V[i+k]);P.push([q[0]/20,q[1]/20,q[2]/20,q[3]/100,q[4]/5])}if(P.length<20||!CARS[o.k])return;FAN.L=P;
   FAN.c=makeCar(o.k,'#888888',NEON[save.n],{},true);FANM.color.set(NEON[save.n]);FAN.c.g.traverse(m=>{if(m.isMesh)m.material=FANM;else if(m.isSprite||m.isPoints)m.visible=false});for(const k of['bm','br'])if(FAN.c[k])FAN.c[k].visible=false;FAN.c.hal&&FAN.c.hal.forEach(h=>h.visible=false);FAN.c.fl&&FAN.c.fl.forEach(h=>h.visible=false);FAN.c.g.visible=false}catch(e){fanFin()}}
 function fanFin(){if(FAN.c)quitar(FAN.c);FAN.c=null;FAN.L=null;$('fdi').textContent=''}
