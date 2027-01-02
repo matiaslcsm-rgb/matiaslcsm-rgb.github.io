@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MattBox</title>
-<meta name="description" content="Juegos, apps, ideas, videos y arte hechos con IA.">
+<title>MattBox · juegos gratis</title>
+<meta name="description" content="Juegos gratis para jugar en el navegador, y todo lo demás que armo con IA.">
+<meta property="og:title" content="MattBox · juegos gratis">
+<meta property="og:description" content="Juegos para jugar en el navegador, sin instalar nada.">
+<meta property="og:image" content="https://matiaslcsm-rgb.github.io/medianoche-san-miguel/tarjeta.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
 <style>
   :root {
@@ -23,7 +26,7 @@
     font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-  header { padding: 48px 0 24px; }
+  header.wrap { padding-top: 48px; padding-bottom: 24px; }
   .brand { display: flex; align-items: center; gap: 12px; }
   .logo {
     width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 26px;
@@ -62,16 +65,26 @@
     background: var(--accent); color: #fff;
   }
   .links a + a { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  .lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .lead .cover { aspect-ratio: auto; min-height: 340px; }
+  .lead .cover img { object-position: 12% 50%; }
+  .lead .body { padding: 28px; gap: 12px; justify-content: center; }
+  .lead h2 { font-size: 27px; line-height: 1.2; letter-spacing: -0.01em; }
+  .lead p { font-size: 16px; }
+  .lead .made { margin-top: 0; }
+  .lead .links a { padding: 12px 22px; font-size: 16px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 760px) { .lead { grid-template-columns: 1fr; } .lead .cover { min-height: 0; aspect-ratio: 1200 / 630; } .lead .body { padding: 18px; } .lead h2 { font-size: 22px; } }
   .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 48px 16px; }
   footer { color: var(--muted); font-size: 13px; padding: 24px 0 40px; border-top: 1px solid var(--line); }
-  @media (max-width: 480px) { header { padding-top: 32px; } h1 { font-size: 28px; } .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { header.wrap { padding-top: 32px; } h1 { font-size: 28px; } .grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <header class="wrap">
   <div class="brand"><div class="logo" aria-hidden="true">📦</div><h1>MattBox</h1></div>
-  <p class="tagline">Juegos, apps, ideas, videos y arte que armo con inteligencia artificial, sin ser programador.
-    Todo lo que sale de la caja termina acá.</p>
+  <p class="tagline">Juegos gratis que se juegan en el navegador, sin instalar nada. También apps, ideas y videos.
+    Los armo con inteligencia artificial, sin ser programador.</p>
   <div class="socials" id="socials"></div>
 </header>
 <nav><div class="wrap chips" id="chips" role="toolbar" aria-label="Filtrar por sección"></div></nav>
@@ -102,14 +115,14 @@
       .map(([red, url]) => el("a", { href: url, target: "_blank", rel: "noopener", textContent: RED_NOMBRE[red] || red }))
   );
 
-  const lista = [...PROYECTOS].sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0));
+  const lista = [...PROYECTOS].sort((a, b) => (b.portada ? 2 : b.destacado ? 1 : 0) - (a.portada ? 2 : a.destacado ? 1 : 0));
 
   function tarjeta(p) {
     const cover = el("div", { className: "cover", textContent: p.emoji || "📦" });
     const c = p.color || "#64748b";
     cover.style.background = `linear-gradient(135deg, ${c}, ${c}66)`;
     if (p.imagen) cover.append(el("img", { src: p.imagen, alt: "", loading: "lazy" }));
-    return el("article", { className: "card" }, [
+    return el("article", { className: p.portada ? "card lead" : "card" }, [
       cover,
       el("div", { className: "body" }, [
         el("div", { className: "meta" }, [

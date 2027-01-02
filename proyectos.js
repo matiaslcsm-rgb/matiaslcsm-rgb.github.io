@@ -3,7 +3,8 @@
 // estado: un texto corto, por ejemplo "Jugable", "En desarrollo", "Prototipo", "Pausado".
 // links: botones de la tarjeta (texto + dirección). Si no tiene, dejalo como [].
 // imagen (opcional): ruta a una foto, por ejemplo "img/lluvia.jpg". Si no hay, se dibuja una tapa con el emoji y el color.
-// destacado: true para que aparezca primero.
+// destacado: true para que aparezca entre los primeros.
+// portada: true para que ocupe todo el ancho, arriba de todo. Usalo en uno solo: el juego que estés lanzando.
 
 // Tus redes: cuando abras cada cuenta, pegá el link entre las comillas y aparece el botón arriba.
 const REDES = {
@@ -14,6 +15,24 @@ const REDES = {
 };
 
 const PROYECTOS = [
+  {
+    titulo: "SMU · San Miguel Underground",
+    seccion: "juegos",
+    emoji: "🏁",
+    color: "#0891b2",
+    estado: "Alpha 1.0 · gratis · mejor en PC",
+    portada: true,
+    destacado: true,
+    imagen: "medianoche-san-miguel/tarjeta.jpg",
+    resumen:
+      "Carreras callejeras de noche por las calles de verdad de San Miguel. Comprás autos, los armás pieza por pieza " +
+      "y seguís la historia de Serena, zona por zona. También podés correr en línea contra un amigo: le pasás un link y listo.",
+    hechoCon: "JavaScript 3D · OpenStreetMap · hecho con Claude",
+    links: [
+      { texto: "Jugar", url: "https://matiaslcsm-rgb.github.io/medianoche-san-miguel/" },
+      { texto: "Código", url: "https://github.com/matiaslcsm-rgb/matiaslcsm-rgb.github.io/tree/main/medianoche-san-miguel" },
+    ],
+  },
   {
     titulo: "Lluvia",
     seccion: "juegos",
