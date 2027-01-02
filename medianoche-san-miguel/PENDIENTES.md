@@ -145,4 +145,4 @@ Todo lo que fue pidiendo Matías. Se va tachando a medida que entra. Al final es
 - [x] **Si la página se recarga, seguís donde estabas** (5.9)
 - [x] **Tránsito parejo** y con choques, rivales que chocan postes, nitro sin trampa, auto sano al terminar (6.0)
 - [x] **Rivales en los derrapes**, con choques y puntos (6.0)
-- [ ] **Imagen más cerca de la segunda época del género:** piso mojado con reflejos, luces con más halo, más profundidad de noche
+- [x] **Imagen más cerca de la segunda época del género:** (6.1) piso mojado con reflejos, luces con más halo, más profundidad de noche

@@ -364,6 +364,18 @@
 - Reflejo en gráficos Ultra: `quitar` sacaba de la lista materiales compartidos y desde la tercera carrera quedaban mal; corregido
 - Detalle fino en postes, cordones, cornisas, portones y persianas: `LISO_`, `conGrano`, `muro`. `SIMPLE` los apaga en el celu y en Liviano; pasados los 55 m no se calculan. Peso en la compu igual a la 5.4
 
+## 6.1 · Noche con asfalto húmedo
+
+- Pedido de Matías: llevar la imagen hacia el estilo de la segunda época del género. Todo es propio, sin archivos de otros juegos.
+- `HUM` (carrera.js): el asfalto de noche siempre está húmedo. `AGUA` vale 1 con lluvia, .6 húmedo y 0 seco; `hu` en `grano` distingue los dos. Húmedo: más oscuro, espejo suave cortado por las piedritas y pocos charcos. El agarre no cambia si no llueve. En el celular no se dibuja la ciudad espejada, sólo las estelas.
+- Estelas (`estela` en ciudad.js): cada farol y semáforo se estira en el piso. El punto va en el lugar espejado y cada píxel calcula en qué parte del piso cae, así los autos lo tapan. `ESR.alt` es la altura de la cámara y se actualiza en `sc.onBeforeRender`. En pantalla partida van apagadas.
+- `lucesPiso()` (efectos.js): estelas rojas de los autos, más fuertes al frenar, y faros de los que vienen.
+- Pantalla (`efectos.js`): segundo halo, más ancho; sombras azules y luces cálidas; más contraste.
+- Cielo con resplandor de ciudad en el horizonte. Copas y frentes un poco más oscuros.
+- El humo tapa en vez de sumar luz (se quemaba en blanco al acelerar parado).
+- Si la compu no da, en automático primero se apaga la ciudad espejada y después los efectos.
+- En la carpeta de trabajo: `noc.py` y `noc2.py` sacan fotos de comparación; `negro.py` revisa que ningún cuadro salga negro ni quemado.
+
 ## 6.0 · Sonidos nuevos, tránsito y arreglos
 
 - `muestras.js` (2,1 MB, lo arma `herramientas/muestras.py`): bucles de motor de 4, 6 y 8 cilindros a varias vueltas, con y sin el pie, y grabaciones de arranque, gomas y golpes. `vueltaM()` en `sonido.js` toma el bucle más parecido, lo lleva a las vueltas justas y le pone el caño, el brillo y los ruidos de cada auto (`VOZ`). Si falta el archivo, suena lo fabricado de antes. `oido.py` mide los 41 motores.
