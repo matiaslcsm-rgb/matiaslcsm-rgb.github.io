@@ -1,6 +1,16 @@
 # Notas
 
 
+
+## Alpha 1.1 · música nueva y el DJ
+Pedido de Matías el 2/1/2027. Por dentro es la 7.1.
+- **33 temas nuevos** (55 en total): displaced777 (wave y phonk, permiso escrito en su página), elevchyt, Of Far Different Nature y Fan Zoo (CC BY 4.0), MintoDog y Umplix (CC0). Todos a −14 LUFS, recortados a 3:55 como mucho. La licencia de cada uno va en `l` y de ahí salen los créditos.
+- **`dj.js`** decide qué suena. Momentos: `me` menú, `ta` taller, garaje y concesionaria, `li` calle libre, `ca` carrera, `de` derrape, `pi` picada, `du` jefe, `fi` ganaste. Cada tema dice en cuáles va (`en`) y en qué segundo explota (`d`, lo calcula `drop.py`).
+- En la largada el tema entra tapado y se acomoda para explotar con el ¡Ya!. El nitro sube los graves, la última vuelta sube la música, los temas se funden y menú, taller y calle siguen donde habían quedado.
+- Con una emisora elegida suenan sólo sus temas; "Al azar" no mira el momento; la música propia respeta su marca de siempre.
+- Para sumar más: agregar la línea en `sumar.py` y correrlo. Prueba: `djt.py`.
+- 1000 Handz (rap, CC BY) quedó afuera: Free Music Archive pide cuenta para bajar.
+
 ## Alpha 1.0 · la versión para probar entre todos
 Pedido de Matías el 2/1/2027. Por dentro es la 7.0 (el zip y los respaldos); lo que se ve es `VERSION` en `menu.js`.
 - **Garaje y Concesionaria** (`garaje.js`) son dos secciones: los comprados quedan en cocheras, cada uno con sus piezas, colores y ajustes (`save.put[auto]`, `save.own[auto]`, `save.col[auto]`). Sólo los vinilos ganados sirven para todos. `separar()` pasa las partidas viejas una vez (`save.sep`). Los autos de los jefes vienen con piezas de su zona.

@@ -1,31 +1,65 @@
 /* SMU (San Miguel Underground) · radio. Todas las pistas se pueden usar en un juego si se nombra al autor (sale en Más
    créditos y en el cartel de la radio): Hinkik, Creo, Broke For Free y Punch Deck son CC BY 3.0; White Bat Audio tiene
    licencia propia que permite videojuegos. No poner temas de NCS ni TheFatRat: son libres para videos, no para juegos.
-   h:1 = tema fuerte: con uno de esos arranca la radio. Se cargan de a una. */
+   l: '4' CC BY 4.0, '0' dominio público, 'd' permiso del autor en su página. en: momentos en que suena y d: segundo en que
+   explota (los usa dj.js). h:1 = tema fuerte: con uno de esos arranca la radio. Se cargan de a una. Se suman con sumar.py. */
 const GEN=['Mezcla','Electro','Nocturna','Pesada','Calle'];
 const PISTAS=[
- {f:'ele1',g:1,t:'Time Leaper',a:'Hinkik',w:'https://soundcloud.com/hinkik/time-leaper',h:1},
- {f:'ele2',g:1,t:'Skystrike',a:'Hinkik',w:'https://soundcloud.com/hinkik/skystrike',h:1},
- {f:'ele3',g:1,t:'Realms',a:'Hinkik y A Himitsu',w:'https://soundcloud.com/hinkik/realms'},
- {f:'ele4',g:1,t:'Dimension',a:'Creo',w:'https://soundcloud.com/creo/dimension',h:1},
- {f:'ele5',g:1,t:'Sphere',a:'Creo',w:'https://soundcloud.com/creo/sphere',h:1},
- {f:'noc1',g:2,t:'Dead Or Alive',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',h:1},
- {f:'noc2',g:2,t:'Klendathu Drop',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com'},
- {f:'noc3',g:2,t:'Dangerous',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com'},
- {f:'noc4',g:2,t:'Digital Sunset',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com'},
- {f:'noc5',g:2,t:'Galaxy',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com'},
- {f:'noc6',g:2,t:'Eternal Night',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com'},
- {f:'pes1',g:3,t:'Fight Like Hell',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',h:1},
- {f:'pes2',g:3,t:'Torn Flesh',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com'},
- {f:'pes3',g:3,t:'Catacombs',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com'},
- {f:'pes4',g:3,t:'Sabotage',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com'},
- {f:'pes5',g:3,t:'Replicant Hunter',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com'},
- {f:'cal1',g:4,t:'Night Owl',a:'Broke For Free',w:'https://freemusicarchive.org/music/Broke_For_Free/Directionless_EP/',h:1},
- {f:'cal2',g:4,t:'Nothing Like Captain Crunch',a:'Broke For Free',w:'https://freemusicarchive.org/music/Broke_For_Free/Slam_Funk'},
- {f:'cal3',g:4,t:'Caught In The Beat',a:'Broke For Free',w:'https://freemusicarchive.org/music/Broke_For_Free/Slam_Funk'},
- {f:'cal4',g:4,t:'Covered In Oil',a:'Broke For Free',w:'https://freemusicarchive.org/music/Broke_For_Free/Slam_Funk'},
- {f:'cal5',g:4,t:'Brazilian Street Fight',a:'Punch Deck',w:'https://soundcloud.com/punch-deck/brazilian-street-fight'},
- {f:'cal6',g:4,t:'Bhangra Bass',a:'Punch Deck',w:'https://soundcloud.com/punch-deck/bhangra-bass'}];
+ {f:'ele1',g:1,t:'Time Leaper',a:'Hinkik',w:'https://soundcloud.com/hinkik/time-leaper',h:1,en:'ca',d:1.8},
+ {f:'ele2',g:1,t:'Skystrike',a:'Hinkik',w:'https://soundcloud.com/hinkik/skystrike',h:1,en:'ca pi',d:1.2},
+ {f:'ele3',g:1,t:'Realms',a:'Hinkik y A Himitsu',w:'https://soundcloud.com/hinkik/realms',en:'li ca',d:12.2},
+ {f:'ele4',g:1,t:'Dimension',a:'Creo',w:'https://soundcloud.com/creo/dimension',h:1,en:'ca pi'},
+ {f:'ele5',g:1,t:'Sphere',a:'Creo',w:'https://soundcloud.com/creo/sphere',h:1,en:'ca',d:1.8},
+ {f:'noc1',g:2,t:'Dead Or Alive',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',h:1,en:'me li'},
+ {f:'noc2',g:2,t:'Klendathu Drop',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',en:'me du',d:15.6},
+ {f:'noc3',g:2,t:'Dangerous',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',en:'me li',d:17.4},
+ {f:'noc4',g:2,t:'Digital Sunset',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',en:'me li',d:4.2},
+ {f:'noc5',g:2,t:'Galaxy',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',en:'me li ta',d:16.0},
+ {f:'noc6',g:2,t:'Eternal Night',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',en:'me li',d:27.1},
+ {f:'pes1',g:3,t:'Fight Like Hell',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',h:1,en:'du pi',d:6.8},
+ {f:'pes2',g:3,t:'Torn Flesh',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',en:'du',d:15.3},
+ {f:'pes3',g:3,t:'Catacombs',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',en:'du',d:25.1},
+ {f:'pes4',g:3,t:'Sabotage',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',en:'du pi',d:41.3},
+ {f:'pes5',g:3,t:'Replicant Hunter',a:'Karl Casey @ White Bat Audio',w:'https://whitebataudio.com',en:'du pi',d:1.2},
+ {f:'cal1',g:4,t:'Night Owl',a:'Broke For Free',w:'https://freemusicarchive.org/music/Broke_For_Free/Directionless_EP/',h:1,en:'ta li'},
+ {f:'cal2',g:4,t:'Nothing Like Captain Crunch',a:'Broke For Free',w:'https://freemusicarchive.org/music/Broke_For_Free/Slam_Funk',en:'ta li ca',d:2.8},
+ {f:'cal3',g:4,t:'Caught In The Beat',a:'Broke For Free',w:'https://freemusicarchive.org/music/Broke_For_Free/Slam_Funk',en:'ta li',d:22.6},
+ {f:'cal4',g:4,t:'Covered In Oil',a:'Broke For Free',w:'https://freemusicarchive.org/music/Broke_For_Free/Slam_Funk',en:'ta li',d:7.7},
+ {f:'cal5',g:4,t:'Brazilian Street Fight',a:'Punch Deck',w:'https://soundcloud.com/punch-deck/brazilian-street-fight',en:'ta ca',d:9.1},
+ {f:'cal6',g:4,t:'Bhangra Bass',a:'Punch Deck',w:'https://soundcloud.com/punch-deck/bhangra-bass',en:'ta ca',d:6.0},
+ {f:'cal7',g:4,t:"Carpathian Skyline",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'de',h:1},
+ {f:'cal8',g:4,t:"Frozen Dreams",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'de li',d:26.2},
+ {f:'cal9',g:4,t:"Apocalypse",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'de',d:16.5},
+ {f:'cal10',g:4,t:"Metropolis",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'de ca'},
+ {f:'cal11',g:4,t:"Outlaws",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'de'},
+ {f:'cal12',g:4,t:"Fire Walk with Me",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'ca',d:24.0},
+ {f:'noc7',g:2,t:"Transcendental",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'me de',d:42.6},
+ {f:'noc8',g:2,t:"Lost in the Sunset",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'me',d:21.0},
+ {f:'noc9',g:2,t:"Drowning",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'me li',d:15.6},
+ {f:'noc10',g:2,t:"Rain",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'li me',d:41.7},
+ {f:'noc11',g:2,t:"Nostalgia Ocean",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'me ta'},
+ {f:'noc12',g:2,t:"Silicon Age",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'ta li'},
+ {f:'ele6',g:1,t:"Shadows of Chornobyl",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'ca pi',d:28.1},
+ {f:'ele7',g:1,t:"Comeback",a:'displaced777',w:'https://playa777.itch.io/free-phonk-wave-game-music',l:'d',en:'ca li',d:37.7},
+ {f:'ele8',g:1,t:"Midnight Trial",a:'elevchyt',w:'https://elevchyt.itch.io/ps1-era-inspired-jungledrum-bass-music-pack-free',l:'4',en:'ca pi',d:15.0,h:1},
+ {f:'ele9',g:1,t:"Sunset Relay",a:'elevchyt',w:'https://elevchyt.itch.io/ps1-era-inspired-jungledrum-bass-music-pack-free',l:'4',en:'ca li'},
+ {f:'ele10',g:1,t:"Activez Les Plaisir",a:'elevchyt',w:'https://elevchyt.itch.io/ps1-era-inspired-jungledrum-bass-music-pack-free',l:'4',en:'ca li',d:6.0},
+ {f:'ele11',g:1,t:"Jungle Jargon",a:'elevchyt',w:'https://elevchyt.itch.io/ps1-era-inspired-jungledrum-bass-music-pack-free',l:'4',en:'pi ca',d:1.4},
+ {f:'ele12',g:1,t:"Short Circuit",a:'elevchyt',w:'https://elevchyt.itch.io/ps1-era-inspired-jungledrum-bass-music-pack-free',l:'4',en:'pi du',d:30.0},
+ {f:'ele13',g:1,t:"Rush",a:'Of Far Different Nature',w:'https://fardifferent.bandcamp.com/',l:'4',en:'pi ca',d:20.2,h:1},
+ {f:'pes6',g:3,t:"Crypt",a:'Of Far Different Nature',w:'https://fardifferent.bandcamp.com/',l:'4',en:'du',d:31.8},
+ {f:'ele14',g:1,t:"Another Step Back",a:'Of Far Different Nature',w:'https://fardifferent.bandcamp.com/',l:'4',en:'pi ca',d:23.0},
+ {f:'pes7',g:3,t:"Ritual",a:'Of Far Different Nature',w:'https://fardifferent.bandcamp.com/',l:'4',en:'du',d:37.0},
+ {f:'ele15',g:1,t:"Darkness Road (Climax Remake)",a:'MintoDog',w:'https://opengameart.org/content/darkness-roadremeke',l:'0',en:'pi du',d:5.3},
+ {f:'pes8',g:3,t:"Super Wreck Roadway",a:'Umplix',w:'https://opengameart.org/content/super-wreck-roadway',l:'0',en:'ca du',d:17.8},
+ {f:'pes9',g:3,t:"Hot Rod Hot",a:'Fan Zoo',w:'https://fan-zoo.itch.io/racing-music-pack',l:'4',en:'ca',h:1},
+ {f:'pes10',g:3,t:"Night Rockus",a:'Fan Zoo',w:'https://fan-zoo.itch.io/racing-music-pack',l:'4',en:'ca'},
+ {f:'pes11',g:3,t:"No Shortcut",a:'Fan Zoo',w:'https://fan-zoo.itch.io/racing-music-pack',l:'4',en:'ca'},
+ {f:'pes12',g:3,t:"Panama",a:'Fan Zoo',w:'https://fan-zoo.itch.io/racing-music-pack',l:'4',en:'ca li'},
+ {f:'pes13',g:3,t:"Fast Is Fast",a:'Fan Zoo',w:'https://fan-zoo.itch.io/racing-music-pack',l:'4',en:'ca pi'},
+ {f:'pes14',g:3,t:"Trigger",a:'Fan Zoo',w:'https://fan-zoo.itch.io/racing-music-pack',l:'4',en:'ca du'},
+ {f:'pes15',g:3,t:"Podium",a:'Fan Zoo',w:'https://fan-zoo.itch.io/racing-music-pack',l:'4',en:'fi',h:1},
+ {f:'pes16',g:3,t:"Credits",a:'Fan Zoo',w:'https://fan-zoo.itch.io/racing-music-pack',l:'4',en:'fi'}];
 const RADIO={el:null,lp:null,ga:null,act:null,cola:[],falla:false,err:0,taller:false};
 /* ---------- TU MÚSICA ----------
    Los temas que elige cada uno. Quedan guardados en su navegador (IndexedDB): no se suben ni viajan con el juego. */
@@ -59,6 +93,9 @@ function radioModo(taller){if(!AC)return;RADIO.taller=taller;radioMomento(taller
 function radioVolumen(){temaBoton();if(!au.mu)return;au.mu.gain.value=save.mus*save.son;if(!RADIO.el)return;if(RADIO.local)RADIO.el.volume=clamp(save.mus*save.son*.7,0,1);if(!save.mus||!save.son)RADIO.el.pause();else if(RADIO.act&&!document.hidden){const q=RADIO.el.play();q&&q.catch(()=>{})}}
 let radT=0;function radioCartel(p){const e=$('rad');e.innerHTML='<i></i><b></b><span></span>';e.children[0].textContent=GEN[p.g];e.children[1].textContent=p.t;e.children[2].textContent=p.a;e.classList.add('va');clearTimeout(radT);radT=setTimeout(()=>e.classList.remove('va'),5200)}
 document.addEventListener('visibilitychange',()=>{if(!RADIO.el)return;if(document.hidden)RADIO.el.pause();else radioVolumen()});
-{const u=$('cru'),li=(tx,L,lic,url,fin)=>{const l=document.createElement('li'),k=document.createElement('a');l.append(tx);L.forEach((p,i)=>{const a=document.createElement('a');a.href=p.w;a.textContent='"'+p.t+'"'+(p.g==2||p.g==3?'':' ('+p.a+')');l.append(a,i<L.length-1?', ':'. ')});k.href=url;k.textContent=lic;l.append(k,fin);u.append(l)};
- li('Música: ',PISTAS.filter(p=>p.g==1||p.g==4),'Creative Commons Atribución 3.0','https://creativecommons.org/licenses/by/3.0/','. Se ajustó el volumen y algunas están recortadas.');
- li('Music by Karl Casey @ White Bat Audio: ',PISTAS.filter(p=>p.g==2||p.g==3),'Licencia de White Bat Audio','https://whitebataudio.com/pages/license-agreement','.')}
+{const u=$('cru'),li=(tx,L,lic,url,fin)=>{const l=document.createElement('li'),k=document.createElement('a');l.append(tx);L.forEach((p,i)=>{const a=document.createElement('a');a.href=p.w;a.textContent='"'+p.t+'"'+(!p.l&&(p.g==2||p.g==3)?'':' ('+p.a+')');l.append(a,i<L.length-1?', ':'. ')});k.href=url;k.textContent=lic;l.append(k,fin);u.append(l)};
+ const B3=['Creative Commons Atribución 3.0','https://creativecommons.org/licenses/by/3.0/'],B4=['Creative Commons Atribución 4.0','https://creativecommons.org/licenses/by/4.0/'],aj='. Se ajustó el volumen y algunas están recortadas.';
+ li('Música: ',PISTAS.filter(p=>!p.l&&(p.g==1||p.g==4)),...B3,aj);li('Música: ',PISTAS.filter(p=>p.l=='4'),...B4,aj);
+ li('Music by Karl Casey @ White Bat Audio: ',PISTAS.filter(p=>!p.l&&(p.g==2||p.g==3)),'Licencia de White Bat Audio','https://whitebataudio.com/pages/license-agreement','.');
+ li('Música: ',PISTAS.filter(p=>p.l=='d'),'Con permiso del autor, del disco Nostalgia Ocean','https://playa777.itch.io/free-phonk-wave-game-music',aj);
+ li('Música: ',PISTAS.filter(p=>p.l=='0'),'CC0, dominio público','https://creativecommons.org/publicdomain/zero/1.0/',aj)}
