@@ -369,6 +369,7 @@
 - Autos espejados (`espejarAutos` en efectos.js): antes de cada cuadro se dibujan sólo los autos (capa 1) dados vuelta por el plano donde apoyan, en una imagen de media pantalla (`ESA.t`). El asfalto (`grano`) la lee desenfocada y rota por las piedritas; en los charcos se ve nítida. `capaAuto` deja afuera sombras y haces del piso. También en la portada y el menú (`pisoMenu`). No va en celular, Liviano ni pantalla partida.
 - Faroles en la chapa (`faroles()`, uniforme `FARO`): los seis más cercanos dan un brillo que corre por la carrocería. Cada zona guarda los suyos en `Z.lum`.
 - `laca` (autos.js): de noche toda pintura tiene un mínimo de reflejo. El cubo del reflejo vivo pasó de 128 a 256, y en Ultra se actualizan dos caras por cuadro.
+- De noche se apaga el brillo de la luz direccional en la pintura: dejaba una mancha blanca fija en el baúl. `quema.py` lo revisa.
 - La luz de los faroles en la calle (`MAT.luz`) se dibujaba 16 cm arriba y tapaba la parte de abajo de las gomas. Ahora hay dos dibujos de la misma malla: `luc` al ras del asfalto y `luz` en la vereda (`LUCM`, en `Geo.mesh`).
 - Prueba nueva en la carpeta de trabajo: `noc3.py` (autos de cerca, menú y concesionaria).
 
