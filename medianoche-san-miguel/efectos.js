@@ -35,3 +35,18 @@ function lucesPiso(){if(!LPM.visible)return;LPOK=1;let n=0;const P=LPG.attribute
  for(const c of[pl,...ai]){if(c.fuera||!c.car.g.visible||c.aire)continue;auto(c.x,c.z,c.h,c.y,1.9,.58,(c.frf||0)>.1||c===pl&&inp.b)}
  for(const t of tran)if(t.m&&t.m.g.visible)auto(t.m.g.position.x,t.m.g.position.z,t.m.g.rotation.y,t.m.g.position.y,(t.m.l||4)/2,.62,0);
  LPG.setDrawRange(0,n);for(const k in P)P[k].needsUpdate=true}
+
+/* ---------- LOS AUTOS EN EL PISO ----------
+   Se dibujan aparte, dados vuelta por el plano donde apoyan, en una imagen de media pantalla que después lee el asfalto.
+   Son los mismos autos: por un instante se les da vuelta la matriz y se miran sólo ellos (capa 1). */
+const ESU={rt:null,w:0,h:0,ya:new WeakSet,M:new T.Matrix4,I:new T.Matrix4,S:new T.Matrix4,cc:new T.Color};
+function capaAuto(g){if(ESU.ya.has(g))return;ESU.ya.add(g);const b=new T.Box3,v=new T.Vector3;g.traverse(o=>{if(!o.isMesh&&!o.isSprite)return;if(o.isMesh){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();b.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);b.getSize(v);/* sombra, haz y luz del piso no se espejan */const m=Array.isArray(o.material)?o.material[0]:o.material;if(m.transparent&&m.type=='MeshBasicMaterial'&&b.max.y-g.position.y<.45)return}o.layers.enable(1)})}
+function espejarAutos(L){const on=FX.on&&REFL&&!touch&&save.cal!=2&&AGUA.value>0&&L.length>0;ESA.k.value=0;if(!on)return;const v=ren.getDrawingBufferSize(new T.Vector2),w=v.x>>1,h=v.y>>1;if(!ESU.rt||ESU.w!=w||ESU.h!=h){ESU.rt&&ESU.rt.dispose();ESU.w=w;ESU.h=h;ESU.rt=new T.WebGLRenderTarget(w,h,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,stencilBuffer:false});ESA.t.value=ESU.rt.texture;sc.children.forEach(o=>o.isLight&&o.layers.enable(1))}
+ const C=L.filter(([g])=>(g.position.x-cam.position.x)**2+(g.position.z-cam.position.z)**2<3000);if(!C.length)return;sc.updateMatrixWorld();cam.updateMatrixWorld();
+ for(const[g,al]of C){capaAuto(g);ESU.S.makeScale(1,-1,1);ESU.S.elements[13]=-2*(al||0);ESU.M.copy(g.matrixWorld);ESU.I.copy(g.matrixWorld).invert();const K=ESU.M.multiply(ESU.S).multiply(ESU.I);g.traverseVisible(o=>{if(o.isMesh||o.isSprite)o.matrixWorld.premultiply(K)})}
+ const bg=sc.background,au=sc.autoUpdate,ob=sc.onBeforeRender,al=ren.getClearAlpha();ren.getClearColor(ESU.cc);const cc=ESU.cc.getHex();sc.background=null;sc.autoUpdate=false;sc.onBeforeRender=()=>{};cam.layers.set(1);ren.setRenderTarget(ESU.rt);ren.setClearColor(0,0);ren.clear();ren.render(sc,cam);ren.setRenderTarget(null);ren.setClearColor(cc,al);cam.layers.set(0);sc.background=bg;sc.autoUpdate=au;sc.onBeforeRender=ob;
+ for(const[g]of C)g.updateMatrixWorld(true);ESA.k.value=.82}
+// los seis faroles más cercanos a la cámara, para el brillo que corre por la chapa
+function faroles(){const V=FARO.value,x=mode=='menu'?cam.position.x:pl.x,z=mode=='menu'?cam.position.z:pl.z,L=[];if(!touch&&save.cal!=2)for(const Z of ZONA.values()){if(!Z.on||!Z.lum||Math.abs(Z.x-x)>ZT/2+42||Math.abs(Z.z-z)>ZT/2+42)continue;for(const q of Z.lum){const d=Math.hypot(q[0]-x,q[2]-z);if(d<42)L.push([d,q])}}L.sort((a,b)=>a[0]-b[0]);for(let i=0;i<6;i++){const q=L[i];q?V[i].set(q[1][0],q[1][1],q[1][2],1-smo(24,42,q[0])):V[i].w=0}}
+const pisoMenu=L=>{faroles();espejarAutos(L.filter(c=>c&&c.g).map(c=>[c.g,0]))};
+sc.onAfterRender=()=>{ESA.k.value=0};// la imagen sirve para un solo dibujo
